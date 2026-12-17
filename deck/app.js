@@ -11,15 +11,6 @@ function money(v){const s=v<0?'−':'',a=Math.abs(v);
  return s+'₹'+Math.round(a).toLocaleString('en-IN')}
 
 /* ---------- opening ---------- */
-const ICON_PLAY='{{i:play}}',ICON_PAUSE='{{i:pause}}';
-let shown=-1;
-Globe.listen((r,i)=>{
- if(shown!==i){shown=i;$('p-route').textContent=`${r.city} to Delhi`;$('p-km').textContent=r.km.toLocaleString('en-US')+' km';$('p-note').textContent=r.note}
- const p=Math.min(100,r.t*100)+'%';$('p-fill').style.width=p;$('p-knob').style.left=p});
-function setPlaying(v){Globe.play(v);$('play').innerHTML=v?ICON_PAUSE:ICON_PLAY;$('play').setAttribute('aria-label',v?'Pause the planes':'Fly the planes')}
-$('play').onclick=()=>setPlaying(!Globe.playing);
-$('prev-r').onclick=()=>Globe.select(Globe.sel-1,true);
-$('next-r').onclick=()=>Globe.select(Globe.sel+1,true);
 let counting=0;
 function countUp(){
  if(calm)return;const id=++counting,t0=performance.now()+1100;
@@ -39,14 +30,16 @@ const WORRIES=[
  'Yes: us. The commission the hospital pays us is printed on the comparison.'];
 function pickWorry(i){state.q=i;all('.q').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.q===i));$('q-answer').textContent=WORRIES[i];layoutWorry()}
 function layoutWorry(){
- const box=$('ask6'),w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;
- const s=Math.max(w/720,h/1068),iw=720*s,ih=1068*s,answer=box.querySelector('.answer').offsetHeight+12;
- const top=Math.max(h-ih,Math.min(0,h-answer-6-835*s)),left=(w-iw)/2,img=box.querySelector('img');
+ const box=$('scene'),w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;
+ const s=Math.max(w/720,h/1068),iw=720*s,ih=1068*s;
+ const top=Math.max(h-ih,Math.min(0,h-18-835*s)),left=(w-iw)/2,img=box.querySelector('img');
  Object.assign(img.style,{left:left+'px',top:top+'px',width:iw+'px',height:ih+'px'});
  const chairTop=top+600*s,ax=left+350*s,ay=top+690*s;
+ /* each worry is a route, drawn like the ones into India */
  let out='';all('.q').forEach(b=>{const t=Math.round(Math.max(8,+b.dataset.f*(chairTop-44))),x=b.offsetLeft+b.offsetWidth/2,y=t+b.offsetHeight;b.style.top=t+'px';
-  out+=`<line x1="${x}" y1="${y}" x2="${ax}" y2="${ay}" class="${+b.dataset.q===state.q?'on':''}"/>`});
- $('q-lines').innerHTML=out+`<circle class="dot" cx="${ax}" cy="${ay}" r="7"/>`}
+  out+=`<path d="M${x} ${y}Q${(x+ax)/2+(x-ax)*.16} ${(y+ay)/2-(ay-y)*.12} ${ax} ${ay}" class="${+b.dataset.q===state.q?'on':''}"/>`});
+ const pulse=calm?'':`<circle class="pulse" cx="${ax}" cy="${ay}" r="7"><animate attributeName="r" values="7;24" dur="4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="4s" repeatCount="indefinite"/></circle>`;
+ $('q-lines').innerHTML=out+pulse+`<circle class="dot" cx="${ax}" cy="${ay}" r="6"/>`}
 all('.q').forEach(b=>b.onclick=()=>pickWorry(+b.dataset.q));
 
 /* ---------- product: sample comparison ---------- */
@@ -71,15 +64,22 @@ function dotField(now){
  const c=$('dotfield'),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
  const d=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
  const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
- const N=4000,cols=Math.round(Math.sqrt(N*w/h)),rows=Math.ceil(N/cols),sx=w/cols,sy=h/rows,r=Math.max(.8,Math.min(sx,sy)*.27);
- const age=calm?9:(now-dotsAt)/1000,front=ease(age/1.6)*(cols+rows);
- const me=Math.floor(rows*.42)*cols+Math.floor(cols*.63);
- x.fillStyle='#8fd3bb';x.globalAlpha=.55;x.beginPath();
- for(let i=0;i<N;i++){const cx0=i%cols,cy0=(i/cols)|0;if(cx0+cy0>front||i===me)continue;const px=(cx0+.5)*sx,py=(cy0+.5)*sy;x.moveTo(px+r,py);x.arc(px,py,r,0,7)}
- x.fill();x.globalAlpha=1;
- if(age>1.2){const px=(me%cols+.5)*sx,py=(((me/cols)|0)+.5)*sy,k=calm?.4:(age*.7)%1;
-  x.strokeStyle='#ffd783';x.globalAlpha=1-k;x.lineWidth=1.5;x.beginPath();x.arc(px,py,5+k*20,0,7);x.stroke();x.globalAlpha=1;
-  x.fillStyle='#ffd783';x.beginPath();x.arc(px,py,Math.max(4,r*2.4),0,7);x.fill()}}
+ /* 4,000 dots on a porcelain disc, one of them ours */
+ const N=4000,GA=Math.PI*(3-Math.sqrt(5)),R=Math.min(w,h)/2-14,cx=w/2,cy=h/2-3;if(R<40)return;
+ const age=calm?9:(now-dotsAt)/1000,shown=Math.floor(N*ease(age/1.8));
+ const g=x.createRadialGradient(cx-R*.28,cy-R*.4,R*.05,cx,cy,R);
+ [[0,'#fff'],[.5,'#f5f9f6'],[.84,'#e4eee9'],[1,'#cddcd5']].forEach(([o,col])=>g.addColorStop(o,col));
+ x.save();x.shadowColor='rgba(47,115,85,.26)';x.shadowBlur=30*d;x.shadowOffsetY=14*d;x.fillStyle=g;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.restore();
+ const r=Math.max(.75,R*Math.sqrt(Math.PI/N)*.27),me=1369,at=i=>{const k=R*.93*Math.sqrt((i+.5)/N),a=i*GA;return[cx+k*Math.cos(a),cy+k*Math.sin(a)]};
+ x.fillStyle='#3f7563';
+ for(let ring=0;ring<4;ring++){x.globalAlpha=.78-ring*.14;x.beginPath();
+  for(let i=N*ring/4;i<Math.min(shown,N*(ring+1)/4);i++){if(i===me)continue;const[px,py]=at(i);x.moveTo(px+r,py);x.arc(px,py,r,0,7)}
+  x.fill()}
+ x.globalAlpha=1;
+ if(age>1.2){const[px,py]=at(me),k=calm?.35:(age/4)%1;
+  x.fillStyle='#fff';x.beginPath();x.arc(px,py,Math.max(7,r*5),0,7);x.fill();
+  x.strokeStyle='#dd7a43';x.globalAlpha=1-k;x.lineWidth=1.4;x.beginPath();x.arc(px,py,7+k*24,0,7);x.stroke();x.globalAlpha=1;
+  x.fillStyle='#d5652c';x.beginPath();x.arc(px,py,Math.max(4.5,r*3),0,7);x.fill()}}
 
 /* ---------- business model ---------- */
 const BILLS=[4500,6000,7500,9000],COMMS=[10,12,15,20],kept=(b,c)=>b*90*c/100-30000;
@@ -88,14 +88,14 @@ function model1(){
  $('m-keep').textContent=`about ${money(keep)}.`;
  const cols=all('#falls .fc'),set=(i,bottom,height,text,sub)=>{const bar=cols[i].querySelector('i');bar.style.bottom=bottom+'%';bar.style.height=height+'%';cols[i].querySelector('b').textContent=text;if(sub!==undefined)cols[i].querySelector('small').textContent=sub};
  set(0,0,100,money(bill*90),`${usd(bill)}, paid to the hospital`);
- cols[0].querySelector('i').style.background=`linear-gradient(to bottom,#2f8a66 0 ${comm}%,#dfe5df ${comm}% 100%)`;
+ cols[0].querySelector('i').style.background=`linear-gradient(to bottom,#4f8a72 0 ${comm}%,#e4eeea ${comm}% 100%)`;
  set(1,0,100,money(gross),`the ${comm}% slice, zoomed in`);
  set(2,keep/gross*100,cost/gross*100,'−'+money(cost));
  set(3,0,keep/gross*100,money(keep));
  $('m-be').innerHTML=`<b>${Math.ceil(190000*12/keep)} patients a year</b> cover a full-time team costing ₹1.9 lakh a month.`;
  let out='<span></span>'+BILLS.map(b=>`<span>$${b/1000}k bill</span>`).join('');
  for(const c of COMMS){out+=`<span>${c}%</span>`+BILLS.map(b=>{const k=kept(b,c),a=Math.min(1,k/135000),on=b===bill&&c===comm;
-  return`<button data-b="${b}" data-c="${c}" aria-pressed="${on}" aria-label="${usd(b)} bill at ${c} per cent: keep ${money(k)}" style="background:rgba(47,138,102,${(.08+a*.82).toFixed(2)});color:${a>.5?'#fff':'#141a17'}">${k>=1e5?(k/1e5).toFixed(2)+'L':Math.round(k/1000)+'k'}</button>`}).join('')}
+  return`<button data-b="${b}" data-c="${c}" aria-pressed="${on}" aria-label="${usd(b)} bill at ${c} per cent: keep ${money(k)}" style="--a:${(.04+a*.3).toFixed(2)}">${k>=1e5?(k/1e5).toFixed(2)+'L':Math.round(k/1000)+'k'}</button>`}).join('')}
  $('heat').innerHTML=out;
  all('#heat button').forEach(el=>el.onclick=()=>{state.heatBill=+el.dataset.b;state.heatComm=+el.dataset.c;model1();$('heat').querySelector('[aria-pressed="true"]').focus()})}
 
@@ -134,19 +134,19 @@ function chart(animate){
  const y0=Math.floor(lo/step)*step,y1=Math.ceil(hi/step)*step||step,L=68,Rr=8,Tp=14,B=22;
  const X=i=>L+(w-L-Rr)*i/35,Y=v=>Tp+(h-Tp-B)*(y1-v)/(y1-y0),zero=Y(0),path=a=>a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');
  let s='';
- for(let v=y0;v<=y1+step/2;v+=step){const yy=Y(v);s+=`<line x1="${L}" x2="${w-Rr}" y1="${yy}" y2="${yy}" stroke="${Math.abs(v)<1?'#8d958f':'#e9ebe6'}"/><text x="${L-9}" y="${yy+4}" text-anchor="end">${Math.abs(v)<1?'₹0':money(v).replace('.00 ',' ').replace('.0 ',' ')}</text>`}
+ for(let v=y0;v<=y1+step/2;v+=step){const yy=Y(v);s+=`<line x1="${L}" x2="${w-Rr}" y1="${yy}" y2="${yy}" stroke="${Math.abs(v)<1?'#141a1755':'#141a170f'}"/><text x="${L-9}" y="${yy+4}" text-anchor="end">${Math.abs(v)<1?'₹0':money(v).replace('.00 ',' ').replace('.0 ',' ')}</text>`}
  [0,12,24].filter(i=>X(35)-X(i)>124).forEach(i=>s+=`<text x="${X(i)}" y="${h-4}">${when(i)}</text>`);s+=`<text x="${X(35)}" y="${h-4}" text-anchor="end">Dec 2029</text>`;
  if(ghost)s+=`<path d="${path(N.cash)}" fill="none" stroke="#9aa19c" stroke-width="1.6" stroke-dasharray="4 4"/>`;
  const line=path(M.cash),area=line+`L${X(35)} ${zero}L${X(0)} ${zero}Z`;
  s+=`<defs><clipPath id="up"><rect x="0" y="0" width="${w}" height="${zero+1}"/></clipPath><clipPath id="dn"><rect x="0" y="${zero+1}" width="${w}" height="${Math.max(0,h-zero)}"/></clipPath></defs>`;
- for(const[id,col]of[['up','#2f8a66'],['dn','#c4603a']])s+=`<g clip-path="url(#${id})"><path d="${area}" fill="${col}" fill-opacity=".12"/><path class="ln" d="${line}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round" pathLength="100"/></g>`;
+ for(const[id,col]of[['up','#2f7355'],['dn','#d5652c']])s+=`<g clip-path="url(#${id})"><path d="${area}" fill="${col}" fill-opacity=".09"/><path class="ln" d="${line}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round" pathLength="100"/></g>`;
  const mark=M.stop===-1?0:M.stop!==null?M.stop:M.ft;
  if(mark!==null){const x=X(mark),lab=M.stop===-1?'Stops at day 90, nothing spent':M.stop!==null?'Stops, '+when(M.stop):'Full-time, '+when(M.ft),right=x<w*.5;
   s+=`<line x1="${x}" x2="${x}" y1="${Tp}" y2="${h-B}" stroke="#8d958f" stroke-dasharray="2 4"/><text x="${x+(right?7:-7)}" y="${Tp+8}" text-anchor="${right?'start':'end'}" class="k">${lab}</text>`}
  else s+=`<text x="${w-Rr}" y="${Tp+8}" text-anchor="end" class="k">Never reaches full-time</text>`;
  const low=M.cash.indexOf(M.low);
- if(M.low<0)s+=`<circle cx="${X(low)}" cy="${Y(M.low)}" r="4.5" fill="#c4603a" stroke="#fff" stroke-width="2"/>`;
- s+=`<circle cx="${X(35)}" cy="${Y(M.end)}" r="5" fill="${M.end<0?'#c4603a':'#2f8a66'}" stroke="#fff" stroke-width="2"/><line id="hair" y1="${Tp}" y2="${h-B}" stroke="#141a17" opacity="0"/>`;
+ if(M.low<0)s+=`<circle cx="${X(low)}" cy="${Y(M.low)}" r="4.5" fill="#d5652c" stroke="#fff" stroke-width="2"/>`;
+ s+=`<circle cx="${X(35)}" cy="${Y(M.end)}" r="5" fill="${M.end<0?'#d5652c':'#2f7355'}" stroke="#fff" stroke-width="2"/><line id="hair" y1="${Tp}" y2="${h-B}" stroke="#141a17" opacity="0"/>`;
  box.querySelector('svg')?.remove();
  box.insertAdjacentHTML('afterbegin',`<svg width="${w}" height="${h}" role="img" aria-label="Cash in hand by month, ending at ${money(M.end)} in December 2029">${s}</svg>`);
  if(animate&&!calm)box.querySelectorAll('.ln').forEach(p=>p.animate([{strokeDasharray:'100 100',strokeDashoffset:100},{strokeDasharray:'100 100',strokeDashoffset:0}],{duration:1400,easing:'cubic-bezier(.2,.75,.2,1)'}));
@@ -248,13 +248,13 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(ORDER.inclu
 let last=0;
 function tick(ms){const dt=Math.min(.05,(ms-last)/1000);last=ms;if(state.slide==='open')Globe.step(dt);requestAnimationFrame(tick)}
 new ResizeObserver(()=>{if(state.slide==='open')Globe.layout()}).observe($('stage'));
-new ResizeObserver(()=>{if(state.slide==='problem')layoutWorry()}).observe($('ask6'));
+new ResizeObserver(()=>{if(state.slide==='problem')layoutWorry()}).observe($('scene'));
 new ResizeObserver(()=>{if(state.slide==='numbers')chart()}).observe($('plot'));
 new ResizeObserver(()=>{if(state.slide==='market')dotField(performance.now())}).observe($('dotfield'));
 function start(saved){
  Object.assign(state,saved||{});const h=location.hash.slice(1);if(ORDER.includes(h))state.slide=h;if(!ORDER.includes(state.slide))state.slide='open';
+ $('ask-hills').src=$('hills').src;
  buildRisks();pickRisk(state.risk);pickWorry(state.q);quotes();model1();release();update();
- setPlaying(true);Globe.select(0);Globe.ROUTES[0].t=0;
  show(state.slide);
  document.fonts?.ready.then(()=>{if(state.slide==='open'){Globe.layout()}if(state.slide==='problem')layoutWorry();if(state.slide==='numbers')chart()});
  requestAnimationFrame(tick)}

@@ -2,39 +2,19 @@
 <section class="slide" id="open" aria-labelledby="h-open">
   <div class="stage" id="stage">
     <img id="meadow" src="{{img:meadow.jpg}}" alt="">
-    <canvas id="globe" role="img" aria-label="Globe with planes and medical icons flying into India. Use the flight card to step through routes."></canvas>
+    <canvas id="globe" role="img" aria-label="Globe with routes into India. Tap a city to see who travels from there."></canvas>
     <img id="hills" src="{{img:hills.webp}}" alt="">
   </div>
   <div class="hero" id="hero">
-    <div class="pill r" style="--d:2"><b>507,244</b><span>medical arrivals to India, 2025</span></div>
-    <h1 id="h-open"><span class="soft"><i class="w" style="--d:3">A</i> <i class="w" style="--d:4">surgery</i> <i class="w" style="--d:5">abroad</i></span> <i class="w" style="--d:6">shouldn’t</i> <i class="w" style="--d:7">be</i> <i class="w" style="--d:8">a</i> <i class="w" style="--d:9">leap</i> <i class="w" style="--d:10">of</i> <i class="w" style="--d:11">faith.</i></h1>
+    <h1 id="h-open"><span class="soft"><i class="w" style="--d:2">A</i> <i class="w" style="--d:3">surgery</i> <i class="w" style="--d:4">abroad</i></span> <i class="w" style="--d:5">shouldn’t</i> <i class="w" style="--d:6">be</i> <i class="w" style="--d:7">a</i> <i class="w" style="--d:8">leap</i> <i class="w" style="--d:9">of</i> <i class="w" style="--d:10">faith.</i></h1>
     <p class="lede r" style="--d:11">We plan to help families compare hospitals, see the real price and keep one named person beside them until they are home.</p>
     <div class="acts r" style="--d:13"><button class="cta" data-go="problem">Walk me through it{{i:arrow-right}}</button><button class="ghost" data-go="ask">Skip to the ask</button></div>
-    <p class="honest r" style="--d:14">Idea stage. No patients, contracts or revenue yet.</p>
-  </div>
-  <div class="cases r" style="--d:20">
-    <span>Cases we start with</span>
-    <b style="--c:#d64550">{{i:heart-pulse}}Heart</b>
-    <b style="--c:#b57f00">{{i:bone}}Joints</b>
-    <b style="--c:#7a4fc0">{{i:ribbon}}Cancer</b>
-    <b style="--c:#2b7fb0"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="8" y="2.5" width="8" height="4" rx="1.6"/><rect x="7" y="9" width="10" height="4" rx="1.6"/><rect x="8" y="15.5" width="8" height="4" rx="1.6"/><path d="M12 21v1.5"/></svg>Spine</b>
-  </div>
-  <div class="dock">
-    <div class="facts">
-      <button class="fact r" style="--d:16" data-go="market"><b data-count="45">45</b><span>patients a year to break even</span></button>
-      <button class="fact r" style="--d:18" data-go="numbers"><b data-count="2.55" data-pre="₹" data-post=" lakh" data-dp="2">₹2.55 lakh</b><span>most cash the base case needs</span></button>
-      <button class="fact r" style="--d:20" data-go="ask"><b>₹0</b><span>from you until a 90-day test passes</span></button>
+    <div class="facts r" style="--d:16">
+      <button class="fact" data-go="market"><b data-count="45">45</b><span>patients a year to break even</span></button>
+      <button class="fact" data-go="numbers"><b data-count="2.55" data-pre="₹" data-post=" lakh" data-dp="2">₹2.55 lakh</b><span>most cash the base case needs</span></button>
+      <button class="fact" data-go="ask"><b>₹0</b><span>from you until a 90-day test passes</span></button>
     </div>
-    <div class="player r" style="--d:22">
-      <div class="p1">{{i:plane}}<b id="p-route"></b><span id="p-km"></span></div>
-      <div class="p2">
-        <button class="ib dark" id="play" aria-label="Pause the planes">{{i:pause}}</button>
-        <div class="track" aria-hidden="true"><i id="p-fill"></i><b id="p-knob"></b></div>
-        <button class="ib" id="prev-r" aria-label="Previous route">{{i:chevron-left}}</button>
-        <button class="ib" id="next-r" aria-label="Next route">{{i:chevron-right}}</button>
-      </div>
-      <p id="p-note"></p>
-    </div>
+    <p class="honest r" style="--d:18">Idea stage. No patients, contracts or revenue yet.</p>
   </div>
 </section>
 
@@ -44,7 +24,8 @@
   <h1 id="h-problem"><span>A family buys surgery abroad</span> and can check almost none of it.</h1>
   <div class="grid g-problem">
     <div class="ask6 pop" id="ask6">
-      <img src="{{img:chair.jpg}}" alt="An empty chair on a hill">
+      <div class="scene" id="scene">
+      <div class="photo"><img src="{{img:chair.jpg}}" alt="An empty chair on a hill"></div>
       <svg id="q-lines" aria-hidden="true"></svg>
       <button class="q" style="--x:5%" data-f=".27" data-q="0">Is this surgery really needed?</button>
       <button class="q" style="--x:37%" data-f=".08" data-q="1">Will the bill keep growing?</button>
@@ -52,9 +33,10 @@
       <button class="q" style="--x:3%" data-f=".70" data-q="3">Can we get there safely?</button>
       <button class="q" style="--x:71%" data-f=".68" data-q="4">What happens back home?</button>
       <button class="q" style="--x:36%" data-f=".50" data-q="5">Is someone earning off us?</button>
+      </div>
       <div class="answer"><span>What we would do</span><p id="q-answer" aria-live="polite"></p></div>
     </div>
-    <article class="card peach pop">
+    <article class="card rule peach pop">
       <h2>Why they travel at all<a class="src" href="https://www.gobankingrates.com/?p=2908517" target="_blank" rel="noopener" aria-label="Source: GOBankingRates">{{i:arrow-up-right}}</a></h2>
       <div class="big">$5–8k</div><p class="unit">for a heart bypass in India</p>
       <div class="towers" role="img" aria-label="Heart bypass: 70 to 150 thousand dollars in the US, 5 to 8 thousand in India, drawn to scale">
@@ -63,7 +45,7 @@
       </div>
       <p class="foot">In England, the waiting list holds <a href="https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Oct26-RTT-SPN-Publication-PDF-397K-OxlPCI.pdf" target="_blank" rel="noopener">7.4 million cases</a> (Oct 2026).</p>
     </article>
-    <article class="card who pop">
+    <article class="card rule who pop">
       <h2>Who we start with</h2>
       <ul class="ticks">
         <li>{{i:check}}Already diagnosed</li>
@@ -90,7 +72,7 @@
       <div class="quotes" id="quotes"></div>
       <p class="verdict" id="verdict" aria-live="polite"></p>
     </article>
-    <article class="card mint pop">
+    <article class="card rule mint pop">
       <h2>The family’s path</h2>
       <ol class="path">
         <li><b>Reports and consent</b><span>We reply within 24 hours</span></li>
@@ -101,7 +83,7 @@
         <li><b>Home again</b><span>Records go to a local doctor</span></li>
       </ol>
     </article>
-    <article class="card pop">
+    <article class="card rule pop">
       <h2>What we never do</h2>
       <ul class="nevers">
         <li>{{i:x}}Give medical advice</li>
@@ -123,7 +105,7 @@
       <div class="dotbox"><canvas id="dotfield" role="img" aria-label="Four thousand dots with one highlighted: one patient in about four thousand"></canvas></div>
       <p class="foot">Each dot is one patient. Rough commission pool from that group: ₹1,475 crore a year, if bills average $6,000 and pay 15%.</p>
     </article>
-    <article class="card pop">
+    <article class="card rule pop">
       <h2>Where they came from, 2025<a class="src" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2257447&amp;reg=3&amp;lang=1" target="_blank" rel="noopener" aria-label="Source: Government of India">{{i:arrow-up-right}}</a></h2>
       <ul class="bars">
         <li><span>Bangladesh</span><em>325,127</em><i style="--w:100%"></i></li>
@@ -136,7 +118,7 @@
       </ul>
       <p class="foot">507,244 in all. One country is 64% of it.</p>
     </article>
-    <article class="card sky pop">
+    <article class="card rule sky pop">
       <h2>Why now<a class="src" href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/may/doc202652862301.pdf" target="_blank" rel="noopener" aria-label="Source: Press Information Bureau">{{i:arrow-up-right}}</a></h2>
       <dl class="why">
         <dt>172</dt><dd>nationalities can use India’s e-Medical Visa</dd>
@@ -144,18 +126,18 @@
         <dt>5</dt><dd>regional medical hubs proposed in the 2026–27 Budget</dd>
       </dl>
     </article>
-    <article class="card rose pop">
+    <article class="card rule rose pop">
       <h2>What worries us<a class="src" href="https://medicaltourismwatch.com/global-medical-tourism-statistics/" target="_blank" rel="noopener" aria-label="Source: Medical Tourism Watch">{{i:arrow-up-right}}</a></h2>
       <div class="big">−21%</div><p class="unit">medical arrivals in one year</p>
       <div class="yoy"><span>2024</span><i style="--w:100%"></i><em>644,387</em><span>2025</span><i style="--w:78.7%" class="now"></i><em>507,244</em></div>
       <p class="foot">No rising tide to ride. We win families one at a time.</p>
     </article>
     <div class="firsts pop">
-      <article class="card first-c">
+      <article class="card rule first-c">
         <h2>Test first: Mauritius<a class="src" href="https://ginger.healthcare/destinations/india/from/mauritius/" target="_blank" rel="noopener" aria-label="Source: ginger.healthcare">{{i:arrow-up-right}}</a></h2>
         <p><b>3,527</b> patients to India in 2019. We know people there.</p>
       </article>
-      <article class="card first-c">
+      <article class="card rule first-c">
         <h2>Test first: United States<a class="src" href="https://www.gobankingrates.com/?p=2908517" target="_blank" rel="noopener" aria-label="Source: GOBankingRates">{{i:arrow-up-right}}</a></h2>
         <p>Self-paying families. We know people there. Mexico is closer.</p>
       </article>
@@ -177,23 +159,24 @@
       <h2 class="lg">The record that compounds</h2>
       <div class="wheelbox">
         <svg viewBox="0 0 560 430" role="img" aria-label="A loop: written quotes, bill checked against quote, follow-up recorded, the family tells the next family">
-          <circle cx="280" cy="215" r="150" fill="none" stroke="#dfe3dc" stroke-width="1.5"/>
-          <circle cx="280" cy="215" r="150" fill="none" stroke="#2f7355" stroke-width="2.5" class="ring" pathLength="100"/>
-          <g fill="none" stroke="#2f7355" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(386 109) rotate(45)" d="M-7-7L2 0-7 7"/><path transform="translate(386 321) rotate(135)" d="M-7-7L2 0-7 7"/><path transform="translate(174 321) rotate(225)" d="M-7-7L2 0-7 7"/><path transform="translate(174 109) rotate(315)" d="M-7-7L2 0-7 7"/></g>
-          <circle cx="280" cy="215" r="96" fill="#0f4d42"/>
+          <defs><radialGradient id="porc" cx="36%" cy="28%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#f5f9f6"/><stop offset=".82" stop-color="#e2ece7"/><stop offset="1" stop-color="#c9dad2"/></radialGradient></defs>
+          <circle cx="280" cy="215" r="150" fill="none" stroke="#2f735533" stroke-width="1" stroke-dasharray="2 5"/>
+          <circle cx="280" cy="215" r="150" fill="none" stroke="#2f7355" stroke-opacity=".6" stroke-width="1.3" class="ring" pathLength="100"/>
+          <g fill="none" stroke="#2f7355" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(386 109) rotate(45)" d="M-7-7L2 0-7 7"/><path transform="translate(386 321) rotate(135)" d="M-7-7L2 0-7 7"/><path transform="translate(174 321) rotate(225)" d="M-7-7L2 0-7 7"/><path transform="translate(174 109) rotate(315)" d="M-7-7L2 0-7 7"/></g>
+          <circle class="core" cx="280" cy="215" r="104" fill="url(#porc)"/>
           <text x="280" y="190" text-anchor="middle" class="c1">Quote-to-bill</text>
           <text x="280" y="212" text-anchor="middle" class="c1">record</text>
           <text x="280" y="248" text-anchor="middle" class="c2">0 entries today</text>
-          <circle r="7" fill="#e9b54a" stroke="#fff" stroke-width="2.5" class="orbit" id="orbit" cx="280" cy="65"/>
-          <g class="node"><rect x="192" y="34" width="176" height="56" rx="16"/><text x="280" y="58" text-anchor="middle">Family gets</text><text x="280" y="76" text-anchor="middle">written quotes</text></g>
-          <g class="node"><rect x="368" y="187" width="176" height="56" rx="16"/><text x="456" y="211" text-anchor="middle">Final bill checked</text><text x="456" y="229" text-anchor="middle">against the quote</text></g>
-          <g class="node"><rect x="192" y="340" width="176" height="56" rx="16"/><text x="280" y="364" text-anchor="middle">Follow-up at home</text><text x="280" y="382" text-anchor="middle">is recorded</text></g>
-          <g class="node"><rect x="16" y="187" width="176" height="56" rx="16"/><text x="104" y="211" text-anchor="middle">The family tells</text><text x="104" y="229" text-anchor="middle">the next one</text></g>
+          <g class="mark"><circle r="16" fill="#fff" stroke="#2f735533"/><g transform="translate(-8.5 -8.5)" style="color:#c9485b">{{i:heart-pulse}}</g><animateMotion dur="24s" repeatCount="indefinite" path="M280 65a150 150 0 1 1-.1 0Z"/></g>
+          <g class="node"><rect x="192" y="34" width="176" height="56" rx="28"/><text x="280" y="58" text-anchor="middle">Family gets</text><text x="280" y="76" text-anchor="middle">written quotes</text></g>
+          <g class="node"><rect x="368" y="187" width="176" height="56" rx="28"/><text x="456" y="211" text-anchor="middle">Final bill checked</text><text x="456" y="229" text-anchor="middle">against the quote</text></g>
+          <g class="node"><rect x="192" y="340" width="176" height="56" rx="28"/><text x="280" y="364" text-anchor="middle">Follow-up at home</text><text x="280" y="382" text-anchor="middle">is recorded</text></g>
+          <g class="node"><rect x="16" y="187" width="176" height="56" rx="28"/><text x="104" y="211" text-anchor="middle">The family tells</text><text x="104" y="229" text-anchor="middle">the next one</text></g>
         </svg>
       </div>
       <p class="foot">Slow to build and hard to copy. It only starts to matter after a few hundred patients.</p>
     </article>
-    <article class="card sand pop">
+    <article class="card rule sand pop">
       <h2>Others already earn here<a class="src" href="https://inc42.com/company/vaidam-health-pvt-ltd-/financials/" target="_blank" rel="noopener" aria-label="Source: Inc42">{{i:arrow-up-right}}</a></h2>
       <div class="pair">
         <div><div class="big">₹16.4 cr</div><p class="unit">Vaidam’s revenue, FY24</p></div>
@@ -201,7 +184,7 @@
       </div>
       <p class="foot">So the model works, and we are not first.</p>
     </article>
-    <article class="card pop">
+    <article class="card rule pop">
       <h2>What a family does today</h2>
       <dl class="today">
         <dt>Treats at home, or waits</dt><dd>No second answer</dd>
@@ -230,12 +213,12 @@
       </div>
       <p class="callout" id="m-be"></p>
     </article>
-    <article class="card pop">
+    <article class="card rule pop">
       <h2>Pick a case: what we keep per patient</h2>
       <div class="heat" id="heat" role="grid" aria-label="Kept per patient by hospital bill and commission"></div>
       <p class="foot">Assumes ₹30,000 to serve one patient and ₹90 to the dollar.</p>
     </article>
-    <article class="card mint pop">
+    <article class="card rule mint pop">
       <h2>Optional for families, later</h2>
       <div class="tiers">
         <div><b>Free</b><span>Compare: written quotes, commission shown</span></div>
@@ -268,7 +251,7 @@
           <p class="pass"><span>Pass mark</span><b>25</b>cases, 40% from strangers, 2 travel dates, 2 hospitals in writing</p></div>
       </div>
     </article>
-    <article class="card peach pop">
+    <article class="card rule peach pop">
       <h2>Buying one patient with ads<a class="src" href="https://medicaltourismcrm.com/blog/healthcare-patient-acquisition-costs-2026" target="_blank" rel="noopener" aria-label="Source: a vendor’s estimate">{{i:arrow-up-right}}</a></h2>
       <div class="big">$600–1,800</div><p class="unit">per booked case, one vendor’s estimate</p>
       <div class="range" aria-label="Ad cost of 600 to 1,800 dollars against 900 earned and 567 kept">
@@ -277,13 +260,13 @@
         <span style="left:31.5%">keep $567</span><span style="left:50%" class="up">earn $900</span>
       </div>
     </article>
-    <article class="card pop">
+    <article class="card rule pop">
       <h2>So we go where trust already is</h2>
       <ul class="chan">
-        <li><span style="background:#e3f1e5;color:#2f7355">{{i:handshake}}</span><p><b>Contacts as connectors</b>10 in each network who get asked</p></li>
-        <li><span style="background:#e6f0f5;color:#2b6b8f">{{i:video}}</span><p><b>Ask-a-specialist video</b>A face before reports are shared</p></li>
-        <li><span style="background:#f6efdc;color:#8a6400">{{i:message-circle}}</span><p><b>One-page cost sheets</b>What families forward on WhatsApp</p></li>
-        <li><span style="background:#fbeaea;color:#b23b46">{{i:repeat}}</span><p><b>Past patients</b>One introduction, asked at day 30</p></li>
+        <li><span style="color:#2f7355">{{i:handshake}}</span><p><b>Contacts as connectors</b>10 in each network who get asked</p></li>
+        <li><span style="color:#2b6b8f">{{i:video}}</span><p><b>Ask-a-specialist video</b>A face before reports are shared</p></li>
+        <li><span style="color:#8a6400">{{i:message-circle}}</span><p><b>One-page cost sheets</b>What families forward on WhatsApp</p></li>
+        <li><span style="color:#b23b46">{{i:repeat}}</span><p><b>Past patients</b>One introduction, asked at day 30</p></li>
       </ul>
     </article>
   </div>
@@ -295,7 +278,7 @@
 <div class="wrap">
   <h1 id="h-numbers"></h1>
   <div class="grid g-numbers">
-    <div class="card controls pop">
+    <div class="card rule controls pop">
       <div class="seg" role="group" aria-label="Scenario">
         <button data-case="Weak" aria-pressed="false">Weak</button>
         <button data-case="Base" aria-pressed="true">Base</button>
@@ -314,10 +297,10 @@
       <div class="years" id="years"></div>
     </div>
     <div class="stats">
-      <div class="card peach main-stat pop"><h2>Most cash needed</h2><div class="huge" id="s-low"></div><p class="unit">deepest point below zero</p></div>
-      <div class="card mint pop"><h2>We keep per patient</h2><div class="big" id="s-keep"></div></div>
-      <div class="card sky pop"><h2>Break-even</h2><div class="big" id="s-be"></div></div>
-      <div class="card sand pop"><h2>Cash, end of 2029</h2><div class="big" id="s-end"></div></div>
+      <div class="card rule peach main-stat pop"><h2>Most cash needed</h2><div class="huge" id="s-low"></div><p class="unit">deepest point below zero</p></div>
+      <div class="card rule mint pop"><h2>We keep per patient</h2><div class="big" id="s-keep"></div></div>
+      <div class="card rule sky pop"><h2>Break-even</h2><div class="big" id="s-be"></div></div>
+      <div class="card rule sand pop"><h2>Cash, end of 2029</h2><div class="big" id="s-end"></div></div>
     </div>
   </div>
 </div>
@@ -338,7 +321,7 @@
         <div class="xlab"><span>Unlikely</span><span>Possible</span><span>Likely</span></div>
       </div>
     </article>
-    <article class="card dark pop" id="risk-card" aria-live="polite">
+    <article class="card rule dark pop" id="risk-card" aria-live="polite">
       <span class="tag" id="risk-tag"></span>
       <h2 id="risk-name"></h2>
       <div class="meters"><span>Chance</span><i id="m-chance"><u></u><u></u><u></u></i><span>Damage</span><i id="m-damage"><u></u><u></u><u></u></i></div>
@@ -346,7 +329,7 @@
       <p id="risk-answer"></p>
       <p class="trigger" id="risk-trigger"></p>
     </article>
-    <article class="card pop">
+    <article class="card rule pop">
       <h2>When we stop</h2>
       <ul class="stops">
         <li><b>Day 90</b><span>Under 10 real cases, or no hospital offers 12%</span></li>
@@ -371,7 +354,7 @@
       <article class="card gate pop"><span class="pin">3</span><h2>Make it repeat</h2><p class="when">2028</p><div class="money">₹23 lakh</div><p class="why-sum">12 months of costs, secured before full-time</p><p><b>Pass</b>4 a month for 3 months, then full-time</p><p><b>Stop</b>Under 2 a month by Sep</p></article>
       <article class="card gate pop"><span class="pin">4</span><h2>Second country</h2><p class="when">2029</p><div class="money">₹55 lakh</div><p><b>Pass</b>A local partner, and country one pays its way</p><p><b>Stop</b>Country one not covering costs</p></article>
     </div>
-    <article class="card team pop">
+    <article class="card rule team pop">
       <h2 class="lg">Who does it<small>One founder today. We say which seats are empty.</small></h2>
       <div class="people">
         <div class="founder"><span class="av">M</span><p><b>Mayank, founder</b>Product manager, about seven years building software and AI products. Part-time until four patients a month, three months running.</p><ul><li>Product and AI background</li><li>Contacts in Mauritius and the US</li></ul></div>
@@ -383,7 +366,7 @@
         </ul>
       </div>
     </article>
-    <article class="card mint pop">
+    <article class="card rule mint pop">
       <h2>Milestones worth celebrating</h2>
       <ol class="miles">
         <li>A written commission of 12% or more</li>
@@ -399,6 +382,7 @@
 
 <!-- 11 ask -->
 <section class="slide" id="ask" aria-labelledby="h-ask">
+<img class="horizon" id="ask-hills" alt="">
 <div class="wrap">
   <h1 id="h-ask"><span>Pay nothing</span> until the evidence exists.</h1>
   <div class="grid g-ask">
@@ -416,7 +400,7 @@
       </div>
       <div class="release" aria-live="polite"><i class="lock">{{i:lock}}</i><p id="release"></p></div>
     </article>
-    <article class="card peach pop">
+    <article class="card rule peach pop">
       <h2>The most you can lose</h2>
       <div class="big">₹3.5 lakh</div>
       <p class="unit">Enough for a bad 2027 as well as the expected one.</p>
@@ -424,7 +408,7 @@
       <dl class="uses"><dt>Set-up, legal, website</dt><dd>₹75,000</dd><dt>Running costs, Jul–Dec 2027</dt><dd>₹1.8 lakh</dd><dt>Serving two patients, a bad year</dt><dd>₹80,000</dd><dt>Spare</dt><dd>₹15,000</dd></dl>
       <p class="foot">A bad year is two patients at ₹40,000 each to serve. If more come, their commissions pay the extra.</p>
     </article>
-    <article class="card pop">
+    <article class="card rule pop">
       <h2>What you must believe</h2>
       <ul class="ticks">
         <li>{{i:check}}Hospitals will pay 12% or more <em>tested first</em></li>
@@ -432,7 +416,7 @@
         <li>{{i:check}}₹30,000 can serve a patient <em>tested in 2027</em></li>
       </ul>
     </article>
-    <article class="card sky ends pop">
+    <article class="card rule sky ends pop">
       <h2>How this can end for you</h2>
       <div class="three">
         <div><span>Test fails</span><b>₹0</b><small>leaves your account</small></div>
