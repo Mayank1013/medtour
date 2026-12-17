@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | **Pitch deck** | [`index.html`](index.html), interactive. Download it and open it in a browser |
-| **One family, start to finish** | [Interactive example](https://mayank1013.github.io/medtour/#story): an invented family, from first message to home again |
+| **The journey** | [Interactive, illustrated example](https://mayank1013.github.io/medtour/#story): an invented family, from first message to home again |
 | **Cash model** | [`model.py`](model.py). Run `python3 model.py` |
 | **Deck source** | [`deck/`](deck). Run `npm install && npm run build` |
 

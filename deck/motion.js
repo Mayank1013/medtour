@@ -11,6 +11,8 @@ function from(els,frame,{at=0,each=0,dur=560,ease:easing=OUT,pseudo}={}){
   if(pseudo)o.pseudoElement=pseudo;
   el.animate([{...(calm?{opacity:0}:frame),offset:0}],o)})}
 const fade=(e,o)=>from(e,{opacity:0},o),rise=(e,o)=>from(e,{opacity:0,translate:'0 9px'},o),slide=(e,o)=>from(e,{opacity:0,translate:'-10px 0'},o);
+/* a piece of the model being set down on its base */
+const drop=(e,o)=>from(e,{opacity:0,translate:'0 -18px'},{dur:600,...o});
 const pop=(e,o)=>from(e,{opacity:0,scale:'.55'},{ease:POP,...o});
 const grow=(e,axis,o)=>{if(!calm)from(e,{scale:axis==='x'?'0 1':'1 0'},o)};
 /* lists whose items are two cells each (term and value) arrive row by row */
@@ -41,6 +43,58 @@ function punch(h){
  const rest=[];for(let n=lead.nextSibling;n;n=n.nextSibling)rest.push(n);if(!rest.length)return;
  const i=document.createElement('i');i.className='p';i.append(...rest);h.append(i)}
 
+/* ---------- the journey's choreography: each piece says how it arrives (data-k) and when (data-t, ms) ---------- */
+const BOUNCE='cubic-bezier(.34,1.4,.5,1)',GLIDE='cubic-bezier(.35,.05,.3,1)';
+const clip=(a,b,lift)=>[{clipPath:`inset(${a})`,translate:lift||'0 0',offset:0},{clipPath:`inset(${b})`,translate:'0 0',offset:1}];
+const at=(x,y)=>`${x}px ${y}px`;
+/* kind: how long, what easing, and where it starts (x,y is the distance it travels) */
+const MOVES={
+ drop:[640,BOUNCE,()=>[{opacity:0,translate:'0 -36px',offset:0},{opacity:1,offset:.35}]],
+ rise:[780,OUT,()=>clip('100% -30% -30% -30%','-30% -30% -30% -30%','0 18px')],
+ pop:[540,BOUNCE,()=>[{opacity:0,scale:'.2',offset:0},{opacity:1,offset:.3}]],
+ grow:[700,BOUNCE,()=>[{opacity:0,scale:'0',offset:0},{opacity:1,offset:.25}]],
+ move:[900,OUT,(x,y)=>[{opacity:0,translate:at(x,y),offset:0},{opacity:1,offset:.25}]],
+ walk:[1100,GLIDE,(x,y)=>[{opacity:0,translate:at(x,y),offset:0},{opacity:1,offset:.15}]],
+ land:[1900,'cubic-bezier(.22,.55,.3,1)',(x,y)=>[{opacity:0,translate:at(x,y),offset:0},{opacity:1,offset:.18},{translate:at(x*.13,y*.05),offset:.74}]],
+ summon:[750,BOUNCE,(x,y)=>[{opacity:0,translate:at(x,y),scale:'.12',offset:0},{opacity:1,offset:.3}]],
+ raise:[620,BOUNCE,()=>[{opacity:0,translate:'0 40px',offset:0},{opacity:1,offset:.35}]],
+ slam:[540,'ease-in',()=>[{opacity:0,scale:'2.3',offset:0},{opacity:1,scale:'.9',offset:.6},{scale:'1.08',offset:.82}]],
+ flip:[600,OUT,()=>[{scale:'1 0',offset:0},{scale:'1 1.18',offset:.7}]],
+ sweep:[440,OUT,()=>[{scale:'0 1',offset:0}]],
+ fade:[520,'ease-out',()=>[{opacity:0,offset:0}]],
+ light:[540,'linear',()=>[{opacity:0,offset:0},{opacity:1,offset:.55},{opacity:.4,offset:.76}]],
+ wipe:[700,OUT,()=>clip('-40% 100% -40% -10%','-40% -10% -40% -10%')],
+ print:[950,OUT,()=>clip('100% -10% -10% -10%','-10% -10% -10% -10%')],
+ draw:[400,OUT,()=>[{strokeDasharray:'1 1',strokeDashoffset:1,offset:0},{strokeDasharray:'1 1',strokeDashoffset:0,offset:1}]],
+ li:[480,OUT,()=>[{opacity:0,translate:'-16px 0',offset:0}]],
+ say:[520,BOUNCE,()=>[{opacity:0,translate:'0 14px',scale:'.92',offset:0},{opacity:1,offset:.4}]],
+ word:[760,OUT,()=>[{opacity:0,translate:'0 .45em',filter:'blur(8px)',offset:0}]],
+ /* passing touches: invisible at rest, so they only exist while they play */
+ ping:[1300,'linear',()=>[{opacity:0,translate:'0 10px',offset:0},{opacity:1,translate:'0 0',offset:.18},{opacity:1,offset:.76},{opacity:0,translate:'0 -12px',offset:1}]],
+ send:[1700,'ease-in-out',(x,y)=>[{opacity:0,translate:'0 0',offset:0},{opacity:1,offset:.14},{opacity:1,translate:at(x*.45,y*.72),offset:.55},{opacity:0,translate:at(x,y),offset:1}]],
+ float:[1900,'ease-out',(x,y)=>[{opacity:0,translate:'0 0',offset:0},{opacity:.95,offset:.22},{opacity:0,translate:at(x,y),offset:1}]]};
+const PASSING=['ping','send','float'];
+function play(root,{base=0,only='[data-k]'}={}){
+ if(!root)return;
+ root.querySelectorAll(only).forEach(el=>{
+  if(el.closest('.leaving'))return;
+  const k=el.dataset.k,m=MOVES[k];if(!m)return;
+  if(calm){if(!PASSING.includes(k)&&(el.classList.contains('it')||!el.closest('.it')))el.animate([{opacity:0,offset:0}],{duration:260,fill:'backwards'});return}
+  const [dur,easing,frames]=m,[x,y]=(el.dataset.f||'0,0').split(',').map(Number),delay=base+Number(el.dataset.t||0),duration=Number(el.dataset.d)||dur;
+  el.animate(frames(x,y),{duration,delay,easing,fill:PASSING.includes(k)?'none':'backwards'});
+  if(k==='walk')stride(el,delay,duration)})}
+/* legs swing and the body bobs for as long as someone is on the way */
+function stride(el,delay,duration){
+ const beat=250,steps=Math.max(2,Math.round(duration/beat)),swing=(deg)=>[0,deg,0,-deg,0].map(d=>({rotate:`${d}deg`}));
+ el.querySelectorAll('.leg').forEach(l=>l.animate(swing(l.classList.contains('a')?26:-26),{duration:beat*2,delay,iterations:steps/2}));
+ el.querySelectorAll('.gait').forEach(g=>g.animate([{translate:'0 0'},{translate:'0 -3.5px'},{translate:'0 0'}],{duration:beat,delay,iterations:steps}))}
+/* the last scene lifts off while the next one is being set down */
+function leave(svg){
+ if(calm||document.hidden){svg.remove();return}
+ svg.classList.add('leaving');svg.setAttribute('aria-hidden','true');svg.querySelector('.plinth')?.remove();
+ svg.querySelectorAll('.it').forEach((el,i)=>el.animate([{opacity:0,translate:'0 -30px',offset:1}],{duration:230,delay:Math.min(i*14,130),easing:'ease-in',fill:'forwards'}));
+ setTimeout(()=>svg.remove(),400)}
+
 const SCENES={
  problem(){pop('.q',{at:160,each:70});draw('#q-lines path',{at:420,each:90});pop('#q-lines .dot',{at:1150});rise('.answer',{at:800});
   slide('.who .ticks li',{at:420,each:90});fade('.towers b, .towers span',{at:500,each:70})},
@@ -50,7 +104,7 @@ const SCENES={
  stay(){from('.hub',{opacity:0,scale:'.86'},{at:120,dur:700});fade('#o-lines .halo',{at:520});pop('.spoke>i',{at:320,each:100});fade('.spoke p',{at:420,each:100});
   draw('#o-lines path',{at:520,each:90,dur:650});pop('#o-lines .end',{at:1000,each:90});
   rise('.nights li',{at:850,each:130});count('#fam-total',{at:300,dur:1000});rows('#fam-cost>*',2,350,90);rows('.sens tbody tr',1,800,120)},
- story(){slide('#stops li',{at:120,each:70});fade('.where span',{at:200,each:250});pop('#walker',{at:700});rise('#tale-text>*, .tale-nav',{at:200,each:70});rise('#prop>*',{at:420,each:120});rise('.tally>*',{at:450,each:50})},
+ story(){slide('#stops li',{at:120,each:70});fade('.where span',{at:600});pop('#walker',{at:700});from('#art .plinth',{opacity:0,translate:'0 34px',scale:'1'},{at:80,dur:850});play($('story'),{base:420});rise('#tale-text .when, #tale-text .say, .tale>.rule-line, .tale-nav',{at:250,each:90});rise('.tally>*',{at:600,each:120})},
  market(){count('.dots .huge',{at:150});slide('.bars li',{at:250,each:60});
   rows('.why>*',2,350,120);rise('.firsts>*',{at:650,each:110})},
  edge(){from('.wheelbox .core',{opacity:0,scale:'.8'},{at:100,dur:800});fade('.wheelbox .c1, .wheelbox .c2',{at:550,each:220});
@@ -88,8 +142,17 @@ function turn(old,next,dir){
 
 /* what an action changes, moves */
 const act={
- step(){rise('#tale-text>*',{each:35,dur:420});rise('#prop .chat>*, #prop .picks>*, #prop .booked>*, #prop .daylist>*, #prop .voice, #prop .billcheck tr, #prop .earn, #prop .kept, #prop .note',{each:70,dur:480});rise('#t-total',{dur:420})},
- pick(){rise('#t-total, #t-lines, #t-us, #prop .voice.late',{each:40,dur:420})},
+ step(){play($('story'),{base:160});rise('#tale-text .when, #tale-text .say, .tale>.rule-line',{each:80,dur:460});
+  if(!calm)$('walker').animate([{translate:'0 0'},{translate:'0 -12px',offset:.45},{translate:'0 0'}],{duration:720,easing:'ease-in-out'})},
+ /* she walks over to the hospital just chosen, which gives a small hop */
+ pick(x,y){rise('#t-total, #t-lines, #t-get',{each:40,dur:420});if(calm)return;
+  const girl=document.querySelector('#art .art-svg:not(.leaving) .girl');
+  if(girl){girl.animate([{translate:`${x}px ${y}px`,offset:0}],{duration:900,easing:GLIDE,fill:'backwards'});stride(girl,0,900)}
+  q('#art .art-svg:not(.leaving) .pick.on [data-k="rise"]').forEach(el=>el.animate([{translate:'0 0'},{translate:'0 -16px',offset:.4},{translate:'0 0'}],{duration:520,easing:'ease-in-out'}));
+  from('#art .art-svg:not(.leaving) .pick.on [data-tag]',{opacity:0,scale:'.4'},{dur:520,ease:BOUNCE})},
+ again(){play($('story'),{only:'[data-again], #prop .voice.late'});rise('#t-total, #t-lines',{each:40,dur:420})},
+ money(id,start,wait=0){count($(id),{start,at:wait/TEMPO,dur:950})},
+ leave,still:()=>calm,
  worry(){rise('#q-answer',{dur:420});draw('#q-lines path.on',{dur:600})},
  stage(){rise('#quotes .past, #verdict',{each:50,dur:420})},
  hospital(){if(!calm)from('#quotes .on',{backgroundColor:'rgba(255,255,255,0)'},{dur:450})},
@@ -117,10 +180,10 @@ function init(replay){
  set(!prefersLess||choice==='on');
  q('.seg').forEach(seg=>follow(seg,'[aria-pressed="true"]',Object.assign(document.createElement('u'),{className:'thumb'})));
  follow($('chapters'),'[aria-current]',Object.assign(document.createElement('u'),{className:'here'}));
- const b=$('motion');
+ const b=$('motion'),here=$('motion-here');
  if(prefersLess){b.hidden=false;
-  const label=()=>{b.setAttribute('aria-pressed',!calm);b.querySelector('span').textContent=calm?'Play animations':'Stop animations'};
-  b.onclick=()=>{set(calm);try{localStorage.setItem('medtour-motion',calm?'off':'on')}catch(e){}label();replay()};label()}
+  const label=()=>{b.setAttribute('aria-pressed',!calm);b.querySelector('span').textContent=calm?'Play animations':'Stop animations';here.hidden=!calm};
+  b.onclick=()=>{set(calm);try{localStorage.setItem('medtour-motion',calm?'off':'on')}catch(e){}label();replay()};here.onclick=b.onclick;label()}
  slide('#chapters li button',{at:120,each:35})}
 
 return{init,enter,turn,punch,...act}})();

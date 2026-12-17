@@ -1,7 +1,7 @@
 /* ---------- chapters ---------- */
 const ORDER=['open','problem','product','stay','story','market','edge','model','first','numbers','risks','plan','ask'];
-const NEXT={open:'What goes wrong for a family today?',problem:'So what do we give them?',product:'And where do they stay, and what do they eat?',stay:'Show me one family, start to finish',story:'Is there a market for it?',market:'Why would anyone pick us?',edge:'How do we make money?',model:'How do we find the first patients?',first:'What does it add up to?',numbers:'What could kill it?',risks:'What happens next, and who does it?',plan:'What are you asking me for?',ask:'Watch it again from the start'};
-const NAMES={open:'Opening',problem:'The problem',product:'The product',stay:'The stay',story:'One family',market:'The market',edge:'Our edge',model:'Business model',first:'First patients',numbers:'The numbers',risks:'Risks',plan:'Roadmap and team',ask:'The ask'};
+const NEXT={open:'What goes wrong for a family today?',problem:'So what do we give them?',product:'And where do they stay, and what do they eat?',stay:'Walk through one family’s journey',story:'Is there a market for it?',market:'Why would anyone pick us?',edge:'How do we make money?',model:'How do we find the first patients?',first:'What does it add up to?',numbers:'What could kill it?',risks:'What happens next, and who does it?',plan:'What are you asking me for?',ask:'Watch it again from the start'};
+const NAMES={open:'Opening',problem:'The problem',product:'The product',stay:'The stay',story:'The journey',market:'The market',edge:'Our edge',model:'Business model',first:'First patients',numbers:'The numbers',risks:'Risks',plan:'Roadmap and team',ask:'The ask'};
 const state={slide:'open',scn:'Base',bill:6000,comm:15,pace:1,team:190000,rules:true,heatBill:6000,heatComm:15,q:0,risk:0,stage:'before',hosp:1,fam:0,step:0,pick:1,slow:false,seen:{}};
 const all=s=>document.querySelectorAll(s);
 const usd=n=>'$'+n.toLocaleString('en-US');
@@ -93,16 +93,16 @@ function sensitivity(){
   return`<tr><th scope="row">${money(x)}</th><td>${money(r.keep)}</td><td class="${r.end<0?'neg':''}">${money(r.end)}</td></tr>`}).join('')}
 all('[data-fam]').forEach(b=>b.onclick=()=>{const before=+$('fam-total').textContent.replace(/\D/g,'');family(+b.dataset.fam);Motion.family(before)});
 
-/* ---------- one family, start to finish: invented people, hospitals and prices ---------- */
+/* ---------- the journey, start to finish: invented people, hospitals and prices ---------- */
 const BLOOD=200,ICU=450,NIGHT=150;
 const STEPS=[
- {k:'Message',when:()=>'4 weeks before',h:'Élodie sends one message',p:'Her father needs a heart bypass. She attaches his reports.',rule:'We reply within 24 hours.'},
- {k:'Quotes',when:()=>'3 days later',h:'Three written quotes',p:'Same operation, three prices. Choose one for them.',rule:'Within 72 hours, and free to compare.'},
- {k:'Booking',when:()=>'2 weeks before',h:'Everything is booked around him',p:'They take the $149 care plan. The stay, food and pickup are agreed before they fly.',rule:'They see what it costs before they fly.'},
- {k:'Arrival',when:()=>'Days 1 and 2',h:'Met at the airport',p:'One named coordinator takes them to the room, then to the surgeon.',rule:'One named person beside them.'},
- {k:'Surgery',when:()=>'Day 4',h:'The operation',p:'The hospital operates. We stay with Élodie and keep home informed.',rule:'We pass on what the hospital says. We give no medical advice.'},
- {k:'The bill',when:s=>s?'Day 13':'Day 11',h:'The bill, line by line',p:'We check it against the quote before they pay the balance.',rule:'They pay the hospital. We never hold their money.'},
- {k:'Home',when:s=>s?'Day 18':'Day 16',h:'Home, with his records',p:'A doctor in Port Louis gets the records. On day 30 we ask for one introduction.',rule:'The hospital pays us about two months later.'}];
+ {k:'Message',when:()=>'4 weeks before',h:'Élodie sends one message',p:'Her father needs a heart bypass. She sends his reports from home.',rule:()=>'Nothing is shared without her yes. We reply within 24 hours.'},
+ {k:'Quotes',when:()=>'3 days later',h:'Three written quotes',p:'Same operation, three prices. Pick one for them.',rule:()=>'We would earn most from C, so every quote prints our commission.'},
+ {k:'Booking',when:()=>'2 weeks before',h:'Everything is booked',p:'They take the $149 care plan. All of this is agreed before they fly.',rule:()=>'They see what it costs before they fly.'},
+ {k:'Arrival',when:()=>'Days 1 and 2',h:'Met at the airport',p:'A coordinator takes them to the room, then to the surgeon.',rule:()=>'One named person stays beside them.'},
+ {k:'Surgery',when:()=>'Day 4',h:'The operation',p:'The hospital operates. We stay with Élodie and keep home informed.',rule:()=>'We pass on what the hospital says. We give no medical advice.'},
+ {k:'The bill',when:s=>s?'Day 13':'Day 11',h:'The bill, line by line',p:'We check it against the quote before they pay the balance.',rule:()=>'They pay the hospital. We never hold their money.'},
+ {k:'Home',when:s=>s?'Day 18':'Day 16',h:'Home, with his records',p:'A doctor in Port Louis gets the records. On day 30 we ask for one introduction.',rule:s=>`The hospital pays us about two months later. The plan assumes a $6,000 bill; the $149 fee${s?' and the two extra days of support are':' is'} not counted here.`}];
 /* what one choice of hospital and one recovery add up to */
 function sums(pick,slow){
  const h=HOSP[pick],quote=sum(h.parts),f=FAM[0],days=f.days[4]+(slow?2:0),nights=days-1;
@@ -110,51 +110,79 @@ function sums(pick,slow){
  if(/Blood/.test(h.not))extras.push(['Blood',BLOOD]);
  if(slow){if(/ICU/.test(h.not))extras.push(['One more ICU day',ICU]);if(/room/.test(h.not))extras.push(['One more room night',NIGHT])}
  const extra=sum(extras.map(e=>e[1])),stay=nights*f.room+nights*f.people*f.meal+f.rides;
- return{h,quote,extras,extra,bill:quote+extra,stay,days,commission:quote*.15}}
+ return{h,name:h.n,parts:h.parts,quote,extras,extra,bill:quote+extra,stay,days,commission:quote*.15}}
 const about=n=>'about '+usd(Math.round(n/10)*10);
 function propFor(i){
  const x=sums(state.pick,state.slow),f=FAM[0];
- if(i===0)return`<div class="chat"><p class="them"><small>Élodie</small>My father needs a heart bypass. His reports are attached.</p><p class="us"><small>medtour</small>We have them. May we share them with three hospitals in India?</p><p class="them"><small>Élodie</small>Yes, please.</p></div><p class="note">No report goes anywhere without that yes.</p>`;
- if(i===1)return`<div class="picks" role="group" aria-label="Choose a hospital">${HOSP.map((h,k)=>`<button data-pick="${k}" aria-pressed="${k===state.pick}"><b>${h.n}</b><em>${usd(sum(h.parts))}</em><span>Leaves out ${h.not.toLowerCase().replace('icu','ICU')}</span><small>We would earn ${usd(sum(h.parts)*.15)}</small></button>`).join('')}</div><p class="note">We would earn most from C. That is why every quote prints our commission.</p>`;
- if(i===2)return`<ul class="booked">${[['{{i:file-text}}','Visas','e-Medical visa for him, attendant visa for her'],['{{i:bed-double}}','Stay',f.stay],['{{i:utensils}}','Food',f.food],['{{i:car-front}}','Pickup',f.ride],['{{i:languages}}','Language',f.lang],['{{i:check}}','Bill','Checked against the quote before they leave']].map(([ic,k,v])=>`<li>${ic}<b>${k}</b><span>${v}</span></li>`).join('')}</ul>`;
- if(i===3)return`<ol class="daylist"><li><b>Day 1</b><span>Wheelchair pickup. We see the room with them and set up meals.</span></li><li><b>Day 2</b><span>The surgeon, with the interpreter. The hospital checks he is fit for surgery.</span></li><li><b>Evening</b><span>A first voice note to the family in Mauritius.</span></li></ol>`;
+ if(i===0)return`<div class="chat"><p class="them" data-k="say" data-t="350"><small>Élodie</small>My father needs a heart bypass. His reports are attached.</p><p class="us" data-k="say" data-t="3500"><small>medtour</small>May we share them with three hospitals in India?</p></div>`;
+ if(i===1)return`<div class="picks" role="group" aria-label="Choose a hospital">${HOSP.map((h,k)=>`<button data-k="li" data-t="${250+k*270}" data-pick="${k}" aria-pressed="${k===state.pick}"><i></i><b>${h.n}</b><em>${usd(sum(h.parts))}</em><span>Leaves out ${h.not.toLowerCase().replace('icu','ICU')}</span><small>we earn ${usd(sum(h.parts)*.15)}</small></button>`).join('')}</div>`;
+ if(i===2)return`<ul class="booked">${[['{{i:file-text}}','e-Medical visas'],['{{i:bed-double}}','Ground-floor room, 8 minutes away'],['{{i:utensils}}','Vegetarian, low-salt meals'],['{{i:car-front}}',f.ride],['{{i:languages}}','French interpreter'],['{{i:check}}','Bill checked before they leave']].map(([ic,t],n)=>`<li data-k="li" data-t="${200+n*80}"><b data-k="pop" data-t="${[1150,1700,2250,2950,3000,3600][n]}">${ic}</b><span>${t}</span></li>`).join('')}</ul>`;
+ if(i===3)return`<ol class="daylist"><li data-k="li" data-t="350"><b>Day 1</b><span>Wheelchair pickup, the room, the first meal.</span></li><li data-k="li" data-t="700"><b>Day 2</b><span>The surgeon, with the interpreter.</span></li><li data-k="li" data-t="1050"><b>Evening</b><span>A voice note to the family in Mauritius.</span></li></ol>`;
  if(i===4){const add=x.extra-(/Blood/.test(x.h.not)?BLOOD:0);
-  return`<div class="voice"><i>{{i:message-circle}}</i><p><small>To the family in Mauritius, day 4</small>The surgeon says the operation is done. He is in intensive care, and Élodie can see him tonight.</p></div>${state.slow?`<div class="voice late"><i>{{i:message-circle}}</i><p><small>Day 5, the same evening we hear</small>The hospital is keeping him a day longer in intensive care, then a day longer in the ward. This adds ${usd(add)} to the bill.</p></div>`:''}`}
- if(i===5){const row=(a,b,c,cls='')=>`<tr class="${cls}"><th scope="row">${a}</th><td>${b}</td><td>${c}</td></tr>`,over=x.bill-x.quote;
-  return`<table class="billcheck"><thead><tr><td></td><th scope="col">Quoted</th><th scope="col">Billed</th></tr></thead><tbody>${['Surgery and theatre','Ward and ICU','Tests and medicines'].map((n,k)=>row(n,usd(x.h.parts[k]),usd(x.h.parts[k]))).join('')}${x.extras.map(([n,v])=>row(n,'left out',usd(v),'extra')).join('')}${row(x.h.n,usd(x.quote),usd(x.bill),'tot')}</tbody></table><p class="note ${over?'warn':''}">${over?`${usd(over)} over the quote, all of it on the “left out” list. We take no commission on it.`:'Billed exactly as quoted.'}</p>`}
+  return`<div class="voice" data-k="say" data-t="1900"><i>{{i:message-circle}}</i><p><small>To the family, day 4</small>The surgeon says the operation is done. He is in intensive care, and Élodie can see him tonight.</p></div>${state.slow?`<div class="voice late" data-k="say" data-t="250"><i>{{i:message-circle}}</i><p><small>Day 5</small>The hospital is keeping him a day longer in intensive care, then in the ward. This adds ${usd(add)}.</p></div>`:''}`}
+ if(i===5){const over=x.bill-x.quote,end=1250+(3+x.extras.length)*300;
+  return`<div class="compare"><p data-k="say" data-t="350"><span>Quoted</span><b id="c-quote">${usd(x.quote)}</b></p>{{i:arrow-right}}<p class="${over?'over':''}" data-k="say" data-t="${end}"><span>Billed</span><b id="c-bill">${usd(x.bill)}</b></p></div><p class="note ${over?'warn':''}" data-k="say" data-t="${end+600}">${over?`${usd(over)} over, all of it on the “left out” list. We take no commission on it.`:'Billed exactly as quoted.'}</p>`}
  const commission=x.commission*90,keep=commission-30000;
- return`<dl class="earn"><dt>Commission, 15% of the ${usd(x.quote)} quote</dt><dd>${money(commission)}</dd><dt>Our cost to serve them</dt><dd>−${money(30000)}</dd></dl><div class="kept"><span>We keep</span><b>${money(keep)}</b></div><p class="note">The plan assumes a $6,000 bill, and this one is ${x.quote<6000?'smaller':'bigger'}. The $149 fee is not counted${state.slow?', nor are the two extra days of support':''}.</p>`}
+ return`<dl class="earn"><dt data-k="li" data-t="500">Commission, 15% of the ${usd(x.quote)} quote</dt><dd data-k="li" data-t="600">${money(commission)}</dd><dt data-k="li" data-t="1000">Our cost to serve them</dt><dd data-k="li" data-t="1100">−${money(30000)}</dd></dl><p class="kept" data-k="say" data-t="1900"><span>We keep</span><b id="kept">${money(keep)}</b></p>`}
 function tally(){
- const i=state.step,x=sums(state.pick,state.slow),slow=state.slow&&i>=4,y=sums(state.pick,slow),lines=[];
- if(i>=1)lines.push([i<5?`${x.h.n}, quoted`:`${x.h.n}, billed`,usd(i<5?x.quote:x.bill)]);
- if(i>=2)lines.push([`Room, meals, rides, ${y.days} days`,usd(y.stay)],['Care plan, to medtour',usd(CARE)]);
- const total=sum(lines.map((l,k)=>k===0?(i<5?x.quote:x.bill):k===1?y.stay:CARE));
+ const i=state.step,x=sums(state.pick,state.slow),y=sums(state.pick,state.slow&&i>=4),lines=[];
+ if(i>=1)lines.push([i<5?'hospital quote':'hospital bill',i<5?x.quote:x.bill]);
+ if(i>=2)lines.push([`stay, ${y.days} days`,y.stay],['care plan',CARE]);
+ const total=sum(lines.map(l=>l[1]));
  $('t-total').textContent=i<1?'$0':i<2?usd(total):about(total);
- $('t-lines').innerHTML=lines.length?lines.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join(''):'<dt>Nothing yet. Comparing is free.</dt><dd></dd>';
- $('t-us').innerHTML=`<dt>Care plan</dt><dd>${i<2?'—':usd(CARE)}</dd><dt>Commission</dt><dd>${i<1?'—':i<6?'after treatment':money(x.commission*90)}</dd>`}
-let playing=0;
-function stopPlay(){clearTimeout(playing);playing=0;const b=$('step-play');b.setAttribute('aria-pressed','false');b.querySelector('span').textContent='Play it for me'}
+ $('t-lines').innerHTML=lines.length?lines.map(([k,v])=>`<div><dt>${k}</dt><dd>${usd(v)}</dd></div>`).join(''):'<div><dt>Comparing is free.</dt></div>';
+ const us=[];
+ if(i>=2)us.push(['care plan',usd(CARE)]);
+ if(i>=1)us.push(['commission',i<6?'after treatment':money(x.commission*90)]);
+ $('t-get').textContent=i<2?'Nothing yet':i<6?usd(CARE):`${money(x.commission*90)} + ${usd(CARE)}`;
+ $('t-us').innerHTML=(us.length?us:[['Nothing until they choose.','']]).map(([k,v])=>`<div><dt>${k}</dt>${v?`<dd>${v}</dd>`:''}</div>`).join('')}
+/* the model for this moment; choosing a hospital on the drawing is the same as choosing it in the list */
+let sceneStep=-1;
+function scene(){
+ const box=$('art'),old=box.querySelector('.art-svg:not(.leaving)');
+ box.querySelectorAll('.leaving').forEach(e=>e.remove());
+ box.insertAdjacentHTML('afterbegin',Art.draw(state.step,state,sums(state.pick,state.slow)));
+ const now=box.firstElementChild;
+ if(old){if(sceneStep!==state.step)Motion.leave(old);else old.remove()}
+ sceneStep=state.step;
+ now.querySelectorAll('.pick').forEach(g=>g.onclick=()=>choose(+g.dataset.h))}
+function choose(k){
+ stopPlay();if(k===state.pick)return;const was=Art.spot(state.pick),now=Art.spot(k);state.pick=k;
+ all('#prop [data-pick]').forEach(o=>o.setAttribute('aria-pressed',+o.dataset.pick===k));scene();tally();Motion.pick(was[0]-now[0],was[1]-now[1])}
+/* the model leans a little towards the pointer */
+$('art').addEventListener('pointermove',e=>{const svg=$('art').querySelector('.art-svg:not(.leaving)');if(!svg||e.pointerType!=='mouse'||Motion.still())return;
+ const r=$('art').getBoundingClientRect();svg.style.transform=`perspective(1100px) rotateX(${(.5-(e.clientY-r.top)/r.height)*6}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*9}deg)`});
+$('art').addEventListener('pointerleave',()=>all('#art .art-svg').forEach(s=>s.style.transform=''));
+/* a headline arrives word by word */
+const words=t=>t.split(' ').map((w,n)=>`<span class="w" data-k="word" data-t="${n*90}">${w}</span>`).join(' ');
+let playing=0;const PACE=5800;
+function stopPlay(){clearTimeout(playing);playing=0;$('play-bar').getAnimations().forEach(a=>a.cancel());const b=$('step-play');b.setAttribute('aria-pressed','false');b.querySelector('span').textContent='Play it for me'}
 function step(i,quiet){
- state.step=i;const s=STEPS[i],last=i===STEPS.length-1;
- all('#stops button').forEach((b,k)=>{b.classList.toggle('done',k<i);k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');b.querySelector('span').textContent=STEPS[k].when(state.slow)});
+ state.step=i;const s=STEPS[i],last=i===STEPS.length-1,before=Number($('t-total').textContent.replace(/\D/g,''));
+ all('#stops button').forEach((b,k)=>{b.classList.toggle('done',k<i);k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
  $('journey').style.setProperty('--at',i);
- $('tale-text').innerHTML=`<p class="when">${s.when(state.slow)}</p><h2>${s.h}</h2><p class="say">${s.p}</p><p class="rule-line">{{i:shield-check}}<span>${s.rule}</span></p>`;
+ $('tale-text').innerHTML=`<p class="when">${s.when(state.slow)}</p><h2>${words(s.h)}</h2><p class="say">${s.p}</p>`;
+ $('tale-rule').textContent=s.rule(state.slow);
  $('prop').innerHTML=propFor(i);
  $('slow').hidden=i!==4;
  $('step-next').querySelector('span').textContent=last?'Start again':`Next: ${STEPS[i+1].k.toLowerCase()}`;$('step-next').classList.toggle('quiet',last);
- all('#prop [data-pick]').forEach(b=>b.onclick=()=>{stopPlay();state.pick=+b.dataset.pick;all('#prop [data-pick]').forEach(o=>o.setAttribute('aria-pressed',o===b));tally();Motion.pick()});
- tally();
+ all('#prop [data-pick]').forEach(b=>b.onclick=()=>choose(+b.dataset.pick));
+ scene();tally();
  if(state.slide==='story')$('pager').classList.toggle('quiet',!last);
- if(!quiet)Motion.step()}
-$('stops').innerHTML=STEPS.map((s,i)=>`<li><button data-step="${i}"><i></i><b>${s.k}</b><span></span></button></li>`).join('');
+ if(quiet)return;
+ Motion.step();
+ /* only figures the deck works out count up; quoted prices and the bill just arrive */
+ if(i>=2)Motion.money('t-total',before,200);
+ if(i===6)Motion.money('kept',0,1900)}
+$('stops').innerHTML=STEPS.map((s,i)=>`<li><button data-step="${i}"><i></i><b>${s.k}</b></button></li>`).join('');
 all('#stops button').forEach(b=>b.onclick=()=>{stopPlay();step(+b.dataset.step)});
 $('step-next').onclick=()=>{stopPlay();step((state.step+1)%STEPS.length)};
 $('step-play').onclick=()=>{
  if(playing){stopPlay();return}
  if(state.step===STEPS.length-1)step(0);
  const b=$('step-play');b.setAttribute('aria-pressed','true');b.querySelector('span').textContent='Pause';
- const on=()=>{playing=setTimeout(()=>{if(state.slide!=='story'){stopPlay();return}step(state.step+1);state.step<STEPS.length-1?on():stopPlay()},4500)};on()};
-all('[data-slow]').forEach(b=>b.onclick=()=>{stopPlay();state.slow=b.dataset.slow==='1';all('[data-slow]').forEach(o=>o.setAttribute('aria-pressed',o===b));step(state.step,true);Motion.pick()});
+ const on=()=>{$('play-bar').animate([{scale:'0 1'},{scale:'1 1'}],{duration:PACE});playing=setTimeout(()=>{if(state.slide!=='story'){stopPlay();return}step(state.step+1);state.step<STEPS.length-1?on():stopPlay()},PACE)};on()};
+all('[data-slow]').forEach(b=>b.onclick=()=>{stopPlay();state.slow=b.dataset.slow==='1';all('[data-slow]').forEach(o=>o.setAttribute('aria-pressed',o===b));step(state.step,true);Motion.again()});
 
 /* ---------- market: one in four thousand ---------- */
 let dotsAt=0;
