@@ -50,6 +50,7 @@ const SCENES={
  stay(){from('.hub',{opacity:0,scale:'.86'},{at:120,dur:700});fade('#o-lines .halo',{at:520});pop('.spoke>i',{at:320,each:100});fade('.spoke p',{at:420,each:100});
   draw('#o-lines path',{at:520,each:90,dur:650});pop('#o-lines .end',{at:1000,each:90});
   rise('.nights li',{at:850,each:130});count('#fam-total',{at:300,dur:1000});rows('#fam-cost>*',2,350,90);rows('.sens tbody tr',1,800,120)},
+ story(){slide('#stops li',{at:120,each:70});fade('.where span',{at:200,each:250});pop('#walker',{at:700});rise('#tale-text>*, .tale-nav',{at:200,each:70});rise('#prop>*',{at:420,each:120});rise('.tally>*',{at:450,each:50})},
  market(){count('.dots .huge',{at:150});slide('.bars li',{at:250,each:60});
   rows('.why>*',2,350,120);rise('.firsts>*',{at:650,each:110})},
  edge(){from('.wheelbox .core',{opacity:0,scale:'.8'},{at:100,dur:800});fade('.wheelbox .c1, .wheelbox .c2',{at:550,each:220});
@@ -87,6 +88,8 @@ function turn(old,next,dir){
 
 /* what an action changes, moves */
 const act={
+ step(){rise('#tale-text>*',{each:35,dur:420});rise('#prop .chat>*, #prop .picks>*, #prop .booked>*, #prop .daylist>*, #prop .voice, #prop .billcheck tr, #prop .earn, #prop .kept, #prop .note',{each:70,dur:480});rise('#t-total',{dur:420})},
+ pick(){rise('#t-total, #t-lines, #t-us, #prop .voice.late',{each:40,dur:420})},
  worry(){rise('#q-answer',{dur:420});draw('#q-lines path.on',{dur:600})},
  stage(){rise('#quotes .past, #verdict',{each:50,dur:420})},
  hospital(){if(!calm)from('#quotes .on',{backgroundColor:'rgba(255,255,255,0)'},{dur:450})},
