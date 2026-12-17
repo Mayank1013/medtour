@@ -1,6 +1,6 @@
 /* ---------- globe: a pale sphere, thin routes into India, one medical mark at a time ---------- */
 const $=id=>document.getElementById(id);
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const RAD=Math.PI/180;
 const vec=([lon,lat])=>{const a=lon*RAD,b=lat*RAD;return[Math.cos(b)*Math.sin(a),Math.sin(b),Math.cos(b)*Math.cos(a)]};
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];

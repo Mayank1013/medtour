@@ -1,8 +1,8 @@
 /* ---------- chapters ---------- */
-const ORDER=['open','problem','product','market','edge','model','first','numbers','risks','plan','ask'];
-const NEXT={open:'What goes wrong for a family today?',problem:'So what do we give them?',product:'Is there a market for it?',market:'Why would anyone pick us?',edge:'How do we make money?',model:'How do we find the first patients?',first:'What does it add up to?',numbers:'What could kill it?',risks:'What happens next, and who does it?',plan:'What are you asking me for?',ask:'Watch it again from the start'};
-const NAMES={open:'Opening',problem:'The problem',product:'The product',market:'The market',edge:'Our edge',model:'Business model',first:'First patients',numbers:'The numbers',risks:'Risks',plan:'Roadmap and team',ask:'The ask'};
-const state={slide:'open',scn:'Base',bill:6000,comm:15,pace:1,team:190000,rules:true,heatBill:6000,heatComm:15,q:0,risk:0,stage:'before',hosp:1,seen:{}};
+const ORDER=['open','problem','product','stay','market','edge','model','first','numbers','risks','plan','ask'];
+const NEXT={open:'What goes wrong for a family today?',problem:'So what do we give them?',product:'And where do they stay, and what do they eat?',stay:'Is there a market for it?',market:'Why would anyone pick us?',edge:'How do we make money?',model:'How do we find the first patients?',first:'What does it add up to?',numbers:'What could kill it?',risks:'What happens next, and who does it?',plan:'What are you asking me for?',ask:'Watch it again from the start'};
+const NAMES={open:'Opening',problem:'The problem',product:'The product',stay:'The stay',market:'The market',edge:'Our edge',model:'Business model',first:'First patients',numbers:'The numbers',risks:'Risks',plan:'Roadmap and team',ask:'The ask'};
+const state={slide:'open',scn:'Base',bill:6000,comm:15,pace:1,team:190000,rules:true,heatBill:6000,heatComm:15,q:0,risk:0,stage:'before',hosp:1,fam:0,seen:{}};
 const all=s=>document.querySelectorAll(s);
 const usd=n=>'$'+n.toLocaleString('en-US');
 function money(v){const s=v<0?'−':'',a=Math.abs(v);
@@ -36,11 +36,14 @@ function layoutWorry(){
  Object.assign(img.style,{left:left+'px',top:top+'px',width:iw+'px',height:ih+'px'});
  const chairTop=top+600*s,ax=left+350*s,ay=top+690*s;
  /* each worry is a route, drawn like the ones into India */
- let out='';all('.q').forEach(b=>{const t=Math.round(Math.max(8,+b.dataset.f*(chairTop-44))),x=b.offsetLeft+b.offsetWidth/2,y=t+b.offsetHeight;b.style.top=t+'px';
-  out+=`<path d="M${x} ${y}Q${(x+ax)/2+(x-ax)*.16} ${(y+ay)/2-(ay-y)*.12} ${ax} ${ay}" class="${+b.dataset.q===state.q?'on':''}"/>`});
- const pulse=calm?'':`<circle class="pulse" cx="${ax}" cy="${ay}" r="7"><animate attributeName="r" values="7;24" dur="4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="4s" repeatCount="indefinite"/></circle>`;
- $('q-lines').innerHTML=out+pulse+`<circle class="dot" cx="${ax}" cy="${ay}" r="6"/>`}
-all('.q').forEach(b=>b.onclick=()=>pickWorry(+b.dataset.q));
+ const svg=$('q-lines'),worries=[...all('.q')];
+ if(!svg.firstChild)svg.innerHTML=worries.map(()=>'<path pathLength="1"/>').join('')+'<circle class="pulse" r="7"><animate attributeName="r" values="7;24" dur="4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="4s" repeatCount="indefinite"/></circle><circle class="dot" r="6"/>';
+ const lines=svg.querySelectorAll('path');
+ worries.forEach((b,i)=>{const t=Math.round(Math.max(8,+b.dataset.f*(chairTop-44))),x=b.offsetLeft+b.offsetWidth/2,y=t+b.offsetHeight;b.style.top=t+'px';
+  lines[i].setAttribute('d',`M${x} ${y}Q${(x+ax)/2+(x-ax)*.16} ${(y+ay)/2-(ay-y)*.12} ${ax} ${ay}`);lines[i].classList.toggle('on',+b.dataset.q===state.q)});
+ svg.querySelectorAll('circle').forEach(c=>{c.setAttribute('cx',ax);c.setAttribute('cy',ay)});
+ svg.querySelector('.pulse').style.display=calm?'none':''}
+all('.q').forEach(b=>b.onclick=()=>{pickWorry(+b.dataset.q);Motion.worry()});
 
 /* ---------- product: sample comparison ---------- */
 const HOSP=[{n:'Hospital A',parts:[4100,1400,700],not:'Extra ICU days',over:2},{n:'Hospital B',parts:[3700,1300,600],not:'Blood, extra ICU days',over:20},{n:'Hospital C',parts:[4600,1600,900],not:'Extra room nights',over:0}];
@@ -51,12 +54,44 @@ function quotes(){
  $('quotes').innerHTML=`<div class="lab"></div>`+HOSP.map((h,i)=>`<button class="hd ${i===state.hosp?'on':''}" data-h="${i}" aria-pressed="${i===state.hosp}">${h.n}</button>`).join('')
   +row('Surgery and theatre',h=>usd(h.parts[0]))+row('Ward and ICU',h=>usd(h.parts[1]))+row('Tests and medicines',h=>usd(h.parts[2]))
   +row('Quoted total',h=>usd(sum(h)),'tot')+row('Not in the quote',h=>h.not)
-  +row(after?'Past bills ran over by':'Past bills against quotes',h=>after?`<b style="color:${h.over>5?'#a8432a':'#1d6b4a'}">${h.over?'+'+h.over+'%':'nothing'}</b>`:'<span style="color:#8b928d">not yet known</span>')
+  +row(after?'Past bills ran over by':'Past bills against quotes',h=>after?`<b style="color:${h.over>5?'#a8432a':'#1d6b4a'}">${h.over?'+'+h.over+'%':'nothing'}</b>`:'<span style="color:#8b928d">not yet known</span>','past')
   +row('Our commission',h=>`15%, ${usd(sum(h)*.15)}`,'we');
  const v=$('verdict');v.classList.toggle('good',after);
  v.textContent=after?'Add the usual overrun and Hospital B costs about $6,720, more than Hospital A at $6,324. The cheapest quote was not the cheapest bill.':'Hospital B looks cheapest, by $600. Its quote also leaves the most out. Past bills would settle it, and on day one we have none.';
- all('#quotes .hd').forEach(b=>b.onclick=()=>{state.hosp=+b.dataset.h;quotes();$('quotes').querySelector(`[data-h="${state.hosp}"]`).focus()})}
-all('[data-stage]').forEach(b=>b.onclick=()=>{state.stage=b.dataset.stage;all('[data-stage]').forEach(x=>x.setAttribute('aria-pressed',x===b));quotes()});
+ all('#quotes .hd').forEach(b=>b.onclick=()=>{state.hosp=+b.dataset.h;quotes();Motion.hospital();$('quotes').querySelector(`[data-h="${state.hosp}"]`).focus()})}
+all('[data-stage]').forEach(b=>b.onclick=()=>{state.stage=b.dataset.stage;all('[data-stage]').forEach(x=>x.setAttribute('aria-pressed',x===b));quotes();Motion.stage()});
+
+/* ---------- the stay: three sample families, every price invented ---------- */
+const FAM=[
+ {op:'Heart bypass',who:'Father, 68, with his daughter',days:[1,2,4,11,16],people:2,room:35,meal:8,rides:90,
+  stay:'Ground floor, 8 minutes away, a bed for his daughter',food:'Vegetarian, mild, low salt after surgery',lang:'French interpreter at key consultations',ride:'Wheelchair pickup at the airport',home:'A voice note to Mauritius each evening'},
+ {op:'Knee replacement',who:'Woman, 58, with her husband',days:[1,2,3,7,14],people:2,room:60,meal:15,rides:180,
+  stay:'Flat with a lift, walk-in shower, fast wifi for his work',food:'Gluten-free, not spicy, filtered water',lang:'English, so no interpreter needed',ride:'A car to physiotherapy each morning',home:'Calls timed for Houston evenings'},
+ {op:'Hip replacement',who:'Woman, 64, travelling alone',days:[1,2,3,7,14],people:1,room:40,meal:10,rides:110,
+  stay:'Guest house with a caretaker on site',food:'Vegan, small meals, early dinner',lang:'English, so no interpreter needed',ride:'Someone beside her on every hospital visit',home:'A daily note to her son, if she agrees'}];
+const CARE=149;
+function family(i){
+ state.fam=i;const f=FAM[i],nights=f.days[4]-1,room=nights*f.room,meals=nights*f.people*f.meal;
+ all('[data-fam]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.fam===i));
+ [['op',f.op],['who',f.who],['stay',f.stay],['food',f.food],['lang',f.lang],['ride',f.ride],['home',f.home]].forEach(([k,v])=>$('fam-'+k).textContent=v);
+ $('nights').innerHTML=['Lands, met','Sees surgeon','Surgery','Leaves hospital','Flies home'].map((n,k)=>`<li class="${k===2?'op':''}"><b>${n}</b>Day ${f.days[k]}</li>`).join('');
+ $('fam-total').textContent=`about ${usd(Math.round((room+meals+f.rides+CARE)/10)*10)}`;
+ $('fam-cost').innerHTML=[[`Room, ${nights} nights`,room],[`Meals, ${f.people===1?'one person':'two people'}`,meals],['Airport and hospital rides',f.rides],['Our care plan',CARE]].map(([k,v])=>`<dt>${k}</dt><dd>${usd(v)}</dd>`).join('');
+ layoutStay()}
+/* each arrangement is a route into the patient, like the routes into India */
+function layoutStay(){
+ const box=$('orbit'),hub=box.querySelector('.hub');if(!box.clientWidth||!hub.offsetWidth)return;
+ /* offsets ignore the entrance animations, so the lines land where things will rest */
+ const cx=hub.offsetLeft+hub.offsetWidth/2,cy=hub.offsetTop+hub.offsetHeight/2,R=hub.offsetWidth/2,svg=$('o-lines'),marks=box.querySelectorAll('.spoke>i');
+ if(!svg.firstChild)svg.innerHTML='<circle class="halo"/>'+[...marks].map(()=>'<path pathLength="1"/>').join('')+[...marks].map(()=>'<circle class="end" r="3.5"/>').join('');
+ const halo=svg.querySelector('.halo'),lines=svg.querySelectorAll('path'),ends=svg.querySelectorAll('.end');
+ halo.setAttribute('cx',cx);halo.setAttribute('cy',cy);halo.setAttribute('r',R+13);
+ marks.forEach((el,i)=>{const s=el.parentNode,x=s.offsetLeft+el.offsetLeft+el.offsetWidth/2,y=s.offsetTop+el.offsetTop+el.offsetHeight/2,a=Math.atan2(y-cy,x-cx),ex=cx+(R+13)*Math.cos(a),ey=cy+(R+13)*Math.sin(a);
+  lines[i].setAttribute('d',`M${x} ${y}Q${(x+ex)/2} ${(y+ey)/2-(Math.abs(x-ex)>20?14:0)} ${ex} ${ey}`);ends[i].setAttribute('cx',ex);ends[i].setAttribute('cy',ey)})}
+function sensitivity(){
+ $('sens').innerHTML=[0,10000,20000].map(x=>{const r=run(true,{scn:'Base',bill:6000,comm:15,pace:1,team:190000,direct:30000+x});
+  return`<tr><th scope="row">${money(x)}</th><td>${money(r.keep)}</td><td class="${r.end<0?'neg':''}">${money(r.end)}</td></tr>`}).join('')}
+all('[data-fam]').forEach(b=>b.onclick=()=>{const before=+$('fam-total').textContent.replace(/\D/g,'');family(+b.dataset.fam);Motion.family(before)});
 
 /* ---------- market: one in four thousand ---------- */
 let dotsAt=0;
@@ -97,7 +132,7 @@ function model1(){
  for(const c of COMMS){out+=`<span>${c}%</span>`+BILLS.map(b=>{const k=kept(b,c),a=Math.min(1,k/135000),on=b===bill&&c===comm;
   return`<button data-b="${b}" data-c="${c}" aria-pressed="${on}" aria-label="${usd(b)} bill at ${c} per cent: keep ${money(k)}" style="--a:${(.04+a*.3).toFixed(2)}">${k>=1e5?(k/1e5).toFixed(2)+'L':Math.round(k/1000)+'k'}</button>`}).join('')}
  $('heat').innerHTML=out;
- all('#heat button').forEach(el=>el.onclick=()=>{state.heatBill=+el.dataset.b;state.heatComm=+el.dataset.c;model1();$('heat').querySelector('[aria-pressed="true"]').focus()})}
+ all('#heat button').forEach(el=>el.onclick=()=>{state.heatBill=+el.dataset.b;state.heatComm=+el.dataset.c;model1();Motion.heat();$('heat').querySelector('[aria-pressed="true"]').focus()})}
 
 /* ---------- cash model, same rules as the written plan ---------- */
 const z=n=>Array(n).fill(0),seq=(...a)=>a;
@@ -107,21 +142,21 @@ const CASES={
  Strong:{bill:7500,comm:20,direct:22000,p:[...z(6),1,1,2,2,2,3,...seq(3,4,4,5,5,6,6,7,7,8,9,10),...seq(10,11,12,12,13,14,15,16,17,18,19,20)]}};
 const sum=a=>a.reduce((x,y)=>x+y,0);
 /* stop rules: no 12% offer at day 90, under 3 treated in 2027, under 2 a month in Sep 2028 */
-function run(rules){
- const c=CASES[state.scn],gross=state.bill*90*state.comm/100;let p=c.p.map(n=>Math.round(n*state.pace)),stop=null;
+function run(rules,o=state){
+ const c=CASES[o.scn],direct=o.direct??c.direct,gross=o.bill*90*o.comm/100;let p=c.p.map(n=>Math.round(n*o.pace)),stop=null;
  if(rules){
-  if(state.comm<12){stop=-1;p=z(36)}
+  if(o.comm<12){stop=-1;p=z(36)}
   else{if(sum(p.slice(0,12))<3)stop=11;else if(p[20]<2)stop=20;
    if(stop!==null)p=p.map((n,i)=>i>stop?0:n)}}
  let bal=0,low=0,ft=null;const cash=[];
  for(let i=0;i<36;i++){
   if(stop===null&&ft===null&&i>=3&&p.slice(i-3,i).every(n=>n>=4))ft=i;
-  let cost=p[i]*c.direct;
+  let cost=p[i]*direct;
   if(stop===-1)cost=0;
-  else if(ft!==null)cost+=state.team+40000*Math.max(0,Math.floor((p[i]-1)/8));
+  else if(ft!==null)cost+=o.team+40000*Math.max(0,Math.floor((p[i]-1)/8));
   else if(i>=6&&(stop===null||i<=stop))cost+=30000+(i===6?75000:0);
   bal+=(i>=2?p[i-2]*gross:0)-cost;low=Math.min(low,bal);cash.push(bal)}
- return{cash,p,ft,low,stop,end:bal,gross,keep:gross-c.direct,direct:c.direct}}
+ return{cash,p,ft,low,stop,end:bal,gross,keep:gross-direct,direct}}
 const MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const when=i=>MON[i%12]+' '+(2027+Math.floor(i/12));
 let M,N,geo,drawn=false;
@@ -170,16 +205,16 @@ function update(animate){
  ['bill','comm','pace','team'].forEach(k=>$(k).value=state[k]);$('rules').checked=state.rules;
  all('[data-case]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.case===state.scn));
  const be=M.keep>0?state.team/M.keep:null;
- $('h-numbers').innerHTML=headline();
+ $('h-numbers').innerHTML=headline();Motion.punch($('h-numbers'));
  $('s-keep').textContent=money(M.keep);
  $('s-be').textContent=be===null||be>100?'Never':be.toFixed(1)+' a month';
  $('s-low').textContent=money(Math.abs(M.low));$('s-end').textContent=money(M.end);
  $('o-note').textContent=`${state.scn} case: ${money(M.direct)} to serve each patient.`;
  $('years').innerHTML=[0,1,2].map(y=>{const n=sum(M.p.slice(y*12,y*12+12));return`<div><b>${n} patient${n===1?'':'s'}, ${money(n*M.gross)}</b>${2027+y} commission</div>`}).join('');
  chart(animate)}
-all('[data-case]').forEach(b=>b.onclick=()=>{const c=CASES[b.dataset.case];Object.assign(state,{scn:b.dataset.case,bill:c.bill,comm:c.comm,pace:1,team:190000});update(true)});
+all('[data-case]').forEach(b=>b.onclick=()=>{const c=CASES[b.dataset.case];Object.assign(state,{scn:b.dataset.case,bill:c.bill,comm:c.comm,pace:1,team:190000});update(true);Motion.cash()});
 ['bill','comm','pace','team'].forEach(k=>$(k).addEventListener('input',e=>{state[k]=+e.target.value;update()}));
-$('rules').addEventListener('change',e=>{state.rules=e.target.checked;update(true)});
+$('rules').addEventListener('change',e=>{state.rules=e.target.checked;update(true);Motion.cash()});
 
 /* ---------- risks ---------- */
 /* likelihood and damage are our judgement: 0 low to 2 high */
@@ -189,13 +224,14 @@ const RISKS=[
  {n:'Families go straight to the hospital',x:2,y:0,a:'Earn the fee with coordination, bill checking and follow-up that a hospital desk does not give.',t:'Watch: share of compared cases that book through us.'},
  {n:'A complication, death or complaint',x:0,y:2,a:'Clear written limits, legal advice and an insurance quote before the first patient. Medical responsibility stays with the hospital.',t:'Watch: any serious event pauses new cases until reviewed.'},
  {n:'Visas, flights or diplomacy break a route',x:1,y:1,a:'Keep fixed costs low and add a second country once the first one works.',t:'Watch: arrivals already fell 21% in 2025.'},
- {n:'A part-time founder replies too slowly',x:1,y:0,a:'Set reply hours, and bring in a coordinator early.',t:'Watch: reply within 24 hours, comparison within 72.'}];
+ {n:'A part-time founder replies too slowly',x:1,y:0,a:'Set reply hours, and bring in a coordinator early.',t:'Watch: reply within 24 hours, comparison within 72.'},
+ {n:'A bad room or meal breaks trust',x:1,y:1,a:'Visit every place before offering it, keep two of each, and let a family switch the same day.',t:'Watch: any complaint about stay or food, answered within a day.'}];
 const LEVEL=['Moderate','High','Severe'],CHANCE=['Unlikely','Possible','Likely'];
 function buildRisks(){
  const spot=(r,i)=>{const same=RISKS.filter((o,j)=>j<i&&o.x===r.x&&o.y===r.y).length;return[16.67+r.x*33.33+same*11,83.33-r.y*33.33]};
- RISKS.forEach((r,i)=>{const b=document.createElement('button'),[x,y]=spot(r,i);b.className='bubble pop';b.textContent=i+1;b.style.cssText=`left:${x}%;top:${y}%;--s:${34+r.y*10}px`;b.setAttribute('aria-label',r.n);b.onclick=()=>pickRisk(i);$('matrix').appendChild(b)})}
+ RISKS.forEach((r,i)=>{const b=document.createElement('button'),[x,y]=spot(r,i);b.className='bubble pop';b.textContent=i+1;b.style.cssText=`left:${x}%;top:${y}%;--s:${34+r.y*10}px`;b.setAttribute('aria-label',r.n);b.onclick=()=>{pickRisk(i);Motion.risk()};$('matrix').appendChild(b)})}
 function pickRisk(i){state.risk=i;const r=RISKS[i];all('.bubble').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
- $('risk-tag').textContent=`${i+1} of 6. ${CHANCE[r.x]}, ${LEVEL[r.y].toLowerCase()} damage`;$('risk-name').textContent=r.n;[['m-chance',r.x],['m-damage',r.y]].forEach(([id,v])=>[...$(id).children].forEach((u,k)=>u.classList.toggle('on',k<=v)));$('risk-answer').textContent=r.a;$('risk-trigger').textContent=r.t}
+ $('risk-tag').textContent=`${i+1} of ${RISKS.length}. ${CHANCE[r.x]}, ${LEVEL[r.y].toLowerCase()} damage`;$('risk-name').textContent=r.n;[['m-chance',r.x],['m-damage',r.y]].forEach(([id,v])=>[...$(id).children].forEach((u,k)=>u.classList.toggle('on',k<=v)));$('risk-answer').textContent=r.a;$('risk-trigger').textContent=r.t}
 
 /* ---------- the ask ---------- */
 const boxes=[...all('.checks input')];
@@ -204,7 +240,7 @@ function release(){
  $('deal').classList.toggle('go',go);
  $('release').innerHTML=go?'<b>₹3.5 lakh is released, April 2027.</b> All five delivered.':`<b>Locked.</b> ${n} of 5 delivered. None of your money moves.`;
  document.querySelector('.release .lock').innerHTML=go?'{{i:check}}':'{{i:lock}}'}
-boxes.forEach(b=>b.onchange=release);
+boxes.forEach(b=>b.onchange=()=>{release();Motion.release(boxes.every(x=>x.checked))});
 
 /* ---------- navigation ---------- */
 const idx=()=>ORDER.indexOf(state.slide);
@@ -214,11 +250,15 @@ function enter(id){
  if(id==='open'){const s=$('open');s.classList.remove('intro');void s.offsetWidth;s.classList.add('intro');Globe.layout();Globe.enter();countUp()}
  else{counting++}
  if(id==='problem')layoutWorry();
+ if(id==='stay')layoutStay();
  if(id==='market')runDots();
- if(id==='numbers')update(true);}
+ if(id==='numbers')update(true);
+ Motion.enter(id)}
+let shown=null;
 function show(id,focus){
- state.slide=id;state.seen[id]=1;const i=idx();
- ORDER.forEach(s=>$(s).classList.toggle('on',s===id));
+ const old=shown;shown=id;state.slide=id;state.seen[id]=1;const i=idx();
+ ORDER.forEach(s=>{$(s).classList.remove('leaving');$(s).classList.toggle('on',s===id)});
+ if(old&&old!==id)Motion.turn($(old),$(id),i>ORDER.indexOf(old)?1:-1);
  $(id).scrollTop=0;
  all('#chapters [data-go]').forEach(b=>{b.dataset.go===id?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');b.classList.toggle('seen',!!state.seen[b.dataset.go])});
  $('menu-label').textContent=`${i+1}. ${NAMES[id]}`;
@@ -250,13 +290,15 @@ function tick(ms){const dt=Math.min(.05,(ms-last)/1000);last=ms;if(state.slide==
 new ResizeObserver(()=>{if(state.slide==='open')Globe.layout()}).observe($('stage'));
 new ResizeObserver(()=>{if(state.slide==='problem')layoutWorry()}).observe($('scene'));
 new ResizeObserver(()=>{if(state.slide==='numbers')chart()}).observe($('plot'));
+new ResizeObserver(()=>{if(state.slide==='stay')layoutStay()}).observe($('orbit'));
 new ResizeObserver(()=>{if(state.slide==='market')dotField(performance.now())}).observe($('dotfield'));
 function start(saved){
  Object.assign(state,saved||{});const h=location.hash.slice(1);if(ORDER.includes(h))state.slide=h;if(!ORDER.includes(state.slide))state.slide='open';
+ Motion.init(()=>{if(state.slide==='open')Globe.layout();enter(state.slide)});
  $('ask-hills').src=$('hills').src;
- buildRisks();pickRisk(state.risk);pickWorry(state.q);quotes();model1();release();update();
+ buildRisks();pickRisk(state.risk);pickWorry(state.q);quotes();family(state.fam);sensitivity();model1();release();update();
  show(state.slide);
- document.fonts?.ready.then(()=>{if(state.slide==='open'){Globe.layout()}if(state.slide==='problem')layoutWorry();if(state.slide==='numbers')chart()});
+ document.fonts?.ready.then(()=>{if(state.slide==='stay')layoutStay();if(state.slide==='open'){Globe.layout()}if(state.slide==='problem')layoutWorry();if(state.slide==='numbers')chart()});
  requestAnimationFrame(tick)}
 window.claude?.hot?.snapshot(()=>state);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);

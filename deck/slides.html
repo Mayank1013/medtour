@@ -7,7 +7,7 @@
   </div>
   <div class="hero" id="hero">
     <h1 id="h-open"><span class="soft"><i class="w" style="--d:2">A</i> <i class="w" style="--d:3">surgery</i> <i class="w" style="--d:4">abroad</i></span> <i class="w" style="--d:5">shouldn’t</i> <i class="w" style="--d:6">be</i> <i class="w" style="--d:7">a</i> <i class="w" style="--d:8">leap</i> <i class="w" style="--d:9">of</i> <i class="w" style="--d:10">faith.</i></h1>
-    <p class="lede r" style="--d:11">We plan to help families compare hospitals, see the real price and keep one named person beside them until they are home.</p>
+    <p class="lede r" style="--d:11">We plan to help families compare hospitals, and see the real price, then look after their stay and food until they are home.</p>
     <div class="acts r" style="--d:13"><button class="cta" data-go="problem">Walk me through it{{i:arrow-right}}</button><button class="ghost" data-go="ask">Skip to the ask</button></div>
     <div class="facts r" style="--d:16">
       <button class="fact" data-go="market"><b data-count="45">45</b><span>patients a year to break even</span></button>
@@ -78,7 +78,7 @@
         <li><b>Reports and consent</b><span>We reply within 24 hours</span></li>
         <li><b>Written quotes</b><span>Within 72 hours</span></li>
         <li><b>The family chooses</b><span>No payment to us to compare</span></li>
-        <li><b>Visa letter, stay, pickup</b><span>Arranged before they fly</span></li>
+        <li><b>Visa, stay, food, pickup</b><span>Fitted to the family before they fly</span></li>
         <li><b>Treatment</b><span>One named person beside them</span></li>
         <li><b>Home again</b><span>Records go to a local doctor</span></li>
       </ol>
@@ -87,9 +87,48 @@
       <h2>What we never do</h2>
       <ul class="nevers">
         <li>{{i:x}}Give medical advice</li>
-        <li>{{i:x}}Hold treatment money</li>
+        <li>{{i:x}}Hold the family’s money</li>
         <li>{{i:x}}Pay doctors for referrals</li>
       </ul>
+    </article>
+  </div>
+</div>
+</section>
+
+<!-- stay -->
+<section class="slide" id="stay" aria-labelledby="h-stay">
+<div class="wrap">
+  <h1 id="h-stay"><span>The surgery is the hospital’s job.</span> Everything around it is ours.</h1>
+  <div class="grid g-stay">
+    <article class="card around pop">
+      <div class="sheet-top">
+        <div><h2 class="lg">Arranged around one family</h2><p class="sample">Sample families, to show what we would ask and arrange</p></div>
+        <div class="seg" role="group" aria-label="Sample family"><button data-fam="0" aria-pressed="true">Port Louis</button><button data-fam="1" aria-pressed="false">Houston</button><button data-fam="2" aria-pressed="false">London</button></div>
+      </div>
+      <div class="orbit" id="orbit">
+        <svg id="o-lines" aria-hidden="true"></svg>
+        <div class="hub" aria-live="polite"><i>{{i:heart-pulse}}</i><b id="fam-op"></b><span id="fam-who"></span></div>
+        <div class="spoke s1" style="--c:#2f7355"><i>{{i:bed-double}}</i><p><b>Stay</b><span id="fam-stay"></span></p></div>
+        <div class="spoke s2" style="--c:#b4541f"><i>{{i:utensils}}</i><p><b>Food</b><span id="fam-food"></span></p></div>
+        <div class="spoke s3" style="--c:#2b6b8f"><i>{{i:languages}}</i><p><b>Language</b><span id="fam-lang"></span></p></div>
+        <div class="spoke s4" style="--c:#8a6400"><i>{{i:car-front}}</i><p><b>Getting around</b><span id="fam-ride"></span></p></div>
+        <div class="spoke s5" style="--c:#b23b46"><i>{{i:message-circle}}</i><p><b>Family at home</b><span id="fam-home"></span></p></div>
+      </div>
+      <ol class="nights" id="nights"></ol>
+      <p class="foot">The hospital sets the medical diet. We ask before we book and keep preferences only with consent. Stays must report foreign guests within 24 hours; meals come from licensed kitchens.</p>
+    </article>
+    <article class="card rule peach cost pop">
+      <h2>What the family pays beyond the hospital</h2>
+      <div class="big" id="fam-total"></div>
+      <p class="unit">Shown before they fly. Flights and visa fees are extra.</p>
+      <dl class="uses" id="fam-cost"></dl>
+      <p class="foot">Invented sample prices. Rooms and meals are paid to the provider, not to us.</p>
+    </article>
+    <article class="card rule pays pop">
+      <h2>Why the care plan cannot be free</h2>
+      <p class="unit">The $149 plan (₹13,400) has to pay for this work. If we gave it away:</p>
+      <table class="sens"><thead><tr><th scope="col">Extra cost a patient</th><th scope="col">We keep</th><th scope="col">Cash, end 2029</th></tr></thead><tbody id="sens"></tbody></table>
+      <p class="foot">Base case. The forecast counts neither the fee nor the extra work.</p>
     </article>
   </div>
 </div>
@@ -192,7 +231,7 @@
         <dt>Writes to one hospital’s desk</dt><dd>One hospital’s price</dd>
         <dt>Uses an agent or platform</dt><dd><span>Established, <a href="https://us-uk.bookimed.com/page/bookimed-help-center/" target="_blank" rel="noopener">some free</a></span></dd>
       </dl>
-      <p class="wedge">Our wedge: commission printed, bill checked, follow-up at home. These are promises until patients prove them.</p>
+      <p class="wedge">Our wedge: commission printed, bill checked, stay and food fitted to the family, follow-up at home. These are promises until patients prove them.</p>
     </article>
   </div>
 </div>
@@ -222,7 +261,7 @@
       <h2>Optional for families, later</h2>
       <div class="tiers">
         <div><b>Free</b><span>Compare: written quotes, commission shown</span></div>
-        <div><b>$149</b><span>Assured: interpreter, daily update, bill check</span></div>
+        <div><b>$149</b><span>Assured: stay and food arranged, interpreter, bill check</span></div>
         <div><b>$349</b><span>Recovery: six months of follow-up</span></div>
       </div>
       <p class="foot">Test prices, left out of the forecast. A lawyer must confirm we can charge both sides.</p>
@@ -241,7 +280,7 @@
       <div class="days" aria-hidden="true"><i><span>Days 1–30</span></i><i><span>Days 31–45</span></i><i><span>Days 46–90</span></i></div>
       <div class="phases">
         <div class="phase"><h3>Is there a need?</h3>
-          <ul><li>Clear employer rules in writing</li><li>30 conversations, 15 per network</li><li>Written terms from 2–3 hospitals</li><li>One web page and a WhatsApp number</li></ul>
+          <ul><li>Clear employer rules in writing</li><li>30 conversations, 15 per network</li><li>Written terms from 2–3 hospitals</li><li>One web page and a WhatsApp number</li><li>Check three places to stay and eat</li></ul>
           <p class="pass"><span>Pass mark</span><b>30</b>conversations, and one written offer of 12% or more</p></div>
         <div class="phase"><h3>Open the door</h3>
           <ul><li>Contacts message people they know</li><li>Cost sheets in three communities each</li><li>One specialist video session each</li><li>Comparison sent within 72 hours</li></ul>
@@ -312,7 +351,7 @@
   <h1 id="h-risks"><span>We know how this fails,</span> and what would make us stop.</h1>
   <div class="grid g-risks">
     <article class="card map pop">
-      <h2 class="lg">Six ways it breaks<small>Our judgement, not a measurement. Tap one.</small></h2>
+      <h2 class="lg">Seven ways it breaks<small>Our judgement, not a measurement. Tap one.</small></h2>
       <div class="matrix">
         <span class="ylab">Damage</span>
         <div class="plane" id="matrix">
@@ -362,7 +401,7 @@
           <li><span></span><p><b>Medical adviser</b>To recruit before the first patient</p></li>
           <li><span></span><p><b>Partner in Mauritius</b>To find during the test</p></li>
           <li><span></span><p><b>Co-founder</b>Wanted</p></li>
-          <li><span></span><p><b>Coordinator</b>Hired when volume needs it</p></li>
+          <li><span></span><p><b>Coordinator</b>On the ground, from patient one</p></li>
         </ul>
       </div>
     </article>
@@ -414,6 +453,7 @@
         <li>{{i:check}}Hospitals will pay 12% or more <em>tested first</em></li>
         <li>{{i:check}}Families trust an introduction <em>tested first</em></li>
         <li>{{i:check}}₹30,000 can serve a patient <em>tested in 2027</em></li>
+        <li>{{i:check}}Families pay $149 to be looked after <em>tested in 2027</em></li>
       </ul>
     </article>
     <article class="card rule sky ends pop">

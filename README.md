@@ -28,13 +28,14 @@ Do not build "a medical tourism company". Build the thing a family cannot buy to
 1. Takes a patient's reports to two or three hospitals.
 2. Returns one comparison: surgeon, plan, itemised price, what is excluded, how long to stay.
 3. Puts one named person next to the family from arrival to the flight home.
+   Their stay, food, local travel and language are fitted to them before they fly.
 4. Hands the patient over to a doctor at home with records and a follow-up plan.
 
 **Why it matters.** The family is making a large, frightening, one-time purchase in a country they may never have visited. They cannot check the price, the surgeon or the promise. Agents can profit from that gap. We profit only if we close it and say openly how we are paid.
 
 **What it is trying to become.** The most honest record of treatment abroad: what was quoted, what was billed, what happened after, hospital by hospital and procedure by procedure. A new competitor cannot copy that record quickly, and insurers, employers and government referral schemes could one day pay to use it. It means nothing until a few hundred patients are in it.
 
-**What it is not.** Not a clinic, not a source of medical advice, not a travel agency, not a listing site.
+**What it is not.** Not a clinic, not a source of medical advice, not a listing site, and not a travel agency: we arrange the stay and food, but sell no packages and add no markup.
 
 ---
 
@@ -76,7 +77,7 @@ The country is not chosen yet. Both networks get the same request and the same 9
 | "Is this surgery really needed?" | Send reports to more than one hospital and show the family where opinions differ |
 | "Will the bill keep growing?" | Itemised quote with exclusions, then check the final bill against it |
 | "Who is responsible if it goes wrong?" | A named person and a written complaint route. Medical responsibility stays with the hospital, and we say so |
-| "Can we get there and stay safely?" | Visa letter, checked accommodation, airport pickup |
+| "Can we get there, stay and eat safely?" | Visa letter, a place we have checked, meals from licensed kitchens, airport pickup |
 | "What happens once we are home?" | Records and a follow-up plan sent to a local doctor |
 | "Is this person just earning off us?" | Our commission printed on every quote |
 
@@ -113,9 +114,37 @@ Hospitals pay the commission. Families can add a paid service after they have de
 |---|---|---|---|
 | Price to the family (test price) | Free | $149 | $349 |
 | For | Anyone with a diagnosis | A family abroad for the first time | Heart, cancer and joint patients |
-| Includes | Two or three written quotes, visa letter help, an emergency contact, commission shown | Everything in Compare, interpreter at key consultations, daily update to family at home, line-by-line bill check, accommodation arranged | Everything in Assured, six months of follow-up: video reviews with the treating team, records to the home doctor, medicine reminders |
+| Includes | Two or three written quotes, visa letter help, an emergency contact, commission shown | Everything in Compare, interpreter at key consultations, daily update to family at home, line-by-line bill check, stay and food arranged | Everything in Assured, six months of follow-up: video reviews with the treating team, records to the home doctor, medicine reminders |
 
 **Why this shape.** A free first step asks for no trust. The paid choice comes when the family is already committed. $149 and $349 are about 2.5% and 6% of a $6,000 bill. Safety is never a paid feature. Have a lawyer confirm that charging patients and hospitals together is allowed before charging anyone.
+
+### Stay, food and the rest
+
+The surgery is the hospital's job. The part around it is ours, arranged for one family at a time.
+
+| | What we ask before booking |
+|---|---|
+| Stay | Stairs or lift, distance to the hospital, who sleeps where |
+| Food | What they eat at home, what the hospital's medical diet allows |
+| Language | Which consultations need an interpreter |
+| Getting around | Airport pickup, wheelchair, rides to follow-ups |
+| Family at home | Who gets updates, when and how |
+
+- The hospital sets the medical diet. Preferences are kept only with consent.
+- The family pays the room and meals to the provider, and sees an estimate before flying. We add no markup.
+- An e-Medical Attendant visa covers [at most two companions](https://cgidubai.gov.in/page/medical-visa).
+- Anyone hosting a foreign guest has to [report the arrival within 24 hours](https://www.india.gov.in/online-form-c-bureau-immigration).
+
+**This is not free to deliver.** The $149 plan (about ₹13,400) has to pay for the work, and the cash model counts neither the fee nor the extra cost. If we did the work and charged nothing for it, in the base case:
+
+| Extra cost per patient | We keep | Patients a year to break even | Cash, end of 2029 |
+|---|---|---|---|
+| ₹0 | ₹51,000 | about 45 | ₹20.4 lakh |
+| ₹10,000 | ₹41,000 | about 56 | ₹6.3 lakh |
+| ₹15,000 | ₹36,000 | about 63 | −₹0.8 lakh |
+| ₹20,000 | ₹31,000 | about 74 | −₹7.8 lakh |
+
+So it sits inside a paid plan, and whether families will pay $149 for it is one of the first things to test. It also needs someone on the ground, which a part-time founder cannot do alone: start in one city.
 
 ---
 
@@ -161,6 +190,7 @@ Assumes about 10 founder hours a week and no spending beyond a phone number and 
 | Get written commission and payment terms from two or three hospitals | Founder | 8 |
 | One web page, a WhatsApp Business number, a plain consent notice | Founder | 6 |
 | Three itemised cost sheets from real quotes | Founder | 5 |
+| Check three places to stay and eat | Founder | 3 |
 
 **Pass mark:** 30 conversations held and at least one written offer of 12% or more.
 
