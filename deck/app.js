@@ -1,0 +1,262 @@
+/* ---------- chapters ---------- */
+const ORDER=['open','problem','product','market','edge','model','first','numbers','risks','plan','ask'];
+const NEXT={open:'What goes wrong for a family today?',problem:'So what do we give them?',product:'Is there a market for it?',market:'Why would anyone pick us?',edge:'How do we make money?',model:'How do we find the first patients?',first:'What does it add up to?',numbers:'What could kill it?',risks:'What happens next, and who does it?',plan:'What are you asking me for?',ask:'Watch it again from the start'};
+const NAMES={open:'Opening',problem:'The problem',product:'The product',market:'The market',edge:'Our edge',model:'Business model',first:'First patients',numbers:'The numbers',risks:'Risks',plan:'Roadmap and team',ask:'The ask'};
+const state={slide:'open',scn:'Base',bill:6000,comm:15,pace:1,team:190000,rules:true,heatBill:6000,heatComm:15,q:0,risk:0,stage:'before',hosp:1,seen:{}};
+const all=s=>document.querySelectorAll(s);
+const usd=n=>'$'+n.toLocaleString('en-US');
+function money(v){const s=v<0?'−':'',a=Math.abs(v);
+ if(a>=1e7)return s+'₹'+(a/1e7).toFixed(2)+' cr';
+ if(a>=1e5)return s+'₹'+(a/1e5).toFixed(a<1e6?2:1)+' lakh';
+ return s+'₹'+Math.round(a).toLocaleString('en-IN')}
+
+/* ---------- opening ---------- */
+const ICON_PLAY='{{i:play}}',ICON_PAUSE='{{i:pause}}';
+let shown=-1;
+Globe.listen((r,i)=>{
+ if(shown!==i){shown=i;$('p-route').textContent=`${r.city} to Delhi`;$('p-km').textContent=r.km.toLocaleString('en-US')+' km';$('p-note').textContent=r.note}
+ const p=Math.min(100,r.t*100)+'%';$('p-fill').style.width=p;$('p-knob').style.left=p});
+function setPlaying(v){Globe.play(v);$('play').innerHTML=v?ICON_PAUSE:ICON_PLAY;$('play').setAttribute('aria-label',v?'Pause the planes':'Fly the planes')}
+$('play').onclick=()=>setPlaying(!Globe.playing);
+$('prev-r').onclick=()=>Globe.select(Globe.sel-1,true);
+$('next-r').onclick=()=>Globe.select(Globe.sel+1,true);
+let counting=0;
+function countUp(){
+ if(calm)return;const id=++counting,t0=performance.now()+1100;
+ const els=[...all('[data-count]')];
+ const run=now=>{if(id!==counting)return;const k=ease((now-t0)/1300);
+  els.forEach(e=>{const d=+(e.dataset.dp||0);e.textContent=(e.dataset.pre||'')+(+e.dataset.count*k).toFixed(d)+(e.dataset.post||'')});
+  if(k<1)requestAnimationFrame(run)};
+ requestAnimationFrame(run)}
+
+/* ---------- problem: six worries ---------- */
+const WORRIES=[
+ 'We would arrange a second written opinion, and show where the two differ. We give no medical advice ourselves.',
+ 'A written quote says what is in and what is not. Afterwards we check the final bill against it.',
+ 'One named coordinator, and the hospital’s complaint route in writing before anyone travels.',
+ 'Nobody flies without a doctor’s fitness note. Visa letter, stay and pickup are arranged first.',
+ 'Records go to a doctor at home, with follow-up calls on set days.',
+ 'Yes: us. The commission the hospital pays us is printed on the comparison.'];
+function pickWorry(i){state.q=i;all('.q').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.q===i));$('q-answer').textContent=WORRIES[i];layoutWorry()}
+function layoutWorry(){
+ const box=$('ask6'),w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;
+ const s=Math.max(w/720,h/1068),iw=720*s,ih=1068*s,answer=box.querySelector('.answer').offsetHeight+12;
+ const top=Math.max(h-ih,Math.min(0,h-answer-6-835*s)),left=(w-iw)/2,img=box.querySelector('img');
+ Object.assign(img.style,{left:left+'px',top:top+'px',width:iw+'px',height:ih+'px'});
+ const chairTop=top+600*s,ax=left+350*s,ay=top+690*s;
+ let out='';all('.q').forEach(b=>{const t=Math.round(Math.max(8,+b.dataset.f*(chairTop-44))),x=b.offsetLeft+b.offsetWidth/2,y=t+b.offsetHeight;b.style.top=t+'px';
+  out+=`<line x1="${x}" y1="${y}" x2="${ax}" y2="${ay}" class="${+b.dataset.q===state.q?'on':''}"/>`});
+ $('q-lines').innerHTML=out+`<circle class="dot" cx="${ax}" cy="${ay}" r="7"/>`}
+all('.q').forEach(b=>b.onclick=()=>pickWorry(+b.dataset.q));
+
+/* ---------- product: sample comparison ---------- */
+const HOSP=[{n:'Hospital A',parts:[4100,1400,700],not:'Extra ICU days',over:2},{n:'Hospital B',parts:[3700,1300,600],not:'Blood, extra ICU days',over:20},{n:'Hospital C',parts:[4600,1600,900],not:'Extra room nights',over:0}];
+function quotes(){
+ const after=state.stage==='after',sum=h=>h.parts.reduce((a,b)=>a+b,0);
+ const cell=(i,html,cls='')=>`<div class="${cls} ${i===state.hosp?'on':''}">${html}</div>`;
+ const row=(lab,f,cls='')=>`<div class="lab ${cls}">${lab}</div>`+HOSP.map((h,i)=>cell(i,f(h),cls)).join('');
+ $('quotes').innerHTML=`<div class="lab"></div>`+HOSP.map((h,i)=>`<button class="hd ${i===state.hosp?'on':''}" data-h="${i}" aria-pressed="${i===state.hosp}">${h.n}</button>`).join('')
+  +row('Surgery and theatre',h=>usd(h.parts[0]))+row('Ward and ICU',h=>usd(h.parts[1]))+row('Tests and medicines',h=>usd(h.parts[2]))
+  +row('Quoted total',h=>usd(sum(h)),'tot')+row('Not in the quote',h=>h.not)
+  +row(after?'Past bills ran over by':'Past bills against quotes',h=>after?`<b style="color:${h.over>5?'#a8432a':'#1d6b4a'}">${h.over?'+'+h.over+'%':'nothing'}</b>`:'<span style="color:#8b928d">not yet known</span>')
+  +row('Our commission',h=>`15%, ${usd(sum(h)*.15)}`,'we');
+ const v=$('verdict');v.classList.toggle('good',after);
+ v.textContent=after?'Add the usual overrun and Hospital B costs about $6,720, more than Hospital A at $6,324. The cheapest quote was not the cheapest bill.':'Hospital B looks cheapest, by $600. Its quote also leaves the most out. Past bills would settle it, and on day one we have none.';
+ all('#quotes .hd').forEach(b=>b.onclick=()=>{state.hosp=+b.dataset.h;quotes();$('quotes').querySelector(`[data-h="${state.hosp}"]`).focus()})}
+all('[data-stage]').forEach(b=>b.onclick=()=>{state.stage=b.dataset.stage;all('[data-stage]').forEach(x=>x.setAttribute('aria-pressed',x===b));quotes()});
+
+/* ---------- market: one in four thousand ---------- */
+let dotsAt=0;
+function dotField(now){
+ const c=$('dotfield'),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
+ const d=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+ const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
+ const N=4000,cols=Math.round(Math.sqrt(N*w/h)),rows=Math.ceil(N/cols),sx=w/cols,sy=h/rows,r=Math.max(.8,Math.min(sx,sy)*.27);
+ const age=calm?9:(now-dotsAt)/1000,front=ease(age/1.6)*(cols+rows);
+ const me=Math.floor(rows*.42)*cols+Math.floor(cols*.63);
+ x.fillStyle='#8fd3bb';x.globalAlpha=.55;x.beginPath();
+ for(let i=0;i<N;i++){const cx0=i%cols,cy0=(i/cols)|0;if(cx0+cy0>front||i===me)continue;const px=(cx0+.5)*sx,py=(cy0+.5)*sy;x.moveTo(px+r,py);x.arc(px,py,r,0,7)}
+ x.fill();x.globalAlpha=1;
+ if(age>1.2){const px=(me%cols+.5)*sx,py=(((me/cols)|0)+.5)*sy,k=calm?.4:(age*.7)%1;
+  x.strokeStyle='#ffd783';x.globalAlpha=1-k;x.lineWidth=1.5;x.beginPath();x.arc(px,py,5+k*20,0,7);x.stroke();x.globalAlpha=1;
+  x.fillStyle='#ffd783';x.beginPath();x.arc(px,py,Math.max(4,r*2.4),0,7);x.fill()}}
+
+/* ---------- business model ---------- */
+const BILLS=[4500,6000,7500,9000],COMMS=[10,12,15,20],kept=(b,c)=>b*90*c/100-30000;
+function model1(){
+ const bill=state.heatBill,comm=state.heatComm,gross=bill*90*comm/100,cost=30000,keep=gross-cost;
+ $('m-keep').textContent=`about ${money(keep)}.`;
+ const cols=all('#falls .fc'),set=(i,bottom,height,text,sub)=>{const bar=cols[i].querySelector('i');bar.style.bottom=bottom+'%';bar.style.height=height+'%';cols[i].querySelector('b').textContent=text;if(sub!==undefined)cols[i].querySelector('small').textContent=sub};
+ set(0,0,100,money(bill*90),`${usd(bill)}, paid to the hospital`);
+ cols[0].querySelector('i').style.background=`linear-gradient(to bottom,#2f8a66 0 ${comm}%,#dfe5df ${comm}% 100%)`;
+ set(1,0,100,money(gross),`the ${comm}% slice, zoomed in`);
+ set(2,keep/gross*100,cost/gross*100,'−'+money(cost));
+ set(3,0,keep/gross*100,money(keep));
+ $('m-be').innerHTML=`<b>${Math.ceil(190000*12/keep)} patients a year</b> cover a full-time team costing ₹1.9 lakh a month.`;
+ let out='<span></span>'+BILLS.map(b=>`<span>$${b/1000}k bill</span>`).join('');
+ for(const c of COMMS){out+=`<span>${c}%</span>`+BILLS.map(b=>{const k=kept(b,c),a=Math.min(1,k/135000),on=b===bill&&c===comm;
+  return`<button data-b="${b}" data-c="${c}" aria-pressed="${on}" aria-label="${usd(b)} bill at ${c} per cent: keep ${money(k)}" style="background:rgba(47,138,102,${(.08+a*.82).toFixed(2)});color:${a>.5?'#fff':'#141a17'}">${k>=1e5?(k/1e5).toFixed(2)+'L':Math.round(k/1000)+'k'}</button>`}).join('')}
+ $('heat').innerHTML=out;
+ all('#heat button').forEach(el=>el.onclick=()=>{state.heatBill=+el.dataset.b;state.heatComm=+el.dataset.c;model1();$('heat').querySelector('[aria-pressed="true"]').focus()})}
+
+/* ---------- cash model, same rules as the written plan ---------- */
+const z=n=>Array(n).fill(0),seq=(...a)=>a;
+const CASES={
+ Weak:{bill:4500,comm:10,direct:40000,p:[...z(10),1,1,...Array(6).fill(1),...Array(6).fill(2),...Array(6).fill(2),...Array(6).fill(3)]},
+ Base:{bill:6000,comm:15,direct:30000,p:[...z(8),1,1,1,2,...seq(2,2,3,3,3,3,4,4,4,4,5,5),...seq(6,6,6,7,7,8,8,8,9,9,10,10)]},
+ Strong:{bill:7500,comm:20,direct:22000,p:[...z(6),1,1,2,2,2,3,...seq(3,4,4,5,5,6,6,7,7,8,9,10),...seq(10,11,12,12,13,14,15,16,17,18,19,20)]}};
+const sum=a=>a.reduce((x,y)=>x+y,0);
+/* stop rules: no 12% offer at day 90, under 3 treated in 2027, under 2 a month in Sep 2028 */
+function run(rules){
+ const c=CASES[state.scn],gross=state.bill*90*state.comm/100;let p=c.p.map(n=>Math.round(n*state.pace)),stop=null;
+ if(rules){
+  if(state.comm<12){stop=-1;p=z(36)}
+  else{if(sum(p.slice(0,12))<3)stop=11;else if(p[20]<2)stop=20;
+   if(stop!==null)p=p.map((n,i)=>i>stop?0:n)}}
+ let bal=0,low=0,ft=null;const cash=[];
+ for(let i=0;i<36;i++){
+  if(stop===null&&ft===null&&i>=3&&p.slice(i-3,i).every(n=>n>=4))ft=i;
+  let cost=p[i]*c.direct;
+  if(stop===-1)cost=0;
+  else if(ft!==null)cost+=state.team+40000*Math.max(0,Math.floor((p[i]-1)/8));
+  else if(i>=6&&(stop===null||i<=stop))cost+=30000+(i===6?75000:0);
+  bal+=(i>=2?p[i-2]*gross:0)-cost;low=Math.min(low,bal);cash.push(bal)}
+ return{cash,p,ft,low,stop,end:bal,gross,keep:gross-c.direct,direct:c.direct}}
+const MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const when=i=>MON[i%12]+' '+(2027+Math.floor(i/12));
+let M,N,geo,drawn=false;
+function chart(animate){
+ const box=$('plot'),w=box.clientWidth,h=box.clientHeight;if(!w||!h||!M)return;
+ const ghost=state.rules&&N.cash.some((v,i)=>v!==M.cash[i]);
+ const values=ghost?M.cash.concat(N.cash):M.cash;
+ const lo=Math.min(0,...values),hi=Math.max(0,...values),span=(hi-lo)||4e5;
+ const raw=span/4,mag=Math.pow(10,Math.floor(Math.log10(raw))),step=[1,2,2.5,5,10].map(k=>k*mag).find(k=>k>=raw);
+ const y0=Math.floor(lo/step)*step,y1=Math.ceil(hi/step)*step||step,L=68,Rr=8,Tp=14,B=22;
+ const X=i=>L+(w-L-Rr)*i/35,Y=v=>Tp+(h-Tp-B)*(y1-v)/(y1-y0),zero=Y(0),path=a=>a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');
+ let s='';
+ for(let v=y0;v<=y1+step/2;v+=step){const yy=Y(v);s+=`<line x1="${L}" x2="${w-Rr}" y1="${yy}" y2="${yy}" stroke="${Math.abs(v)<1?'#8d958f':'#e9ebe6'}"/><text x="${L-9}" y="${yy+4}" text-anchor="end">${Math.abs(v)<1?'₹0':money(v).replace('.00 ',' ').replace('.0 ',' ')}</text>`}
+ [0,12,24].filter(i=>X(35)-X(i)>124).forEach(i=>s+=`<text x="${X(i)}" y="${h-4}">${when(i)}</text>`);s+=`<text x="${X(35)}" y="${h-4}" text-anchor="end">Dec 2029</text>`;
+ if(ghost)s+=`<path d="${path(N.cash)}" fill="none" stroke="#9aa19c" stroke-width="1.6" stroke-dasharray="4 4"/>`;
+ const line=path(M.cash),area=line+`L${X(35)} ${zero}L${X(0)} ${zero}Z`;
+ s+=`<defs><clipPath id="up"><rect x="0" y="0" width="${w}" height="${zero+1}"/></clipPath><clipPath id="dn"><rect x="0" y="${zero+1}" width="${w}" height="${Math.max(0,h-zero)}"/></clipPath></defs>`;
+ for(const[id,col]of[['up','#2f8a66'],['dn','#c4603a']])s+=`<g clip-path="url(#${id})"><path d="${area}" fill="${col}" fill-opacity=".12"/><path class="ln" d="${line}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round" pathLength="100"/></g>`;
+ const mark=M.stop===-1?0:M.stop!==null?M.stop:M.ft;
+ if(mark!==null){const x=X(mark),lab=M.stop===-1?'Stops at day 90, nothing spent':M.stop!==null?'Stops, '+when(M.stop):'Full-time, '+when(M.ft),right=x<w*.5;
+  s+=`<line x1="${x}" x2="${x}" y1="${Tp}" y2="${h-B}" stroke="#8d958f" stroke-dasharray="2 4"/><text x="${x+(right?7:-7)}" y="${Tp+8}" text-anchor="${right?'start':'end'}" class="k">${lab}</text>`}
+ else s+=`<text x="${w-Rr}" y="${Tp+8}" text-anchor="end" class="k">Never reaches full-time</text>`;
+ const low=M.cash.indexOf(M.low);
+ if(M.low<0)s+=`<circle cx="${X(low)}" cy="${Y(M.low)}" r="4.5" fill="#c4603a" stroke="#fff" stroke-width="2"/>`;
+ s+=`<circle cx="${X(35)}" cy="${Y(M.end)}" r="5" fill="${M.end<0?'#c4603a':'#2f8a66'}" stroke="#fff" stroke-width="2"/><line id="hair" y1="${Tp}" y2="${h-B}" stroke="#141a17" opacity="0"/>`;
+ box.querySelector('svg')?.remove();
+ box.insertAdjacentHTML('afterbegin',`<svg width="${w}" height="${h}" role="img" aria-label="Cash in hand by month, ending at ${money(M.end)} in December 2029">${s}</svg>`);
+ if(animate&&!calm)box.querySelectorAll('.ln').forEach(p=>p.animate([{strokeDasharray:'100 100',strokeDashoffset:100},{strokeDasharray:'100 100',strokeDashoffset:0}],{duration:1400,easing:'cubic-bezier(.2,.75,.2,1)'}));
+ geo={X,w,L,Rr};
+ document.querySelector('.key').style.visibility=ghost?'visible':'hidden'}
+function hover(e){if(!geo)return;const r=$('plot').getBoundingClientRect(),i=Math.max(0,Math.min(35,Math.round((e.clientX-r.left-geo.L)/(geo.w-geo.L-geo.Rr)*35))),x=geo.X(i),tip=$('tip'),hair=$('hair');
+ hair.setAttribute('x1',x);hair.setAttribute('x2',x);hair.setAttribute('opacity','.3');
+ tip.innerHTML=`<b>${money(M.cash[i])}</b><br>${when(i)}, ${M.p[i]} patient${M.p[i]===1?'':'s'}`;tip.style.opacity=1;
+ tip.style.left=Math.max(0,x+12+tip.offsetWidth>geo.w?x-12-tip.offsetWidth:x+12)+'px'}
+$('plot').addEventListener('pointermove',hover);$('plot').addEventListener('pointerdown',hover);
+$('plot').addEventListener('pointerleave',()=>{$('tip').style.opacity=0;$('hair')?.setAttribute('opacity',0)});
+function headline(){
+ if(M.stop===-1)return'<span>The plan stops at day 90.</span> No offer of 12%, so nothing is spent.';
+ if(M.stop!==null)return`<span>The plan stops in ${when(M.stop)},</span> ${M.low<0?money(-M.low)+' down at worst.':'without going into the red.'}`;
+ if(M.keep<=0)return'<span>At these numbers,</span> every patient loses money.';
+ if(M.ft===null)return`<span>It never reaches full-time,</span> and ends 2029 at ${money(M.end)}.`;
+ return`<span>${M.low<0?'At worst, cash is '+money(-M.low)+' down.':'Cash never goes below zero.'}</span> Full-time starts ${when(M.ft)}.`}
+function update(animate){
+ M=run(state.rules);N=run(false);
+ $('o-bill').textContent=usd(state.bill);$('o-comm').textContent=state.comm+'%';$('o-pace').textContent=state.pace+'×';$('o-team').textContent=money(state.team);
+ ['bill','comm','pace','team'].forEach(k=>$(k).value=state[k]);$('rules').checked=state.rules;
+ all('[data-case]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.case===state.scn));
+ const be=M.keep>0?state.team/M.keep:null;
+ $('h-numbers').innerHTML=headline();
+ $('s-keep').textContent=money(M.keep);
+ $('s-be').textContent=be===null||be>100?'Never':be.toFixed(1)+' a month';
+ $('s-low').textContent=money(Math.abs(M.low));$('s-end').textContent=money(M.end);
+ $('o-note').textContent=`${state.scn} case: ${money(M.direct)} to serve each patient.`;
+ $('years').innerHTML=[0,1,2].map(y=>{const n=sum(M.p.slice(y*12,y*12+12));return`<div><b>${n} patient${n===1?'':'s'}, ${money(n*M.gross)}</b>${2027+y} commission</div>`}).join('');
+ chart(animate)}
+all('[data-case]').forEach(b=>b.onclick=()=>{const c=CASES[b.dataset.case];Object.assign(state,{scn:b.dataset.case,bill:c.bill,comm:c.comm,pace:1,team:190000});update(true)});
+['bill','comm','pace','team'].forEach(k=>$(k).addEventListener('input',e=>{state[k]=+e.target.value;update()}));
+$('rules').addEventListener('change',e=>{state.rules=e.target.checked;update(true)});
+
+/* ---------- risks ---------- */
+/* likelihood and damage are our judgement: 0 low to 2 high */
+const RISKS=[
+ {n:'Hospitals pay late, or too little',x:2,y:1,a:'Ask for written terms before spending anything, and work with at least three hospitals.',t:'Watch: no written offer of 12% by day 90 ends the plan.'},
+ {n:'Too few families come from our contacts',x:2.0,y:2,a:'Count real cases during the free 90-day test, before any money is committed.',t:'Watch: under 10 cases by day 90 ends the plan.'},
+ {n:'Families go straight to the hospital',x:2,y:0,a:'Earn the fee with coordination, bill checking and follow-up that a hospital desk does not give.',t:'Watch: share of compared cases that book through us.'},
+ {n:'A complication, death or complaint',x:0,y:2,a:'Clear written limits, legal advice and an insurance quote before the first patient. Medical responsibility stays with the hospital.',t:'Watch: any serious event pauses new cases until reviewed.'},
+ {n:'Visas, flights or diplomacy break a route',x:1,y:1,a:'Keep fixed costs low and add a second country once the first one works.',t:'Watch: arrivals already fell 21% in 2025.'},
+ {n:'A part-time founder replies too slowly',x:1,y:0,a:'Set reply hours, and bring in a coordinator early.',t:'Watch: reply within 24 hours, comparison within 72.'}];
+const LEVEL=['Moderate','High','Severe'],CHANCE=['Unlikely','Possible','Likely'];
+function buildRisks(){
+ const spot=(r,i)=>{const same=RISKS.filter((o,j)=>j<i&&o.x===r.x&&o.y===r.y).length;return[16.67+r.x*33.33+same*11,83.33-r.y*33.33]};
+ RISKS.forEach((r,i)=>{const b=document.createElement('button'),[x,y]=spot(r,i);b.className='bubble pop';b.textContent=i+1;b.style.cssText=`left:${x}%;top:${y}%;--s:${34+r.y*10}px`;b.setAttribute('aria-label',r.n);b.onclick=()=>pickRisk(i);$('matrix').appendChild(b)})}
+function pickRisk(i){state.risk=i;const r=RISKS[i];all('.bubble').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ $('risk-tag').textContent=`${i+1} of 6. ${CHANCE[r.x]}, ${LEVEL[r.y].toLowerCase()} damage`;$('risk-name').textContent=r.n;[['m-chance',r.x],['m-damage',r.y]].forEach(([id,v])=>[...$(id).children].forEach((u,k)=>u.classList.toggle('on',k<=v)));$('risk-answer').textContent=r.a;$('risk-trigger').textContent=r.t}
+
+/* ---------- the ask ---------- */
+const boxes=[...all('.checks input')];
+function release(){
+ const n=boxes.filter(b=>b.checked).length,go=n===boxes.length;
+ $('deal').classList.toggle('go',go);
+ $('release').innerHTML=go?'<b>₹3.5 lakh is released, April 2027.</b> All five delivered.':`<b>Locked.</b> ${n} of 5 delivered. None of your money moves.`;
+ document.querySelector('.release .lock').innerHTML=go?'{{i:check}}':'{{i:lock}}'}
+boxes.forEach(b=>b.onchange=release);
+
+/* ---------- navigation ---------- */
+const idx=()=>ORDER.indexOf(state.slide);
+let dotsRun=0;
+function runDots(){const id=++dotsRun;dotsAt=performance.now();const f=now=>{if(id!==dotsRun||state.slide!=='market')return;dotField(now);if(!calm)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function enter(id){
+ if(id==='open'){const s=$('open');s.classList.remove('intro');void s.offsetWidth;s.classList.add('intro');Globe.layout();Globe.enter();countUp()}
+ else{counting++}
+ if(id==='problem')layoutWorry();
+ if(id==='market')runDots();
+ if(id==='numbers')update(true);}
+function show(id,focus){
+ state.slide=id;state.seen[id]=1;const i=idx();
+ ORDER.forEach(s=>$(s).classList.toggle('on',s===id));
+ $(id).scrollTop=0;
+ all('#chapters [data-go]').forEach(b=>{b.dataset.go===id?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');b.classList.toggle('seen',!!state.seen[b.dataset.go])});
+ $('menu-label').textContent=`${i+1}. ${NAMES[id]}`;
+ $('progress').style.width=(i+1)/ORDER.length*100+'%';
+ $('count').textContent=`${i+1} of ${ORDER.length}`;
+ $('next-q').textContent=NEXT[id];$('back').hidden=i===0;
+ $('pager').classList.toggle('on-open',id==='open');
+ enter(id);
+ if(focus){$('main').focus({preventScroll:true})}}
+function go(id,focus){if(!ORDER.includes(id))return;closeMenu();try{history.replaceState(null,'','#'+id)}catch(e){}show(id,focus)}
+function closeMenu(){$('chapters').classList.remove('open');$('menu').setAttribute('aria-expanded','false')}
+$('menu').onclick=e=>{e.stopPropagation();const o=$('chapters').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};
+addEventListener('click',e=>{if(!e.target.closest('#chapters'))closeMenu()});
+all('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+$('next').onclick=()=>go(ORDER[(idx()+1)%ORDER.length]);
+$('back').onclick=()=>go(ORDER[idx()-1]);
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'){closeMenu();return}
+ if(e.target.closest?.('input')||e.altKey||e.ctrlKey||e.metaKey)return;
+ const i=idx(),k=e.key;
+ if((k==='ArrowRight'||k==='PageDown')&&ORDER[i+1]){e.preventDefault();go(ORDER[i+1])}
+ if((k==='ArrowLeft'||k==='PageUp')&&ORDER[i-1]){e.preventDefault();go(ORDER[i-1])}
+ if(k==='Home')go(ORDER[0]);if(k==='End')go(ORDER[ORDER.length-1])});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(ORDER.includes(h)&&h!==state.slide)show(h)});
+
+/* ---------- start ---------- */
+let last=0;
+function tick(ms){const dt=Math.min(.05,(ms-last)/1000);last=ms;if(state.slide==='open')Globe.step(dt);requestAnimationFrame(tick)}
+new ResizeObserver(()=>{if(state.slide==='open')Globe.layout()}).observe($('stage'));
+new ResizeObserver(()=>{if(state.slide==='problem')layoutWorry()}).observe($('ask6'));
+new ResizeObserver(()=>{if(state.slide==='numbers')chart()}).observe($('plot'));
+new ResizeObserver(()=>{if(state.slide==='market')dotField(performance.now())}).observe($('dotfield'));
+function start(saved){
+ Object.assign(state,saved||{});const h=location.hash.slice(1);if(ORDER.includes(h))state.slide=h;if(!ORDER.includes(state.slide))state.slide='open';
+ buildRisks();pickRisk(state.risk);pickWorry(state.q);quotes();model1();release();update();
+ setPlaying(true);Globe.select(0);Globe.ROUTES[0].t=0;
+ show(state.slide);
+ document.fonts?.ready.then(()=>{if(state.slide==='open'){Globe.layout()}if(state.slide==='problem')layoutWorry();if(state.slide==='numbers')chart()});
+ requestAnimationFrame(tick)}
+window.claude?.hot?.snapshot(()=>state);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);

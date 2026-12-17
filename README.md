@@ -198,7 +198,7 @@ About 25 hours. WhatsApp and community groups first, because that is where famil
 |---|---|---|
 | Jan to early Apr 2027 | The 90-day test | Under 10 real cases, or no hospital offers 12% |
 | Apr to Jun 2027 | Hold: serve existing cases only | |
-| Jul to Dec 2027 | Register the business, sign two hospitals, treat five patients. Budget up to ₹3 lakh | Fewer than three treated by December |
+| Jul to Dec 2027 | Register the business, sign two hospitals, treat five patients. Budget up to ₹3.5 lakh | Fewer than three treated by December |
 | 2028 | Reach four patients a month for three months, then go full-time with 12 months of costs (about ₹23 lakh) secured | Under two a month by September |
 | 2029 | A second country with a local partner. Raise about ₹55 lakh if growth needs it | |
 
