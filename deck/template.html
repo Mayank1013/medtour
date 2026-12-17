@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Medtour pitch deck</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/*FONTS*/
+:root{color-scheme:light;--bg:#f6f6f3;--card:#fff;--ink:#1c201d;--mute:#676d68;--faint:#a3a8a3;--line:#e8e9e4;--sage:#2f7355;
+--serif:'Newsreader',Georgia,serif;--sans:'Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:400 14.5px/1.5 var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+svg.i{width:17px;height:17px;flex:none;stroke-width:1.6}
+.app{display:grid;grid-template-columns:216px minmax(0,1fr);height:100%}
+
+/* side navigation */
+.rail{background:#fbfbf9;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:22px 12px 12px;gap:20px;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px;font-weight:600;font-size:16px;letter-spacing:-.01em}
+.brand svg{width:24px;height:24px}
+.rail ul{list-style:none;display:flex;flex-direction:column;gap:2px}
+.rail button,.rail span.soon{display:flex;align-items:center;gap:11px;width:100%;border:0;background:none;text-align:left;padding:8px 10px;border-radius:10px;color:#474c48}
+.rail button:hover{background:#f0f1ed}
+.rail button[aria-current="page"]{background:#ebece7;color:var(--ink);font-weight:500}
+.rail span.soon{color:var(--faint)}
+.group{font:400 11.5px var(--mono);color:var(--faint);padding:0 10px;margin:-8px 0 -14px}
+.status{margin-top:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:6px;display:flex;gap:10px;align-items:center}
+.status img{width:44px;height:44px;border-radius:9px;object-fit:cover;flex:none}
+.status b{display:block;font-weight:500;font-size:13px}
+.status span{display:block;font-size:12px;color:var(--mute)}
+
+main{min-width:0;min-height:0;position:relative}
+.slide{position:absolute;inset:0;overflow:auto;display:none}
+.slide.on{display:block;animation:fade .5s ease both}
+@keyframes fade{from{opacity:0}}
+.slide:focus-visible{outline:none}
+h1{font-family:var(--serif);font-weight:300;letter-spacing:-.018em;line-height:1.03;font-optical-sizing:auto;text-wrap:balance}
+h1 span{color:#727a76}
+#why h1 span{display:block}
+
+/* ---------- landing ---------- */
+#why{overflow:hidden}
+.stage{position:absolute;inset:0;overflow:hidden;background:linear-gradient(90deg,#c6d0d9,#e4e6e5 52%,#fdfcf8)}
+.stage img{position:absolute;display:block;max-width:none;pointer-events:none;user-select:none}
+#sky{-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}
+#globe{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#globe.drag{cursor:grabbing}
+.hero{position:relative;z-index:1;padding:clamp(22px,6.5vh,72px) 0 0 clamp(20px,3.6vw,52px);max-width:640px;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(12px,2.2vh,20px);pointer-events:none}
+.hero>*{pointer-events:auto}
+.pill{display:flex;align-items:center;gap:10px;background:#fff;border-radius:99px;padding:4px 16px 4px 4px;box-shadow:0 8px 24px -14px #1c201d40}
+.pill b{background:radial-gradient(90% 140% at 20% 20%,#8fbfa5,#c5ddcf);color:#fff;border-radius:99px;padding:5px 14px;font:500 13.5px var(--mono);text-shadow:0 1px 2px #1c4a3355}
+.pill span{font:400 11.5px var(--mono);text-transform:uppercase;letter-spacing:.02em}
+#why h1{font-size:clamp(38px,min(4.5vw,8.4vh),72px)}
+.hero p{color:#4d544f;max-width:36ch;font-size:clamp(14px,1.15vw,16px)}
+.cta{background:var(--ink);color:#fff;border:0;border-radius:99px;padding:10px 20px;font-weight:500}
+.cta:hover{background:#333a35}
+.player{position:absolute;z-index:2;left:clamp(12px,3.6vw,52px);bottom:clamp(14px,3.4vh,32px);width:min(380px,calc(100% - 24px));padding:14px 16px 13px;border-radius:20px;background:#ffffffa8;border:1px solid #ffffffc4;backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 18px 40px -22px #1c201d59}
+.p1{display:flex;align-items:center;gap:9px}
+.p1 b{font-weight:500}
+.p1 span{margin-left:auto;font:400 12px var(--mono);color:#4d544f}
+.p2{display:flex;align-items:center;gap:6px;margin:8px 0 7px}
+.ib{width:30px;height:30px;border-radius:50%;border:0;background:none;display:grid;place-items:center;flex:none}
+.ib:hover{background:#ffffffb0}
+#play{background:var(--ink);color:#fff}
+#play svg{width:13px;height:13px;fill:currentColor}
+.track{flex:1;height:2px;background:#1c201d24;border-radius:2px;position:relative;margin:0 8px}
+.track i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:2px}
+.track b{position:absolute;top:-3px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--ink)}
+#p-note{font-size:12.5px;color:#353b36;min-height:38px}
+.legend{position:absolute;z-index:1;right:18px;bottom:14px;font:400 11px var(--mono);color:#fff;text-shadow:0 1px 3px #000a;display:flex;gap:16px;pointer-events:none}
+.legend i{display:inline-block;width:18px;border-top:1.5px solid #fff;vertical-align:middle;margin-right:6px}
+.legend i.d{border-top-style:dashed}
+
+/* ---------- market ---------- */
+.wrap{min-height:100%;justify-content:center;display:flex;flex-direction:column;gap:14px;padding:clamp(18px,3vh,30px) clamp(14px,2.2vw,30px) 18px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+#market h1{font-size:clamp(32px,min(3.4vw,6vh),48px)}
+.head p{color:var(--mute);max-width:34ch;font-size:13px}
+.bento{flex:1;max-height:740px;display:grid;gap:12px;grid-template-columns:minmax(250px,1.12fr) repeat(3,minmax(0,1fr));grid-template-rows:minmax(186px,1fr) minmax(186px,1fr) minmax(170px,.9fr)}
+.first{grid-row:span 3;border-radius:20px;overflow:hidden;background:#b9c4cb;position:relative;min-height:420px}
+.first h2{position:absolute;z-index:1;left:20px;top:18px;right:16px;font:300 clamp(25px,2.1vw,33px)/1.08 var(--serif);letter-spacing:-.012em}
+.first svg{position:absolute;inset:0;width:100%;height:100%}
+.card{background:var(--card);border:1px solid #ffffff;border-radius:18px;padding:13px 15px;display:flex;flex-direction:column;min-width:0;box-shadow:0 1px 2px #1c201d0a,0 14px 30px -24px #1c201d33}
+.card h2{font:500 12.5px var(--sans);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h2 a{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;margin:-4px -6px -4px 0}
+.card h2 a:hover{background:#ffffffb0}
+.card h2 a svg{width:15px;height:15px}
+.big{font:400 clamp(27px,2.5vw,35px)/1.1 var(--sans);letter-spacing:-.03em;margin-top:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.unit{font-size:12px;color:#4f5651;line-height:1.35}
+.viz{margin-top:auto;padding-top:8px}
+.foot{font-size:11.5px;color:var(--mute);margin-top:6px}
+.mint{background:radial-gradient(90% 80% at 100% 100%,#cfe6d4,transparent 70%),linear-gradient(160deg,#f3f9f3,#e3f1e5)}
+.peach{background:radial-gradient(80% 80% at 85% 90%,#fbd3bf,transparent 70%),linear-gradient(160deg,#fef8f3,#fdeadf)}
+.sky{background:radial-gradient(90% 80% at 100% 100%,#cfe2ee,transparent 70%),linear-gradient(160deg,#f6f9fb,#e6f0f5)}
+.sand{background:radial-gradient(90% 80% at 90% 100%,#eee0bd,transparent 70%),linear-gradient(160deg,#fbf9f3,#f4eedd)}
+.rose{background:radial-gradient(90% 80% at 90% 100%,#f6d8da,transparent 70%),linear-gradient(160deg,#fefafa,#fbeded)}
+.bar{display:flex;height:8px;border-radius:8px;overflow:hidden;gap:2px}
+.bar i{display:block;height:100%}
+.row{display:grid;grid-template-columns:38px 1fr 58px;align-items:center;gap:8px;font-size:11.5px;color:#4f5651;margin-top:4px}
+.row i{display:block;height:6px;border-radius:6px;background:#c4603a}
+.row i.in{background:#2f8a66}
+.row em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:4px}
+.dots i{flex:1;aspect-ratio:1;border-radius:50%;background:#b39b55;max-width:11px}
+.seven{display:flex;gap:6px}
+.seven i{width:13px;height:13px;border-radius:50%;background:#1c201d}
+.seven i.o{background:none;border:1.5px dashed #b0666c}
+.hop{display:block;width:100%;height:auto;max-height:52px}
+.hopl{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
+.hours{grid-column:span 2}
+.hrow{display:grid;grid-template-columns:74px 1fr;gap:10px;align-items:center;font-size:12px}
+.hrow>div{display:grid;gap:3px}
+.hrow p{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--mute);white-space:nowrap}
+.hrow p i{height:6px;border-radius:6px;background:#2f8a66;width:calc(var(--h) * 4.6%)}
+.hrow p i.alt{background:#c9ccc6}
+.hours .hs{display:flex;flex-direction:column;justify-content:space-around;flex:1;margin-top:6px;gap:6px}
+.read ul{list-style:none;display:flex;flex-direction:column;justify-content:space-around;flex:1;margin-top:6px;gap:6px}
+.read li{display:flex;gap:9px;align-items:center;font-size:12px;line-height:1.3}
+.read li span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none}
+.read li svg{width:14px;height:14px}
+
+/* ---------- numbers ---------- */
+.banner{position:relative;border-radius:20px;overflow:hidden;min-height:clamp(120px,20vh,190px);display:flex;align-items:flex-end;padding:18px 24px;background:#24371a}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+.banner::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 20%,#0d1a0acc)}
+.banner div{position:relative;z-index:1;color:#fff}
+.banner h1{font-size:clamp(28px,min(3.4vw,6vh),48px)}
+.banner p{font:400 11.5px var(--mono);opacity:.85;margin-top:6px}
+.sim{flex:1;display:grid;grid-template-columns:minmax(236px,280px) minmax(0,1fr);grid-template-rows:minmax(230px,1fr) auto;gap:12px}
+.controls{grid-row:span 2;gap:clamp(8px,1.8vh,18px)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:#eff0ec;border-radius:12px;padding:3px}
+.seg button{border:0;background:none;border-radius:9px;padding:6px 0}
+.seg button[aria-pressed="true"]{background:#fff;font-weight:500;box-shadow:0 1px 3px #1c201d1f}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mute)}
+.ctl output{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:none}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:#e2e4de}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-6px;border-radius:50%;background:#fff;border:4px solid var(--ink)}
+input[type=range]::-moz-range-track{height:3px;border-radius:3px;background:#e2e4de}
+input[type=range]::-moz-range-thumb{width:9px;height:9px;border-radius:50%;background:#fff;border:4px solid var(--ink)}
+.years{margin-top:auto}.years h3{font:400 12.5px var(--sans);color:var(--mute);margin-bottom:4px}
+#years{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;text-align:center;font-size:11px;color:var(--mute)}
+#years b{display:block;color:var(--ink);font-weight:500;font-size:13px;font-variant-numeric:tabular-nums}
+#years i{display:block;margin:3px auto;width:100%;background:#d7e8da;border-radius:5px}
+.note{font-size:11.5px;color:var(--mute)}
+.chart h2 span{font-weight:400;color:var(--mute)}
+.chart{background:radial-gradient(60% 70% at 100% 0%,#eaf4ea,transparent 70%),#fff}
+#plot{flex:1;position:relative;min-height:150px;margin-top:8px}
+#plot svg{position:absolute;inset:0;overflow:visible;touch-action:pan-y}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:10px;padding:7px 11px;font-size:12px;white-space:nowrap;opacity:0;top:4px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stats .big{font-size:clamp(21px,2.1vw,30px)}
+
+@media (max-width:1100px){
+.bento{max-height:none;grid-template-columns:minmax(290px,1.25fr) repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(186px,auto)}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.rail{flex-direction:row;align-items:center;padding:8px 10px;gap:8px;border-right:0;border-bottom:1px solid var(--line);overflow:visible}
+.brand{padding:0}.brand b,.group,.rail .soonlist,.status{display:none}
+.rail ul{flex-direction:row;margin-left:auto}
+.rail button{padding:6px 9px;white-space:nowrap;font-size:13.5px}
+.rail button svg{display:none}
+#why{overflow:auto;background:#e4e6e5}
+.stage{background:linear-gradient(#e4e6e5,#f8f7f3 60%)}
+.hero{padding:22px 18px 6px;max-width:none}
+.stage{position:relative;inset:auto;height:470px}
+.player{position:relative;left:auto;bottom:auto;margin:-46px 12px 14px;width:auto}
+.legend{display:none}
+.bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hours,.read,.bento .rose{grid-column:1/-1}
+.sim{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.controls{grid-row:auto}#plot{min-height:230px}
+}
+@media (max-width:540px){.bento{grid-template-columns:minmax(0,1fr)}.first{grid-row:auto;min-height:0;aspect-ratio:2/3}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="rail" aria-label="Slides">
+  <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#1c201d"><circle cx="12" cy="12" r="3"/><g id="rays"><circle cx="12" cy="3" r="1.5"/><circle cx="18.4" cy="5.6" r="1.2"/><circle cx="21" cy="12" r="1.5"/><circle cx="18.4" cy="18.4" r="1.2"/><circle cx="12" cy="21" r="1.5"/><circle cx="5.6" cy="18.4" r="1.2"/><circle cx="3" cy="12" r="1.5"/><circle cx="5.6" cy="5.6" r="1.2"/></g></svg><b>medtour</b></div>
+  <ul>
+    <li><button data-slide="why">{{i:globe}}Why this</button></li>
+    <li><button data-slide="market">{{i:map}}The market</button></li>
+    <li><button data-slide="numbers">{{i:chart-line}}The numbers</button></li>
+  </ul>
+  <p class="group">Coming next</p>
+  <ul class="soonlist">
+    <li><span class="soon">{{i:users}}The patient</span></li>
+    <li><span class="soon">{{i:package}}The product</span></li>
+    <li><span class="soon">{{i:wallet}}Business model</span></li>
+    <li><span class="soon">{{i:megaphone}}Go to market</span></li>
+    <li><span class="soon">{{i:route}}Roadmap</span></li>
+  </ul>
+  <div class="status"><img src="{{img:grass.jpg}}" alt=""><div><b>Idea stage</b><span>No patients yet</span></div></div>
+</nav>
+
+<main>
+<section class="slide" id="why" aria-labelledby="why-h">
+  <div class="hero">
+    <div class="pill"><b>507,244</b><span>medical arrivals, 2025</span></div>
+    <h1 id="why-h"><span>A surgery abroad</span> shouldn’t be a leap of faith.</h1>
+    <p>We plan to help families compare hospitals, see the real price and keep one named person beside them until they are home.</p>
+    <button class="cta" data-go="market">See the market</button>
+  </div>
+  <div class="stage" id="stage">
+    <img id="sky" src="{{img:meadow.jpg}}" alt="">
+    <canvas id="globe" role="img" aria-label="Globe with planes flying to India. Use the flight card to step through routes."></canvas>
+    <img id="hills" src="{{img:hills.webp}}" alt="">
+    <div class="legend" aria-hidden="true"><span><i></i>today</span><span><i class="d"></i>could</span></div>
+  </div>
+  <div class="player">
+    <div class="p1">{{i:plane}}<b id="p-route"></b><span id="p-km"></span></div>
+    <div class="p2">
+      <button class="ib" id="play" aria-label="Pause the planes">{{i:pause}}</button>
+      <div class="track" aria-hidden="true"><i id="p-fill"></i><b id="p-knob"></b></div>
+      <button class="ib" id="prev" aria-label="Previous route">{{i:chevron-left}}</button>
+      <button class="ib" id="next" aria-label="Next route">{{i:chevron-right}}</button>
+    </div>
+    <p id="p-note" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="slide" id="market" aria-labelledby="mk-h">
+  <div class="wrap">
+    <div class="head">
+      <h1 id="mk-h"><span>Who travels,</span><br>and who could.</h1>
+      <p>Treatment arrivals into India today, and the markets we could serve.</p>
+    </div>
+    <div class="bento">
+      <div class="first">
+        <h2>The first patient<br>we want</h2>
+        <svg viewBox="0 0 720 1068" preserveAspectRatio="xMidYMax slice" role="img" aria-label="An empty chair on a hill. The first patient we want is already diagnosed, needs planned surgery and faces a bill of 6,000 dollars or more.">
+          <image href="{{img:chair.jpg}}" width="720" height="1068"/>
+          <g font-family="Geist, sans-serif" fill="#141a17">
+            <path d="M188 312 L233 770" stroke="#141a17" stroke-opacity=".4" stroke-width="1.4" fill="none"/><circle cx="233" cy="770" r="9" fill="#fdf8e4" stroke="#fff" stroke-width="7" stroke-opacity=".55"/><text x="166" y="250" font-size="25" font-weight="500">Diagnosed</text><text x="166" y="290" font-size="21" fill="#39433e">Reports in hand</text>
+            <path d="M284 424 L322 728" stroke="#141a17" stroke-opacity=".4" stroke-width="1.4" fill="none"/><circle cx="322" cy="728" r="9" fill="#fdf8e4" stroke="#fff" stroke-width="7" stroke-opacity=".55"/><text x="256" y="362" font-size="25" font-weight="500">Planned surgery</text><text x="256" y="402" font-size="21" fill="#39433e">Not an emergency</text>
+            <path d="M404 536 L424 640" stroke="#141a17" stroke-opacity=".4" stroke-width="1.4" fill="none"/><circle cx="424" cy="640" r="9" fill="#fdf8e4" stroke="#fff" stroke-width="7" stroke-opacity=".55"/><text x="366" y="474" font-size="25" font-weight="500">$6,000 or more</text><text x="366" y="514" font-size="21" fill="#39433e">Hospital bill</text>
+          </g>
+        </svg>
+      </div>
+
+      <article class="card mint"><h2>Medical arrivals<a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2257447&amp;reg=3&amp;lang=1" target="_blank" rel="noopener" aria-label="Source: Government of India">{{i:arrow-up-right}}</a></h2>
+        <div class="big">507,244</div><div class="unit">people in 2025</div>
+        <div class="viz"><div class="bar" aria-hidden="true"><i style="width:64.1%;background:#2f7355"></i><i style="width:6.1%;background:#5f9b7d"></i><i style="width:2.7%;background:#8cbaa1"></i><i style="width:2.3%;background:#b4d3c2"></i><i style="flex:1;background:#fff"></i></div><div class="foot">Bangladesh alone is 64%</div></div>
+      </article>
+
+      <article class="card peach"><h2>United States<a href="https://www.gobankingrates.com/?p=2908517" target="_blank" rel="noopener" aria-label="Source: GOBankingRates">{{i:arrow-up-right}}</a></h2>
+        <div class="big">$70k–150k</div><div class="unit">for a heart bypass at home</div>
+        <div class="viz"><div class="row">US<i></i><em>$70–150k</em></div><div class="row">India<i class="in" style="width:7%"></i><em>$5–8k</em></div><div class="foot">We have contacts there, untested</div></div>
+      </article>
+
+      <article class="card sky"><h2>United Kingdom<a href="https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Oct26-RTT-SPN-Publication-PDF-397K-OxlPCI.pdf" target="_blank" rel="noopener" aria-label="Source: NHS England">{{i:arrow-up-right}}</a></h2>
+        <div class="big">7.4 million</div><div class="unit">cases waiting on England’s NHS list, Oct 2026</div>
+        <div class="viz"><div class="bar" aria-hidden="true"><i style="width:65.8%;background:#5b8ea8"></i><i style="flex:1;background:#fff"></i></div><div class="foot">65.8% within 18 weeks. A later market.</div></div>
+      </article>
+
+      <article class="card sand"><h2>Australia<a href="https://www.betterhealth.vic.gov.au/health/HealthyLiving/medical-tourism" target="_blank" rel="noopener" aria-label="Source: Better Health Channel">{{i:arrow-up-right}}</a></h2>
+        <div class="big">15,000</div><div class="unit">go abroad for healthcare each year</div>
+        <div class="viz"><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="foot">Much is dental and cosmetic. A later market.</div></div>
+      </article>
+
+      <article class="card"><h2>Mauritius<a href="https://ginger.healthcare/destinations/india/from/mauritius/" target="_blank" rel="noopener" aria-label="Source: ginger.healthcare">{{i:arrow-up-right}}</a></h2>
+        <div class="big">3,527</div><div class="unit">patients to India in 2019</div>
+        <div class="viz"><svg class="hop" viewBox="0 0 160 46" aria-hidden="true"><path d="M7 38 Q76 -8 152 20" fill="none" stroke="#1c201d" stroke-opacity=".45" stroke-width="1.4" stroke-dasharray="1.5 5" stroke-linecap="round"/><circle cx="7" cy="38" r="3.5" fill="#fff" stroke="#1c201d"/><circle cx="152" cy="20" r="4.5" fill="#fbf3cf" stroke="#1c201d"/></svg><div class="hopl"><span>Port Louis</span><span>Delhi</span></div><div class="foot">A small country. We have contacts there, untested.</div></div>
+      </article>
+
+      <article class="card rose"><h2>Western tourists<a href="https://master-tourism.digifootprint.gov.in/static/uploads/2026/09/a1ff37713ad3922f69778dca13aa65ab.pdf" target="_blank" rel="noopener" aria-label="Source: India Tourism statistics">{{i:arrow-up-right}}</a></h2>
+        <div class="big">38%</div><div class="unit">of India’s foreign tourists come from the US, UK and Australia</div>
+        <div class="viz"><div class="seven" aria-hidden="true"><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div><div class="foot">Yet none of the top 7 sources of patients</div></div>
+      </article>
+
+      <article class="card hours"><h2>Hours in the air, roughly</h2>
+        <div class="hs">
+          <div class="hrow"><span>London</span><div><p><i style="--h:9"></i>India 9</p><p><i class="alt" style="--h:4"></i>Turkey 4</p></div></div>
+          <div class="hrow"><span>New York</span><div><p><i style="--h:14"></i>India 14</p><p><i class="alt" style="--h:5"></i>Mexico 5</p></div></div>
+          <div class="hrow"><span>Sydney</span><div><p><i style="--h:12"></i>India 12</p><p><i class="alt" style="--h:9"></i>Thailand 9</p></div></div>
+        </div>
+      </article>
+
+      <article class="card read"><h2>Our read</h2>
+        <ul>
+          <li><span style="background:#fdeadf;color:#a5492a">{{i:clock}}</span>Nearer countries are the real rival</li>
+          <li><span style="background:#e3f1e5;color:#2f7355">{{i:globe}}</span>Today’s patients come from Asia and Africa</li>
+          <li><span style="background:#e6f0f5;color:#3f6f88">{{i:handshake}}</span>We test first where we know people</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="numbers" aria-labelledby="num-h">
+  <div class="wrap">
+    <div class="banner"><img src="{{img:downs.jpg}}" alt=""><div><h1 id="num-h">Four patients a month covers the team.</h1><p>Move the sliders. Assumptions, not results.</p></div></div>
+    <div class="sim">
+      <div class="card controls">
+        <div class="seg" role="group" aria-label="Scenario">
+          <button data-case="Weak" aria-pressed="false">Weak</button>
+          <button data-case="Base" aria-pressed="true">Base</button>
+          <button data-case="Strong" aria-pressed="false">Strong</button>
+        </div>
+        <div class="ctl"><label for="bill">Average hospital bill <output id="o-bill"></output></label><input type="range" id="bill" min="3000" max="12000" step="500" value="6000"></div>
+        <div class="ctl"><label for="comm">Our commission <output id="o-comm"></output></label><input type="range" id="comm" min="8" max="25" step="1" value="15"></div>
+        <div class="ctl"><label for="pace">Growth pace <output id="o-pace"></output></label><input type="range" id="pace" min="0.25" max="2" step="0.25" value="1"></div>
+        <div class="ctl"><label for="team">Full-time cost a month <output id="o-team"></output></label><input type="range" id="team" min="100000" max="400000" step="5000" value="190000"></div>
+        <div class="years"><h3>Patients treated</h3><div id="years"></div></div>
+        <p class="note">Cost to serve one patient: <span id="o-direct"></span>. Full-time starts after three months of four or more patients.</p>
+      </div>
+      <div class="card chart">
+        <h2><div>Cash in hand <span>before tax, 2027 to 2029</span></div></h2>
+        <div id="plot"><div id="tip"></div></div>
+      </div>
+      <div class="stats">
+        <div class="card mint"><h2>We keep per patient</h2><div class="big" id="s-keep"></div></div>
+        <div class="card sky"><h2>Break-even</h2><div class="big" id="s-be"></div></div>
+        <div class="card peach"><h2>Most cash needed</h2><div class="big" id="s-low"></div></div>
+        <div class="card sand"><h2>Cash at end of 2029</h2><div class="big" id="s-end"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+const LAND=/*LAND*/;
+const ICON_PLAY='{{i:play}}',ICON_PAUSE='{{i:pause}}';
+const $=id=>document.getElementById(id);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RAD=Math.PI/180;
+const state={slide:'why',route:0,scn:'Base',bill:6000,comm:15,pace:1,team:190000};
+
+/* ---------- routes ---------- */
+const vec=([lon,lat])=>{const a=lon*RAD,b=lat*RAD;return[Math.cos(b)*Math.sin(a),Math.sin(b),Math.cos(b)*Math.cos(a)]};
+const DOTS=LAND.map(vec);
+const DELHI=[77.2,28.6],HUB=vec(DELHI);
+const src=(n,c)=>`${n} people came from ${c} for treatment in 2025.`;
+const ROUTES=[
+ {city:'London',p:[-0.1,51.5],could:true,sub:'a later market',note:'United Kingdom: a later market. Not a top source of patients today.'},
+ {city:'Baghdad',p:[44.4,33.3],sub:'30,989 in 2025',note:src('30,989','Iraq')},
+ {city:'New York',p:[-74,40.7],could:true,sub:'contacts, untested',note:'United States: we have contacts there, still untested.'},
+ {city:'Nairobi',p:[36.8,-1.3],sub:'9,357 in 2025',note:src('9,357','Kenya')},
+ {city:'Sydney',p:[151.2,-33.9],could:true,sub:'a later market',note:'Australia: a later market. Not a top source of patients today.'},
+ {city:'Dhaka',p:[90.4,23.8],sub:'325,127 in 2025',note:src('325,127','Bangladesh')},
+ {city:'Tashkent',p:[69.3,41.3],sub:'13,699 in 2025',note:src('13,699','Uzbekistan')},
+ {city:'Port Louis',p:[57.5,-20.2],could:true,sub:'contacts, untested',note:'Mauritius: we have contacts there, still untested.'},
+ {city:'Mogadishu',p:[45.3,2.0],sub:'11,506 in 2025',note:src('11,506','Somalia')},
+ {city:'Muscat',p:[58.4,23.6],sub:'9,738 in 2025',note:src('9,738','Oman')},
+ {city:'Ashgabat',p:[58.4,37.9],sub:'10,231 in 2025',note:src('10,231','Turkmenistan')}];
+ROUTES.forEach((r,i)=>{
+ const A=vec(r.p),om=Math.acos(Math.max(-1,Math.min(1,A[0]*HUB[0]+A[1]*HUB[1]+A[2]*HUB[2])));
+ r.A=A;r.om=om;r.km=Math.round(om*6371/10)*10;r.t=(i*.37+.3)%1;
+ r.at=t=>{const s=Math.sin((1-t)*om)/Math.sin(om),u=Math.sin(t*om)/Math.sin(om),h=1+(.035+.17*om/Math.PI)*Math.sin(Math.PI*t);return[(A[0]*s+HUB[0]*u)*h,(A[1]*s+HUB[1]*u)*h,(A[2]*s+HUB[2]*u)*h]};
+ r.arc=Array.from({length:81},(_,k)=>r.at(k/80));
+ const m=[A[0]+HUB[0],A[1]+HUB[1],A[2]+HUB[2]],len=Math.hypot(...m);
+ r.cam={lon:Math.atan2(m[0],m[2])/RAD,lat:Math.max(-8,Math.min(36,Math.asin(m[1]/len)/RAD-4))}});
+
+/* ---------- globe ---------- */
+const cv=$('globe'),g=cv.getContext('2d'),stage=$('stage');
+const cam={lon:42,lat:22},goal={...ROUTES[0].cam};
+let W=0,H=0,R=0,cx=0,cy=0,horizon=0,clear={x:0,y:0},drag=null,playing=!calm,auto=!calm,T=0;
+function layout(){
+ W=stage.clientWidth;H=stage.clientHeight;if(!W||!H)return;
+ const ratio=674/1199,iw=Math.max(W,H*.74/ratio),ih=iw*ratio,left=(W-iw)/2,top=H-ih,k=iw/1199;
+ Object.assign($('sky').style,{left:left+'px',top:top+'px',width:iw+'px',height:ih+'px'});
+ Object.assign($('hills').style,{left:left+'px',top:top+308*k+'px',width:iw+'px',height:366*k+'px'});
+ horizon=top+340*k;
+ /* measure the headline's text lines, not its box */
+ const sr=stage.getBoundingClientRect(),walk=document.createTreeWalker($('why-h'),NodeFilter.SHOW_TEXT),tr=document.createRange();let right=0,bottom=0,node;
+ while((node=walk.nextNode())){tr.selectNodeContents(node);for(const q of tr.getClientRects()){right=Math.max(right,q.right);bottom=Math.max(bottom,q.bottom)}}
+ clear={x:right-sr.left+8,y:bottom-sr.top+16};
+ const small=W<600;
+ R=Math.min(W*(small?.4:.255),horizon*(small?.56:.6));
+ cx=small?W/2:W-R-Math.max(30,W*.055);cy=horizon-R*.64;
+ const d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);draw()}
+function rot([x,y,z],lon,lat){const a=-lon*RAD,b=lat*RAD,ca=Math.cos(a),sa=Math.sin(a),x1=x*ca+z*sa,z1=-x*sa+z*ca,cb=Math.cos(b),sb=Math.sin(b);return[x1,y*cb-z1*sb,y*sb+z1*cb]}
+const scr=q=>({x:cx+q[0]*R,y:cy-q[1]*R,z:q[2],v:q[2]>0||Math.hypot(q[0],q[1])>1});
+const project=v=>scr(rot(v,cam.lon,cam.lat));
+function drawPlane(r,on){
+ const t=r.t,a=project(r.at(t)),b=project(r.at(Math.min(1,t+.012)));if(!a.v)return;
+ const ang=Math.atan2(b.y-a.y,b.x-a.x),fade=Math.min(1,t/.06,(1-t)/(on?.06:.24)),s=(on?1.3:.84)*(R/300)**.4*(.86+.22*Math.max(0,a.z))*(1-Math.max(0,t-.7)*(on?.8:1.4));
+ /* contrail */
+ let prev=null;g.lineCap='round';
+ for(let k=0;k<=14;k++){const u=t-.16+k*.16/14;if(u<0)continue;const p=project(r.at(u));if(prev&&p.v&&prev.v){g.strokeStyle=on?'#1c201d':'#3f4a43';g.globalAlpha=(on?.75:.4)*(k/14)**2*fade;g.lineWidth=on?2.4:1.5;g.beginPath();g.moveTo(prev.x,prev.y);g.lineTo(p.x,p.y);g.stroke()}prev=p}
+ /* shadow on the surface */
+ const h=Math.hypot(...r.at(t)),gp=project(r.at(t).map(v=>v/h));
+ if(gp.z>0){g.globalAlpha=.16*fade;g.fillStyle='#1c201d';g.beginPath();g.ellipse(gp.x,gp.y,5*s,2.6*s,ang,0,7);g.fill()}
+ g.globalAlpha=fade;g.save();g.translate(a.x,a.y);g.rotate(ang);g.scale(s,s);
+ g.beginPath();g.moveTo(11,0);g.quadraticCurveTo(10,-1.8,6,-1.9);g.lineTo(2,-1.9);g.lineTo(-3.5,-11);g.lineTo(-6,-11);g.lineTo(-3,-1.9);g.lineTo(-7,-1.7);g.lineTo(-9.5,-5);g.lineTo(-11,-5);g.lineTo(-10,0);g.lineTo(-11,5);g.lineTo(-9.5,5);g.lineTo(-7,1.7);g.lineTo(-3,1.9);g.lineTo(-6,11);g.lineTo(-3.5,11);g.lineTo(2,1.9);g.lineTo(6,1.9);g.quadraticCurveTo(10,1.8,11,0);g.closePath();
+ g.lineJoin='round';g.strokeStyle='#fff';g.lineWidth=2.6;g.stroke();g.fillStyle=on?'#1c201d':'#46514a';g.fill();g.restore();g.globalAlpha=1}
+function halo(text,x,y,font,fill){g.font=font;g.lineJoin='round';g.strokeStyle='#ffffffe6';g.lineWidth=3.5;g.strokeText(text,x,y);g.fillStyle=fill;g.fillText(text,x,y)}
+function callout(p,dx,dy,title,sub){
+ g.font='500 14px Geist, sans-serif';let w=g.measureText(title).width;
+ if(sub){g.font='400 11.5px Geist, sans-serif';w=Math.max(w,g.measureText(sub).width)}
+ if(dx<0&&p.y+dy<clear.y&&p.x+dx-w<clear.x){dx=-dx;dy=38}
+ else if((dx<0&&p.x+dx-w<8)||(dx>0&&p.x+dx+w>W-8))dx=-dx;
+ const left=dx<0,tx=p.x+dx,ty=p.y+dy;
+ g.strokeStyle='#1c201d66';g.lineWidth=1;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(tx-(left?-16:16),ty);g.lineTo(tx+(left?4:-4),ty);g.stroke();
+ g.textAlign=left?'right':'left';g.textBaseline='alphabetic';
+ halo(title,tx,ty-3,'500 14px Geist, sans-serif','#1c201d');if(sub)halo(sub,tx,ty+13,'400 11.5px Geist, sans-serif','#4d544f')}
+function hotspot(p,r){g.fillStyle='#ffffffb0';g.beginPath();g.arc(p.x,p.y,r+5,0,7);g.fill();g.fillStyle='#fbf3cf';g.strokeStyle='#1c201d';g.lineWidth=1.2;g.beginPath();g.arc(p.x,p.y,r,0,7);g.fill();g.stroke()}
+function draw(){
+ if(!W)return;g.clearRect(0,0,W,H);
+ let grad=g.createRadialGradient(cx,cy,R*.96,cx,cy,R*1.3);grad.addColorStop(0,'#ffffffcc');grad.addColorStop(1,'#ffffff00');g.fillStyle=grad;g.beginPath();g.arc(cx,cy,R*(W<600?1.16:1.3),0,7);g.fill();
+ g.strokeStyle='#ffffffd0';g.lineWidth=1;g.beginPath();g.arc(cx,cy,R*1.14,0,7);g.stroke();
+ grad=g.createRadialGradient(cx-R*.35,cy-R*.45,R*.05,cx,cy,R);grad.addColorStop(0,'#ffffff');grad.addColorStop(.6,'#f4f5f1');grad.addColorStop(1,'#dbe3da');g.fillStyle=grad;g.beginPath();g.arc(cx,cy,R,0,7);g.fill();
+ const r=Math.max(.9,R/215);g.fillStyle='#71857a';
+ for(const d of DOTS){const q=rot(d,cam.lon,cam.lat);if(q[2]<=0)continue;g.globalAlpha=.22+.62*q[2];g.beginPath();g.arc(cx+q[0]*R,cy-q[1]*R,r*(.65+.5*q[2]),0,7);g.fill()}
+ g.globalAlpha=1;
+ const sel=state.route;
+ ROUTES.forEach((rt,i)=>{const on=i===sel;g.strokeStyle='#1c201d';g.globalAlpha=on?.8:.2;g.lineWidth=on?1.6:1;g.setLineDash(rt.could?[2,5]:[]);g.beginPath();let pen=false;
+  for(const v of rt.arc){const p=project(v);if(!p.v){pen=false;continue}pen?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y);pen=true}g.stroke()});
+ g.setLineDash([]);g.globalAlpha=1;
+ const hub=project(HUB);
+ ROUTES.forEach((rt,i)=>{const p=project(rt.A);if(p.z<.08)return;g.fillStyle='#fff';g.strokeStyle='#1c201d';g.lineWidth=1.2;g.beginPath();g.arc(p.x,p.y,3,0,7);g.fill();g.stroke();
+  if(i!==sel&&W>=600&&p.z>.3&&p.y<horizon-18&&!(p.y<clear.y&&p.x-70<clear.x)&&Math.hypot(p.x-hub.x,p.y-hub.y)>R*(rt.city==='Dhaka'?.16:.3)){g.textAlign=p.x<hub.x?'right':'left';g.textBaseline='middle';halo(rt.city,p.x+(p.x<hub.x?-8:8),p.y,'400 11px Geist, sans-serif','#59615b')}});
+ ROUTES.forEach((rt,i)=>{if(i!==sel)drawPlane(rt,false)});
+ if(hub.z>0){const k=calm?0:(T*.55)%1;g.strokeStyle='#2f7355';g.globalAlpha=.7*(1-k);g.lineWidth=1.5;g.beginPath();g.arc(hub.x,hub.y,6+k*20,0,7);g.stroke();g.globalAlpha=1;hotspot(hub,5.5)}
+ const rt=ROUTES[sel],o=project(rt.A);
+ drawPlane(rt,true);
+ const small=W<600,len=small?28:48;
+ if(o.z>.08&&o.y<horizon-6){hotspot(o,4.5);const l=o.x<hub.x;callout(o,l?-len:len,-30,rt.city,small?'':rt.sub)}
+ if(hub.z>0){const l=o.x<hub.x;callout(hub,l?len:-len,38,'India','Delhi')}}
+function select(i,manual){
+ state.route=(i+ROUTES.length)%ROUTES.length;const r=ROUTES[state.route];Object.assign(goal,r.cam);
+ if(manual){auto=false;r.t=calm?.55:.04}
+ $('p-route').textContent=`${r.city} to Delhi`;$('p-km').textContent=r.km.toLocaleString('en-US')+' km';$('p-note').textContent=r.note;
+ if(calm){r.t=.55;Object.assign(cam,goal)}progress();draw()}
+function progress(){const p=ROUTES[state.route].t*100+'%';$('p-fill').style.width=p;$('p-knob').style.left=p}
+function setPlaying(v){playing=v;$('play').innerHTML=v?ICON_PAUSE:ICON_PLAY;$('play').setAttribute('aria-label',v?'Pause the planes':'Fly the planes')}
+let last=0;
+function tick(ms){const dt=Math.min(.05,(ms-last)/1000);last=ms;
+ if(state.slide==='why'){
+  let moved=false;
+  if(playing){T+=dt;moved=true;
+   for(const[i,r]of ROUTES.entries()){r.t+=dt*.13/Math.max(.45,r.om);if(r.t>=1){r.t=0;if(i===state.route&&auto){ROUTES[(i+1)%ROUTES.length].t=.04;select(i+1)}}}
+   progress()}
+  if(!drag&&goal){const d=((goal.lon-cam.lon+540)%360)-180,e=goal.lat-cam.lat;if(Math.abs(d)>.05||Math.abs(e)>.05){const k=calm?1:1-Math.pow(.12,dt);cam.lon+=d*k;cam.lat+=e*k;moved=true}}
+  if(moved||drag)draw()}
+ requestAnimationFrame(tick)}
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:0};cv.classList.add('drag');cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved+=Math.abs(dx)+Math.abs(dy);cam.lon-=dx*.32;cam.lat=Math.max(-55,Math.min(65,cam.lat+dy*.26));Object.assign(goal,cam);drag.x=e.clientX;drag.y=e.clientY;auto=false;draw()});
+cv.addEventListener('pointerup',e=>{if(drag&&drag.moved<6){const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=-1,d=22;
+  ROUTES.forEach((r,i)=>{for(const v of[r.A,r.at(r.t)]){const p=project(v);if(p.z>0){const h=Math.hypot(p.x-x,p.y-y);if(h<d){d=h;best=i}}}});if(best>=0)select(best,true)}
+ drag=null;cv.classList.remove('drag')});
+cv.addEventListener('pointercancel',()=>{drag=null;cv.classList.remove('drag')});
+$('play').onclick=()=>setPlaying(!playing);
+$('prev').onclick=()=>select(state.route-1,true);
+$('next').onclick=()=>select(state.route+1,true);
+
+/* ---------- cash model (same rules as the written strategy) ---------- */
+const z=n=>Array(n).fill(0),seq=(...a)=>a;
+const CASES={
+ Weak:{bill:4500,comm:10,direct:40000,p:[...z(10),1,1,...Array(6).fill(1),...Array(6).fill(2),...Array(6).fill(2),...Array(6).fill(3)]},
+ Base:{bill:6000,comm:15,direct:30000,p:[...z(8),1,1,1,2,...seq(2,2,3,3,3,3,4,4,4,4,5,5),...seq(6,6,6,7,7,8,8,8,9,9,10,10)]},
+ Strong:{bill:7500,comm:20,direct:22000,p:[...z(6),1,1,2,2,2,3,...seq(3,4,4,5,5,6,6,7,7,8,9,10),...seq(10,11,12,12,13,14,15,16,17,18,19,20)]}};
+function model(){
+ const c=CASES[state.scn],gross=state.bill*90*state.comm/100,p=c.p.map(n=>Math.round(n*state.pace));
+ let bal=0,low=0,ft=null;const cash=[];
+ for(let i=0;i<36;i++){
+  if(ft===null&&i>=3&&p.slice(i-3,i).every(n=>n>=4))ft=i;
+  let cost=p[i]*c.direct;
+  if(ft!==null)cost+=state.team+40000*Math.max(0,Math.floor((p[i]-1)/8));
+  else if(i>=6)cost+=30000+(i===6?75000:0);
+  bal+=(i>=2?p[i-2]*gross:0)-cost;low=Math.min(low,bal);cash.push(bal)}
+ return{cash,p,ft,low,end:bal,keep:gross-c.direct,direct:c.direct}}
+const MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const when=i=>MON[i%12]+' '+(2027+Math.floor(i/12));
+function money(v){const s=v<0?'−':'',a=Math.abs(v);
+ if(a>=1e7)return s+'₹'+(a/1e7).toFixed(2)+' cr';
+ if(a>=1e5)return s+'₹'+(a/1e5).toFixed(a<1e6?2:1)+' lakh';
+ return s+'₹'+Math.round(a).toLocaleString('en-IN')}
+const WORDS='Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve'.split(' ');
+let M,geo;
+function chart(){
+ const box=$('plot'),w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;
+ const lo=Math.min(0,...M.cash),hi=Math.max(0,...M.cash),span=(hi-lo)||1;
+ const raw=span/4,mag=Math.pow(10,Math.floor(Math.log10(raw))),step=[1,2,2.5,5,10].map(k=>k*mag).find(k=>k>=raw);
+ const y0=Math.floor(lo/step)*step,y1=Math.ceil(hi/step)*step||step,L=66,Rr=8,Tp=12,B=22;
+ const X=i=>L+(w-L-Rr)*i/35,Y=v=>Tp+(h-Tp-B)*(y1-v)/(y1-y0),zero=Y(0);
+ let s='';
+ for(let v=y0;v<=y1+step/2;v+=step){const yy=Y(v);s+=`<line x1="${L}" x2="${w-Rr}" y1="${yy}" y2="${yy}" stroke="${Math.abs(v)<1?'#9aa09b':'#eceee9'}"/><text x="${L-9}" y="${yy+4}" text-anchor="end">${Math.abs(v)<1?'₹0':money(v).replace('.00 ',' ').replace('.0 ',' ')}</text>`}
+ [0,12,24].filter(i=>X(35)-X(i)>124).forEach(i=>s+=`<text x="${X(i)}" y="${h-3}">${when(i)}</text>`);s+=`<text x="${X(35)}" y="${h-3}" text-anchor="end">Dec 2029</text>`;
+ const line=M.cash.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');
+ const area=line+`L${X(35)} ${zero}L${X(0)} ${zero}Z`;
+ s+=`<defs><clipPath id="up"><rect x="0" y="0" width="${w}" height="${zero}"/></clipPath><clipPath id="dn"><rect x="0" y="${zero}" width="${w}" height="${Math.max(0,h-zero)}"/></clipPath></defs>`;
+ for(const[id,col]of[['up','#2f8a66'],['dn','#c4603a']])s+=`<g clip-path="url(#${id})"><path d="${area}" fill="${col}" fill-opacity=".1"/><path d="${line}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/></g>`;
+ if(M.ft!==null){const x=X(M.ft);s+=`<line x1="${x}" x2="${x}" y1="${Tp}" y2="${h-B}" stroke="#9aa09b" stroke-dasharray="2 4"/><text x="${x-7}" y="${Tp+9}" text-anchor="end" class="k">Full-time, ${when(M.ft)}</text>`}
+ else s+=`<text x="${w-Rr}" y="${Tp+9}" text-anchor="end" class="k">Never reaches full-time</text>`;
+ s+=`<circle cx="${X(35)}" cy="${Y(M.end)}" r="5" fill="${M.end<0?'#c4603a':'#2f8a66'}" stroke="#fff" stroke-width="2"/><line id="hair" y1="${Tp}" y2="${h-B}" stroke="#1c201d" opacity="0"/>`;
+ box.querySelector('svg')?.remove();
+ box.insertAdjacentHTML('afterbegin',`<svg width="${w}" height="${h}" role="img" aria-label="Cash in hand by month, ending at ${money(M.end)} in December 2029"><style>#plot text{font:11px 'Geist Mono',monospace;fill:#676d68}#plot text.k{font:500 11.5px Geist,sans-serif;fill:#1c201d}</style>${s}</svg>`);
+ geo={X,w,L,Rr}}
+function hover(e){if(!geo)return;const r=$('plot').getBoundingClientRect(),i=Math.max(0,Math.min(35,Math.round((e.clientX-r.left-geo.L)/(geo.w-geo.L-geo.Rr)*35))),x=geo.X(i),tip=$('tip'),hair=$('hair');
+ hair.setAttribute('x1',x);hair.setAttribute('x2',x);hair.setAttribute('opacity','.3');
+ tip.innerHTML=`<b>${money(M.cash[i])}</b><br>${when(i)}, ${M.p[i]} patient${M.p[i]===1?'':'s'}`;tip.style.opacity=1;
+ tip.style.left=Math.max(0,Math.min(geo.w-tip.offsetWidth,x+12))+'px'}
+$('plot').addEventListener('pointermove',hover);$('plot').addEventListener('pointerdown',hover);
+$('plot').addEventListener('pointerleave',()=>{$('tip').style.opacity=0;$('hair')?.setAttribute('opacity',0)});
+function update(){
+ M=model();
+ $('o-bill').textContent='$'+state.bill.toLocaleString('en-US');$('o-comm').textContent=state.comm+'%';
+ $('o-pace').textContent=state.pace+'×';$('o-team').textContent=money(state.team);$('o-direct').textContent=money(M.direct);
+ ['bill','comm','pace','team'].forEach(k=>$(k).value=state[k]);
+ const be=M.keep>0?state.team/M.keep:null,n=be===null?0:Math.ceil(be);
+ $('num-h').textContent=be===null?'At these numbers, every patient loses money.':be>100?'At these numbers, the team never pays for itself.':`${WORDS[n]||n} patient${n===1?'':'s'} a month covers the team.`;
+ $('s-keep').textContent=money(M.keep);$('s-be').textContent=be===null||be>100?'Never':be.toFixed(1)+' a month';
+ $('s-low').textContent=money(-M.low);$('s-end').textContent=money(M.end);
+ const yr=[0,1,2].map(y=>M.p.slice(y*12,y*12+12).reduce((a,b)=>a+b,0)),top=Math.max(1,...yr);
+ $('years').innerHTML=yr.map((n,y)=>`<div><b>${n}</b><i style="height:${Math.max(3,n/top*52)}px"></i>${2027+y}</div>`).join('');
+ chart()}
+document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{const c=CASES[b.dataset.case];Object.assign(state,{scn:b.dataset.case,bill:c.bill,comm:c.comm,pace:1,team:190000});
+ document.querySelectorAll('[data-case]').forEach(x=>x.setAttribute('aria-pressed',x===b));update()});
+['bill','comm','pace','team'].forEach(k=>$(k).addEventListener('input',e=>{state[k]=+e.target.value;update()}));
+
+/* ---------- navigation and start ---------- */
+const built=['why','market','numbers'];
+function show(id){state.slide=id;
+ built.forEach(s=>$(s).classList.toggle('on',s===id));
+ document.querySelectorAll('[data-slide]').forEach(b=>b.dataset.slide===id?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ if(id==='why')layout();else if(id==='numbers')chart()}
+function go(id){try{history.replaceState(null,'','#'+id)}catch(e){}show(id)}
+document.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>go(b.dataset.slide));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+addEventListener('keydown',e=>{if(e.target.matches('input'))return;const i=built.indexOf(state.slide);
+ if((e.key==='ArrowRight'||e.key==='PageDown')&&built[i+1])go(built[i+1]);
+ if((e.key==='ArrowLeft'||e.key==='PageUp')&&built[i-1])go(built[i-1])});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(built.includes(h))show(h)});
+new ResizeObserver(()=>{if(state.slide==='why')layout()}).observe(stage);
+new ResizeObserver(()=>{if(state.slide==='numbers')chart()}).observe($('plot'));
+function start(saved){
+ Object.assign(state,saved||{});const h=location.hash.slice(1);if(built.includes(h))state.slide=h;
+ if(!built.includes(state.slide))state.slide='why';if(!ROUTES[state.route])state.route=0;
+ document.querySelectorAll('[data-case]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.case===state.scn));
+ setPlaying(!calm);ROUTES[state.route].t=calm?.55:.22;select(state.route);if(calm)Object.assign(cam,goal);
+ update();show(state.slide);
+ document.fonts?.ready.then(()=>{if(state.slide==='why')layout();if(state.slide==='numbers')chart()});requestAnimationFrame(tick)}
+window.claude?.hot?.snapshot(()=>state);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+</script>
+</body>
+</html>

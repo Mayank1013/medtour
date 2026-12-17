@@ -1,75 +1,34 @@
-"""Unit economics and 24-month cash model. Change the inputs, run: python3 model.py
-Every input below is a planning assumption, not a measured result."""
-
-FX = 90                      # rupees per US dollar
-CASES = {                    # hospital bill (USD), commission, variable cost per patient (Rs)
-    "Weak":   (4500, 0.10, 40000),
-    "Base":   (6000, 0.15, 30000),
-    "Strong": (7500, 0.20, 22000),
+"""36-month cash model, Jan 2027 to Dec 2029. Change the inputs, run: python3 model.py
+Every input is a planning assumption, not a measured result."""
+FX = 90
+CASES = {  # bill USD, commission, direct cost per patient Rs, monthly patients
+ "Weak":   (4500,.10,40000,[0]*10+[1,1] + [1]*6+[2]*6 + [2]*6+[3]*6),
+ "Base":   (6000,.15,30000,[0]*8+[1,1,1,2] + [2,2,3,3,3,3,4,4,4,4,5,5] + [6,6,6,7,7,8,8,8,9,9,10,10]),
+ "Strong": (7500,.20,22000,[0]*6+[1,1,2,2,2,3] + [3,4,4,5,5,6,6,7,7,8,9,10] + [10,11,12,12,13,14,15,16,17,18,19,20]),
 }
-FIXED_FULL_TIME = {"Founder pay": 100000, "Coordinator": 40000,
-                   "Marketing and travel": 35000, "Legal, accounts, tools": 15000}
-FIXED_PART_TIME = 30000      # per month while the founder is still employed
-SETUP = 75000                # one-off: registration, legal review, website
-SPEND_FROM = 7               # month 1 = Jan 2027; no spending before Jul 2027
-PAY_LAG = 2                  # months from treatment to commission received
-MARKET = 3000                # Mauritian patients to India per year (rough)
-# patients treated per month, base case, Jan 2027 to Jun 2029
-PATIENTS = [0,0,0, 0,0,0, 0,0,1, 1,1,2,      # 2027
-            2,2,3, 3,3,3, 4,4,4, 4,5,5,      # 2028
-            6,6,6, 7,7,8]                    # Jan-Jun 2029
-FULL_TIME_FROM = 22          # Oct 2028, after three months of 4+ patients
-
-
-def unit(case):
-    bill, rate, var = CASES[case]
-    gross = bill * FX * rate
-    return gross, gross - var
-
-
-def cash(case="Base", patients=PATIENTS, full_time_from=FULL_TIME_FROM):
-    bill, rate, var = CASES[case]
-    bal, low, low_month, rows = 0, 0, 0, []
-    for m in range(1, len(patients) + 1):
-        income = patients[m - 1 - PAY_LAG] * bill * FX * rate if m > PAY_LAG else 0
-        cost = patients[m - 1] * var
-        if full_time_from and m >= full_time_from:
-            cost += sum(FIXED_FULL_TIME.values())
-        elif m >= SPEND_FROM:
-            cost += FIXED_PART_TIME + (SETUP if m == SPEND_FROM else 0)
-        bal += income - cost
-        rows.append((m, patients[m - 1], income, cost, bal))
-        if bal < low:
-            low, low_month = bal, m
-    return rows, low, low_month
-
-
-if __name__ == "__main__":
-    fixed = sum(FIXED_FULL_TIME.values())
-    print(f"Full-time fixed cost per month: Rs {fixed:,.0f}")
-    for c in CASES:
-        g, n = unit(c)
-        be = fixed / n
-        print(f"{c:7} gross Rs {g:,.0f} | contribution Rs {n:,.0f} | break-even {be:,.1f}/month, "
-              f"{be*12:,.0f}/year = {be*12/MARKET:.1%} of market")
-    g, n = unit("Base")
-    for share in (0.02, 0.05, 0.10):
-        print(f"share {share:.0%}: {MARKET*share:.0f} patients, gross Rs {MARKET*share*g/1e7:.2f} cr/yr")
-    print(f"Patients needed for Rs 10 cr gross: {1e8/g:,.0f} = {1e8/g/MARKET:.0%} of market")
-    print("\nBreak-even patients per month (variable cost Rs 30,000)")
-    for bill in (4500, 6000, 7500):
-        out = []
-        for rate in (0.10, 0.15, 0.20):
-            n = bill * FX * rate - 30000
-            out.append(f"{fixed/n:.1f}" if n > 0 else "never")
-        print(f"  bill ${bill}: 10/15/20% -> {out}")
-    for c in CASES:
-        rows, low, lm = cash(c)
-        print(f"\n{c}: lowest cash Rs {low:,.0f} (month {lm}); balance Dec 2027 Rs {rows[11][4]:,.0f}; Dec 2028 Rs {rows[23][4]:,.0f}; Jun 2029 Rs {rows[29][4]:,.0f}")
-    half = [p / 2 for p in PATIENTS]
-    rows, low, lm = cash("Base", half, full_time_from=None)  # full-time trigger never met
-    print(f"\nHalf pace, founder stays employed: lowest cash Rs {low:,.0f} (month {lm}); "
-          f"Jun 2029 Rs {rows[-1][4]:,.0f}; patients {sum(half):.0f}")
-    raise_ask = (fixed * 18 + 1200000) * 1.2
-    print(f"\nSuggested raise: Rs {raise_ask:,.0f}")
-    print("Patients 2027:", sum(PATIENTS[:12]), "| 2028:", sum(PATIENTS[12:24]), "| Jan-Jun 2029:", sum(PATIENTS[24:]))
+def run(name):
+    bill,rate,direct,p = CASES[name]; gross=bill*FX*rate
+    bal=low=0; ft=None; be=None; years=[[0,0,0] for _ in range(3)]
+    for i in range(36):
+        if ft is None and i>=3 and all(x>=4 for x in p[i-3:i]): ft=i
+        income = p[i-2]*gross if i>=2 else 0
+        cost = p[i]*direct
+        if ft is not None:
+            extra = max(0,(p[i]-1)//8)          # one more coordinator per 8 patients a month
+            cost += 190000 + 40000*extra
+        elif i>=6: cost += 30000 + (75000 if i==6 else 0)
+        net=income-cost; bal+=net; low=min(low,bal)
+        if ft is not None and be is None and net>=0: be=i
+        y=years[i//12]; y[0]+=p[i]; y[1]+=p[i]*gross; y[2]+=cost
+    return gross,direct,years,ft,be,low,bal
+M="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+lab=lambda i: "never" if i is None else f"{M[i%12]} {2027+i//12}"
+for n in CASES:
+    g,d,y,ft,be,low,bal=run(n)
+    print(f"{n}: gross/patient {g:,.0f} contribution {g-d:,.0f}; full-time {lab(ft)}; first non-negative full-time month {lab(be)}; lowest cash {low:,.0f}; end-2029 cash {bal:,.0f}")
+    for k,(pt,rev,cost) in enumerate(y): print(f"   {2027+k}: {pt} patients, booked revenue Rs {rev/1e5:,.1f} lakh, costs Rs {cost/1e5:,.1f} lakh")
+g=81000
+print("\nPricing test per 100 serious enquiries, 5% travel:", 5*g)
+for tier,usd,attach in (("Assured",149,.4),("Recovery",349,.3)):
+    add=5*attach*usd*FX
+    print(f"  {tier} ${usd} at {attach:.0%}: +Rs {add:,.0f} ({add/(5*g):.1%}); wiped out if travel rate falls 5% -> {5-add/g:.2f}%")

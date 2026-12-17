@@ -1,212 +1,218 @@
-# Medical travel to India: business plan
+# Medical travel to India: strategy and pitch deck
 
-**Draft 0.1 · December 2026 · Not yet tested with patients or hospitals**
+**Draft 0.2 · December 2026 · Idea stage: no patients, no hospital contracts, no revenue.**
 
-A service that helps people from abroad get treated in India: choosing a hospital, getting a visa, travelling, staying and following up at home. It covers many treatments and starts with **one country, Mauritius**.
+![Landing page of the pitch deck](docs/preview.jpg)
 
-> [!IMPORTANT]
-> **Verdict: worth testing, not yet worth leaving a job for.** A Mauritius-only business can plausibly pay for a small team. It cannot, on its own, justify venture funding.
-
-## The plan on one page
-
-| Question | Answer |
+| | |
 |---|---|
-| Who is the first customer? | Families in Mauritius planning treatment abroad |
-| Who pays us? | The Indian hospital, as a commission the patient is told about |
-| Earnings per patient (base case) | ₹81,000 gross, about ₹51,000 after direct costs |
-| Break-even with a paid founder and coordinator | About 4 patients a month (45 a year) |
-| Cash needed before it funds itself (base case) | About ₹2.6 lakh. **Not zero** |
-| When the founder goes full-time | After 3 months of 4+ patients, with 12 months of costs secured |
-| Outside funding | Not needed to test. About ₹55 lakh before going full-time and adding a second country |
-| Biggest unknown | Whether hospitals will give a newcomer 15% or more |
+| **Pitch deck** | [`index.html`](index.html), interactive. Download it and open it in a browser |
+| **Cash model** | [`model.py`](model.py). Run `python3 model.py` |
+| **Deck source** | [`deck/`](deck). Run `npm install && npm run build` |
 
-**Contents:** [Market](#1-market) · [Why Mauritius](#2-why-mauritius-first) · [Competition](#3-competition) · [Service](#4-the-service) · [Money](#5-money) · [Roadmap](#6-roadmap-and-stop-rules) · [Rules](#7-rules-we-will-not-break) · [Risks](#8-risks) · [First 90 days](#9-first-90-days) · [Unknowns](#10-what-we-do-not-know-yet)
+Every price, rate and patient number below that has no source link is an assumption to be tested. This draft replaces 0.1, which started from Mauritius alone and remains in the commit history.
 
 ---
 
-## 1. Market
+## The short answer
 
-- **507,244** foreigners came to India for treatment in 2025 ([PIB](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2257447&reg=3&lang=1)), down from 644,387 in 2024 ([FMI](https://www.futuremarketinsights.com/reports/india-medical-tourism-market)).
-- January to October 2026 reportedly passed 5.2 lakh ([Medical Buyer](https://medicalbuyer.co.in/indias-medical-tourism-rebounds-but-bangladesh-dependence-still-shapes-the-market/)).
-- **Bangladesh alone was 325,127** of the 2025 total. Political trouble and visa curbs have already cut that flow once ([Business Standard](https://www.business-standard.com/external-affairs-defence-security/news/bangladesh-political-unrest-hits-india-medical-tourism-30pc-decline-125060400627_1.html)).
-- War in West Asia disrupted flights and patient flow in 2026 ([Business Standard](https://www.business-standard.com/industry/news/medical-tourism-fy26-west-asia-bangladesh-hospital-revenues-126052400142_1.html)).
+Do not build "a medical tourism company". Build the thing a family cannot buy today: a clear answer to **where to go, what it will really cost, and who answers for it afterwards**. Start with one kind of patient, test two networks side by side, and let the results choose the country.
 
-**Lesson:** demand is large, but any single corridor can break for reasons we do not control.
+---
 
-## 2. Why Mauritius first
+## 1. Foundation
 
-**For it**
+**What it is at its core.** A decision and accountability service for people getting planned treatment in another country. Flights, pickups and visa letters are table stakes, and many hospitals already provide them.
 
-- We have contacts there.
-- Close ties with India: nearly 70% of its 1.3 million people are of Indian origin ([Ginger Healthcare](https://ginger.healthcare/destinations/india/from/mauritius/)).
-- The government's Overseas Treatment Scheme pays 50% of costs for households earning up to MUR 100,000 a month: capped at MUR 200,000 where the Health Ministry has an agreement with the hospital, MUR 100,000 otherwise ([National Solidarity Fund](https://socialsecurity.govmu.org/socialsecurity/wp-content/uploads/2024/08/services-provided-by-NSF.pdf), published 2024; confirm current limits).
+**What it does.**
+1. Takes a patient's reports to two or three hospitals.
+2. Returns one comparison: surgeon, plan, itemised price, what is excluded, how long to stay.
+3. Puts one named person next to the family from arrival to the flight home.
+4. Hands the patient over to a doctor at home with records and a follow-up plan.
 
-**Against it**
+**Why it matters.** The family is making a large, frightening, one-time purchase in a country they may never have visited. They cannot check the price, the surgeon or the promise. Agents can profit from that gap. We profit only if we close it and say openly how we are paid.
 
-- **It is small.** 3,527 Mauritians travelled to India for treatment in 2019 ([Ginger Healthcare](https://ginger.healthcare/destinations/india/from/mauritius/)). Online claims run as high as 30,000; we plan on **3,000 a year**.
+**What it is trying to become.** The most honest record of treatment abroad: what was quoted, what was billed, what happened after, hospital by hospital and procedure by procedure. A new competitor cannot copy that record quickly, and insurers, employers and government referral schemes could one day pay to use it. It means nothing until a few hundred patients are in it.
 
-| Our share of 3,000 patients | Patients a year | Gross revenue a year |
-|---|---|---|
-| 2% | 60 | ₹0.49 crore |
-| 5% | 150 | ₹1.22 crore |
-| 10% | 300 | ₹2.43 crore |
+**What it is not.** Not a clinic, not a source of medical advice, not a travel agency, not a listing site.
 
-₹10 crore of revenue would need about 41% of all Mauritian patients. That is not credible, so growth has to come from more countries.
+---
 
-**Why not the United States yet**
+## 2. Market
 
-- Mexico takes about 41% of US medical trips, and dental work is over half of all treatments ([survey summary](https://aviaprotect.com/medical-tourism-statistics-2026)).
-- India is a very long flight, and it is harder to support a patient after they return.
-- The savings are real: a heart bypass is quoted at $5,000–8,000 in India against $70,000–150,000 in the US ([GOBankingRates](https://www.gobankingrates.com/?p=2908517)).
-- So we test the US later, through personal referrals only: people of Indian origin and self-paying patients needing major surgery. **No US revenue is in the numbers.**
+### Start from the people, not the headline market size
 
-## 3. Competition
+| Step | Patients a year |
+|---|---|
+| Foreigners who came to India for treatment, 2025 ([government data](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2257447&reg=3&lang=1)) | 507,244 |
+| Less Bangladesh (64%), a market with its own agents and visa trouble | −325,127 |
+| Everyone else | **182,117** |
 
-| Who | What we know | What it means |
-|---|---|---|
-| [Vaidam](https://tracxn.com/d/companies/vaidam/__z17Gcw7_NypRTjiDdJbVJD790dfmVcYTVDdFp4YZkWM) (since 2016) | Revenue ₹10–50 crore, year to March 2025 | A good facilitator can build a real business over years |
-| [CureMeAbroad](https://medicaltourismtoday.in/curemeabroad-raises-1-1-million-to-scale-global-medical-tourism-platform/) (since 2025) | $1.1 million pre-seed, AI-led platform | The "broad platform" pitch is already funded |
-| Hospital international desks | Deal with patients directly | We must add something they do not |
-| Local agents | Already trusted in their communities | Some may be partners |
+The next largest sources are Iraq (30,989), Uzbekistan (13,699), Somalia (11,506), Turkmenistan (10,231), Oman (9,738) and Kenya (9,357). Arrivals fell from 644,387 in 2024, so this is not a market that rises by itself ([figures](https://medicaltourismwatch.com/global-medical-tourism-statistics/)).
 
-**How we compete**
+**Rough money in it.** If those 182,117 spent $6,000 each and paid-for introductions earned 15%, the commission pool would be about ₹1,475 crore a year. Both the bill and the rate are my assumptions. ₹10 crore of our own revenue would need about 1,235 patients a year, or 0.7% of that group.
 
-1. **Open pricing:** at least two written hospital quotes, and we state our commission.
-2. **One named coordinator** from first message to recovery, in English, French or Creole.
-3. **Help with the Overseas Treatment Scheme** paperwork.
-4. **Follow-up at home**, arranged with the patient's own doctor.
+### Who we could serve
 
-These are promises, not proof. The first interviews must show that people care about them.
-
-## 4. The service
-
-```mermaid
-flowchart LR
-    A[Enquiry and consent] --> B[Reports sent to 2 or more hospitals]
-    B --> C[Written opinions and quotes]
-    C --> D[Patient chooses]
-    D --> E[Visa, flights, stay]
-    E --> F[Treatment in India]
-    F --> G[Follow-up at home]
-    G --> H[Hospital pays commission]
-```
-
-- **Treatments:** anything accredited Indian hospitals do well. We expect mostly heart, cancer, orthopaedics, fertility and kidney care, each subject to what Indian law allows for foreign patients.
-- **Never offered:** organ transplants, surrogacy, unproven therapies.
-- **Money:** patients pay hospitals directly. We never hold treatment money.
-- **Tools at the start:** WhatsApp Business and a spreadsheet. No custom software before 20 treated patients.
-- **Team:** founder (part-time at first) and a coordinator later. **Missing:** a medical adviser, a named partner in Mauritius, ideally a co-founder.
-
-## 5. Money
-
-All inputs are **assumptions** to be replaced with real quotes. Change them in [`model.py`](model.py) and run it.
-
-### Earnings per patient
-
-| Case | Hospital bill | Commission | Direct cost | We keep |
-|---|---|---|---|---|
-| Weak | $4,500 | 10% | ₹40,000 | ₹500 |
-| **Base** | **$6,000** | **15%** | **₹30,000** | **₹51,000** |
-| Strong | $7,500 | 20% | ₹22,000 | ₹1,13,000 |
-
-Exchange rate assumed: ₹90 per US dollar. Commissions of 10–30% are commonly cited ([industry guide](https://medicaltourismcrm.com/blog/how-to-start-a-medical-tourism-business-in-india)).
-
-**In the weak case there is no business.** Commission terms are therefore the first thing to test.
-
-### Break-even patients per month
-
-| Hospital bill | 10% | 15% | 20% |
+| Group | How badly they need help | Our access today | Call |
 |---|---|---|---|
-| $4,500 | 18.1 | 6.2 | 3.7 |
-| $6,000 | 7.9 | **3.7** | 2.4 |
-| $7,500 | 5.1 | 2.7 | 1.8 |
+| African families paying cash for serious surgery | Very high | None | Biggest prize. Enter later with a local partner |
+| Iraq and Central Asia | High, language is the barrier | None | Not without a native-language partner |
+| Small island states, such as Mauritius, Seychelles, Maldives | High where local care has gaps | Contacts | Test. Too small to be the whole business |
+| Americans paying for themselves | Price is the pull, trust is the block | Contacts | Test. Hardest to convert: Mexico is closer |
+| US employers | Cost pressure | None | Not now. [Adoption has been slow for years](https://www.laingbuissonnews.com/imtj/features/why-dont-us-health-insurance-plans-include-medical-travel/) |
+| Indian-origin families abroad | Coordination, more than trust | Possibly, via the US | Cheap to test. Many already arrange care through relatives |
 
-Full-time monthly costs: founder ₹1,00,000, coordinator ₹40,000, marketing and travel ₹35,000, legal, accounts and tools ₹15,000. **Total ₹1,90,000.**
+### The patient to start with
 
-### Cash path, base case
+Someone who **already has a diagnosis**, needs **planned** treatment costing **$6,000 or more**, and can wait three to six weeks. That points to heart, orthopaedic, spine and cancer cases. It rules out emergencies, anything Indian law restricts for foreigners, and unproven therapies.
 
-| Point | Patients so far | Cumulative cash |
+The country is not chosen yet. Both networks get the same request and the same 90 days.
+
+### What keeps them up at night
+
+| The worry | What we must do about it |
+|---|---|
+| "Is this surgery really needed?" | Send reports to more than one hospital and show the family where opinions differ |
+| "Will the bill keep growing?" | Itemised quote with exclusions, then check the final bill against it |
+| "Who is responsible if it goes wrong?" | A named person and a written complaint route. Medical responsibility stays with the hospital, and we say so |
+| "Can we get there and stay safely?" | Visa letter, checked accommodation, airport pickup |
+| "What happens once we are home?" | Records and a follow-up plan sent to a local doctor |
+| "Is this person just earning off us?" | Our commission printed on every quote |
+
+### Who else is competing for them
+
+Doing nothing. Treatment at home. A relative who has been to India. A local agent. The hospital's own international desk. Indian facilitators such as [Vaidam](https://tracxn.com/d/companies/vaidam/__z17Gcw7_NypRTjiDdJbVJD790dfmVcYTVDdFp4YZkWM) and [CureMeAbroad](https://medicaltourismtoday.in/curemeabroad-raises-1-1-million-to-scale-global-medical-tourism-platform/). Global platforms such as [Bookimed](https://us-uk.bookimed.com/page/bookimed-help-center/), free to patients. Other countries: Malaysia reports [1.85 million medical visitors in 2025](https://www.nst.com.my/amp/business/economy/2026/05/1441929/malaysia-gain-more-ground-medical-tourism-watch).
+
+---
+
+## 3. How we reach them
+
+**Paid ads do not work at this size.** One industry vendor [puts the cost of winning a patient near $1,000](https://medicaltourismcrm.com/blog/healthcare-patient-acquisition-costs-2026), about ₹90,000. We expect to earn ₹81,000 before costs, and a surgery patient rarely buys twice.
+
+So the business runs on people who already get asked "where should I go for this?"
+
+| Channel | What we actually do | Why it fits |
 |---|---|---|
-| Lowest point, October 2027 | 2 | −₹2.55 lakh |
-| December 2027 | 5 | −₹2.43 lakh |
-| December 2028 | 47 | +₹4.92 lakh |
-| June 2029 | 87 | +₹9.87 lakh |
+| Our contacts, as connectors | Each network introduces 10 people who get asked about treatment: community organisers, association heads, travel agents, charities that raise money for surgery, patient support groups | Trust is borrowed, and the cost is time |
+| Video question sessions | A partner hospital's specialist answers a community's questions, and we collect cases | The family sees a face before sharing reports |
+| One-page cost sheets on WhatsApp | Real itemised ranges for one procedure, in the local language | It is what families forward to each other |
+| Past patients | At day 30, ask for one introduction and a written permission to tell the story | The cheapest next patient |
 
-- Assumes commission arrives 2 months after treatment, and founder pay starts October 2028.
-- Includes a ₹75,000 one-off setup and ₹30,000 a month while part-time.
-- **Half the patients:** the founder stays employed; the low point is about −₹2.7 lakh and cash is about +₹8.2 lakh by June 2029.
-- Taxes are not included.
-- **The full-time rule needs about ₹23 lakh in hand** (12 months of full costs). Earnings will not build that by October 2028, so it has to come from the raise or savings. The margin in the first full-time months is very thin.
+**Never pay a doctor for a referral.** Pay non-medical referrers only where local law allows, and tell the patient.
 
-### Winning patients
+**The loop to build:** treated patient → quote-versus-bill result → referrer trusts us more → more cases. Target: every two patients treated bring one more.
 
-- **No paid ads at the start.** One published example has a cost of $1,000 per patient won ([benchmark](https://medicaltourismcrm.com/blog/healthcare-patient-acquisition-costs-2026)), more than our base gross of about $900.
-- Start with referrals from contacts and community groups.
-- Enquiry-to-travel conversion of 3–7% is cited ([source](https://drprem.com/medical-tourism/lead-generation-in-medical-tourism/)). At 5%, **5 patients need about 100 serious enquiries.**
+---
 
-### Funding
+## 4. What we charge
 
-- **Before first revenue:** about ₹3 lakh from the founder, family or friends. Investors rarely back an idea with a part-time founder and no patients.
-- **Raise before going full-time:** about ₹55 lakh around September 2028 (18 months of full costs, ₹12 lakh to open a second country, 20% buffer). If it does not close, the founder stays part-time.
-- **Do not count on government seed money:** the Startup India Seed Fund closed to applications in May 2026 with no confirmed new round ([status](https://growthora.co.in/blog/sisfs-seed-fund-scheme-2026)).
+Hospitals pay the commission. Families can add a paid service after they have decided to travel.
 
-## 6. Roadmap and stop rules
+| | **Compare** | **Assured** | **Recovery** |
+|---|---|---|---|
+| Price to the family (test price) | Free | $149 | $349 |
+| For | Anyone with a diagnosis | A family abroad for the first time | Heart, cancer and joint patients |
+| Includes | Two or three written quotes, visa letter help, an emergency contact, commission shown | Everything in Compare, interpreter at key consultations, daily update to family at home, line-by-line bill check, accommodation arranged | Everything in Assured, six months of follow-up: video reviews with the treating team, records to the home doctor, medicine reminders |
 
-| Stage | When | Spend | Move on only if | Stop if |
-|---|---|---|---|---|
-| 0. Evidence | Jan–Mar 2027 | ₹0 | 30 patient or family interviews, 3 referrers, 2 hospitals with written terms of 15%+ | No hospital offers 12%+ |
-| Quiet period | Apr–Jun 2027 | ₹0 | Paperwork only | — |
-| 1. First patients | Jul–Dec 2027 | Up to ₹3 lakh | Company registered, contracts signed, 5 treated, commission received, no serious safety failure | Under 3 treated by December |
-| 2. Repeatable | 2028 | From earnings | 4+ patients a month for 3 months, then raise | Under 2 a month by September 2028 |
-| 3. Second country | 2029 | Raise | Mauritius covers its own costs | No second corridor with proven demand |
+**Why this shape.** A free first step asks for no trust. The paid choice comes when the family is already committed. $149 and $349 are about 2.5% and 6% of a $6,000 bill. Safety is never a paid feature. Have a lawyer confirm that charging patients and hospitals together is allowed before charging anyone.
 
-Candidates for the second country, still to be researched: Seychelles, Madagascar, East Africa.
+---
 
-## 7. Rules we will not break
+## 5. The numbers
 
-- We are **not doctors**. We give no medical advice and never push a treatment.
-- **No commission to or from doctors.** Indian rules bar doctors from referral commissions ([background](https://thenewsmill.com/2026/08/raghav-chadha-highlights-issue-of-cut-money-causing-unnecessary-medical-tests/)). Contracts are with hospitals only, checked by a lawyer.
-- **Commission is disclosed** to every patient.
-- **Medical records** are collected with written consent, shared only with chosen hospitals, and deleted on request. India's and Mauritius's data protection laws apply.
-- **Accreditation:** apply for NABH's voluntary [facilitator empanelment](https://nabh.co/programmes/medical-value-travel-facilitator-mvtf-empanelment-programme/) once eligible.
-- **No patient travels** without a doctor confirming they are fit to fly.
-- The founder's **employment obligations are cleared in writing** before trading starts.
+**One patient.** A $6,000 bill (₹5.4 lakh at ₹90) at 15% earns ₹81,000. Coordination costs about ₹30,000. **We keep ₹51,000**, received about two months later.
 
-## 8. Risks
+**One month, full-time.** Founder ₹1,00,000, coordinator ₹40,000, travel and marketing ₹35,000, legal, accounts and tools ₹15,000. Total **₹1.9 lakh**.
 
-| Risk | Likelihood | Our answer |
+**Break-even: 3.7 patients a month**, about 45 a year.
+
+| Base case | 2027 | 2028 | 2029 |
+|---|---|---|---|
+| Patients treated | 5 | 42 | 94 |
+| Commission earned | ₹4.0 lakh | ₹34.0 lakh | ₹76.1 lakh |
+| Costs | ₹4.0 lakh | ₹21.0 lakh | ₹52.6 lakh |
+
+The lowest cash point is **₹2.55 lakh below zero**, and someone has to fund that. Cash at the end of 2029 is about ₹20 lakh before tax. This is a small, real business, not yet a venture-scale one.
+
+**Two numbers decide everything.** What we keep per patient, at ₹30,000 cost:
+
+| Average bill | 10% commission | 12% | 15% |
+|---|---|---|---|
+| $4,500 | ₹10,500 | ₹18,600 | ₹30,750 |
+| $6,000 | ₹24,000 | ₹34,800 | ₹51,000 |
+| $9,000 | ₹51,000 | ₹67,200 | ₹91,500 |
+
+With a $4,500 bill, 10% and ₹40,000 of cost we keep ₹500 a patient and lose about ₹11.9 lakh by 2029. With a $7,500 bill, 20% and a faster ramp, 2029 reaches 177 patients and about ₹2.4 crore.
+
+---
+
+## 6. First 90 days (4 January to 3 April 2027)
+
+Assumes about 10 founder hours a week and no spending beyond a phone number and a web page. "Contacts" means our contacts in Mauritius and the US, whose help is not yet agreed.
+
+### Phase 1, days 1 to 30: find out if anyone needs this
+
+| Action | Owner | Hours |
 |---|---|---|
-| Hospitals offer low or late commission | High | Test in Stage 0; work with 3+ hospitals |
-| Patients go direct after we introduce them | High | Earn the fee through coordination and follow-up |
-| Too few enquiries from contacts | High | Count them in Stage 0 before spending |
-| Part-time founder replies too slowly | Medium | Set reply hours; add a coordinator early |
-| Complication, death or complaint | Low, severe | Clear written limits, legal advice, insurance quote before first patient |
-| Visa, flight or diplomatic disruption | Medium | Keep fixed costs low; add a second country |
-| Mauritius treats more cases locally | Medium | Watch new local capacity; lean to complex care |
+| Clear any employer or conflict-of-interest rules in writing | Founder | 2 |
+| Ask the contacts in both countries what they get asked and whom they can introduce | Founder, contacts | 4 |
+| 30 conversations, 15 per network, with families who travelled or thought about it | Founder | 20 |
+| Get written commission and payment terms from two or three hospitals | Founder | 8 |
+| One web page, a WhatsApp Business number, a plain consent notice | Founder | 6 |
+| Three itemised cost sheets from real quotes | Founder | 5 |
 
-## 9. First 90 days
+**Pass mark:** 30 conversations held and at least one written offer of 12% or more.
 
-| Weeks | Do | Done when |
+### Phase 2, days 31 to 45: open the door
+
+| Day | Action | Owner |
 |---|---|---|
-| 1–2 | Map every contact in Mauritius and the US: who they are and whom they reach | A list with 10+ possible introductions |
-| 1–2 | Check employment and outside-business rules | Written answer |
-| 3–8 | Interview patients and families: cost, fears, how they chose | 30 interviews |
-| 5–8 | Write to international desks at 5 hospitals | 2 written term sheets |
-| 7–10 | Confirm the Overseas Treatment Scheme's current rules and approved hospitals | Answer from an official source |
-| 9–12 | Get a lawyer's and an accountant's view (contract, tax, liability) | Written notes |
-| 13 | **Decide: go, change or stop** | Checked against Stage 0 rules |
+| 31 | Contacts send a personal message to people they know, not a broadcast | Contacts |
+| 33 | Post cost sheets in three communities per network, with the organiser's permission | Founder, contacts |
+| 36 and 43 | One specialist video session for each network | Founder, hospital |
+| Daily | Reply within 24 hours, send each comparison within 72 hours | Founder |
 
-Interviews and first hospital talks cost nothing. If the lawyer and accountant cannot be had free, that fee is the first money spent.
+About 25 hours. WhatsApp and community groups first, because that is where families already discuss this. **Pass mark:** 10 real cases with medical reports.
 
-## 10. What we do not know yet
+### Phase 3, days 46 to 90: find what repeats
 
-- What the Mauritius and US contacts can actually deliver.
-- The commission a new facilitator is offered.
-- Current Mauritian patient numbers. Our figure rests on 2019 data.
-- Real bill sizes for Mauritian patients.
-- NABH eligibility and fees for a new firm.
-- Whether Mauritius has its own rules for agents who refer patients abroad.
+| Action | Owner | Hours |
+|---|---|---|
+| Monday review of the weekly numbers | Founder | 7 |
+| Add one new referrer a week | Founder, contacts | 14 |
+| Turn cases into comparisons and follow up on day 3, 7 and 21 | Founder | 35 |
+| Ask every family for one introduction | Founder | 4 |
+
+**Weekly numbers:** new cases, share with full reports, hours to send a comparison, replies, travel dates set, source of each case, founder hours.
+
+**Double down or drop:** on day 60, if one network has twice the qualified cases of the other, it gets 70% of the time.
+
+**Day 90 pass mark:** 25 cases in total, 40% of them from people neither we nor our contacts knew, two families with a travel date, two hospitals with written terms. Under 10 cases, stop.
+
+---
+
+## 7. Timeline and the milestones that matter
+
+| When | What happens | Stop if |
+|---|---|---|
+| Jan to early Apr 2027 | The 90-day test | Under 10 real cases, or no hospital offers 12% |
+| Apr to Jun 2027 | Hold: serve existing cases only | |
+| Jul to Dec 2027 | Register the business, sign two hospitals, treat five patients. Budget up to ₹3 lakh | Fewer than three treated by December |
+| 2028 | Reach four patients a month for three months, then go full-time with 12 months of costs (about ₹23 lakh) secured | Under two a month by September |
+| 2029 | A second country with a local partner. Raise about ₹55 lakh if growth needs it | |
+
+Five milestones are worth celebrating, and nothing else is:
+1. A written commission of 12% or more.
+2. The first commission actually received.
+3. A final bill within 10% of the quote.
+4. A patient referred by someone we had never met.
+5. Four patients a month, three months running.
+
+**Legal basics before the first patient:** consent for health data (India's [data protection duties apply from May 2027](https://it.delhi.gov.in/sites/default/files/IT/generic_multiple_files/annexure-i.pdf), and other countries have their own), a written agreement with each hospital, patients paying hospitals directly, and [NABH facilitator empanelment](https://nabh.co/programmes/medical-value-travel-facilitator-mvtf-empanelment-programme/) once eligible.
 
 ---
 
 *This is a planning document, not medical, legal, tax or investment advice. Figures from company and industry websites have not been independently audited.*
+
+Deck fonts: Newsreader, Geist and Geist Mono (SIL Open Font Licence). Icons: Lucide (ISC). Map: Natural Earth, through world-atlas.
