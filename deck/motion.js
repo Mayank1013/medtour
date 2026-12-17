@@ -76,12 +76,15 @@ const MOVES={
 const PASSING=['ping','send','float'];
 function play(root,{base=0,only='[data-k]'}={}){
  if(!root)return;
+ if(only==='[data-k]')Sound.hush();
  root.querySelectorAll(only).forEach(el=>{
   if(el.closest('.leaving'))return;
   const k=el.dataset.k,m=MOVES[k];if(!m)return;
   if(calm){if(!PASSING.includes(k)&&(el.classList.contains('it')||!el.closest('.it')))el.animate([{opacity:0,offset:0}],{duration:260,fill:'backwards'});return}
   const [dur,easing,frames]=m,[x,y]=(el.dataset.f||'0,0').split(',').map(Number),delay=base+Number(el.dataset.t||0),duration=Number(el.dataset.d)||dur;
   el.animate(frames(x,y),{duration,delay,easing,fill:PASSING.includes(k)?'none':'backwards'});
+  if(el.dataset.v)Sound.feel(el.dataset.v,delay+80);
+  if(el.dataset.s)Sound.cue(el.dataset.s,delay+(k==='land'||k==='walk'?0:80));
   if(k==='walk')stride(el,delay,duration)})}
 /* legs swing and the body bobs for as long as someone is on the way */
 function stride(el,delay,duration){
@@ -145,7 +148,7 @@ const act={
  step(){play($('story'),{base:160});rise('#tale-text .when, #tale-text .say, .tale>.rule-line',{each:80,dur:460});
   if(!calm)$('walker').animate([{translate:'0 0'},{translate:'0 -12px',offset:.45},{translate:'0 0'}],{duration:720,easing:'ease-in-out'})},
  /* she walks over to the hospital just chosen, which gives a small hop */
- pick(x,y){rise('#t-total, #t-lines, #t-get',{each:40,dur:420});if(calm)return;
+ pick(x,y){Sound.play('steps');rise('#t-total, #t-lines, #t-get',{each:40,dur:420});if(calm)return;
   const girl=document.querySelector('#art .art-svg:not(.leaving) .girl');
   if(girl){girl.animate([{translate:`${x}px ${y}px`,offset:0}],{duration:900,easing:GLIDE,fill:'backwards'});stride(girl,0,900)}
   q('#art .art-svg:not(.leaving) .pick.on [data-k="rise"]').forEach(el=>el.animate([{translate:'0 0'},{translate:'0 -16px',offset:.4},{translate:'0 0'}],{duration:520,easing:'ease-in-out'}));

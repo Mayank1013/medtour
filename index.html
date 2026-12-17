@@ -646,6 +646,43 @@ main:has(.pager.on-open)::after{display:none}
 .slide .horizon{display:none}
 }
 
+/* ---------- sound switch ---------- */
+.rail{position:relative}
+.sound{position:absolute;right:12px;top:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--hair);background:#fff;display:grid;place-items:center;color:var(--mute);z-index:2}
+.sound svg.i{width:16px;height:16px}.sound svg:nth-child(2),.sound[aria-pressed="true"] svg:nth-child(1){display:none}
+.sound[aria-pressed="true"]{color:#fff;background:var(--sage);border-color:var(--sage)}.sound[aria-pressed="true"] svg:nth-child(2){display:block}
+.sound.invite{animation:invite 2.2s ease-out .8s 3}
+@keyframes invite{0%{box-shadow:0 0 0 0 #d5652c80}70%,100%{box-shadow:0 0 0 11px #d5652c00}}
+@media (max-width:860px){.sound{position:static;flex:none;margin-left:auto;margin-right:8px;width:38px;height:38px}}
+
+/* ---------- phones: the story is driven from the thumb bar, and each step fits one screen ---------- */
+.head h1 i.long{font-style:normal}.head h1 b.long{font-weight:inherit}
+.playm{display:none}.playm svg:nth-child(2),.playm[aria-pressed="true"] svg:nth-child(1){display:none}.playm[aria-pressed="true"] svg:nth-child(2){display:block}
+@media (max-width:860px){
+.tale-nav{display:none}
+.pager.tale-bar:not(.last) .playm{display:grid}
+.pager .next,.pager .back{height:52px}.pager .back{width:52px}
+.pager.tale-bar .next{font-size:16.5px}
+}
+@media (max-width:620px){
+#story .wrap{padding-top:12px}
+#story .head{display:block}
+#story .head .long{display:none}
+#story .head h1{font-size:21px;line-height:1.2}#story .head h1 span{color:var(--ink)}
+#story .head .sample{margin-top:1px;font-size:11.5px}
+.g-story{margin-top:10px;row-gap:4px}
+.art{height:36vh;height:36svh;min-height:220px}
+#tale-text h2{font-size:23px}
+#tale-text .say{font-size:14px}
+.motion-pill{font-size:11px;padding:6px 11px}
+#chapters{max-height:none}
+#chapters ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6px}
+#chapters button{padding:12px 8px;gap:8px;font-size:13.5px;white-space:nowrap}
+#chapters button.seen::after{right:6px}
+}
+
+@media (max-width:340px){.journey button b{font-size:8.5px}.brand b{font-size:16px}}
+
 /* ---------- motion: the page comes together ---------- */
 .slide.on .pop{animation:pop .7s var(--ease) both}
 .slide.on .grid>:nth-child(2),.slide.on .gates>:nth-child(3){animation-delay:.08s}
@@ -931,6 +968,7 @@ h1 i.p{font-style:normal}
 <div class="app">
 <header class="rail">
   <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#141a17"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="3" r="1.5"/><circle cx="18.4" cy="5.6" r="1.2"/><circle cx="21" cy="12" r="1.5"/><circle cx="18.4" cy="18.4" r="1.2"/><circle cx="12" cy="21" r="1.5"/><circle cx="5.6" cy="18.4" r="1.2"/><circle cx="3" cy="12" r="1.5"/><circle cx="5.6" cy="5.6" r="1.2"/></svg><b>medtour</b></div>
+  <button class="sound" id="sound" type="button" aria-pressed="false"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z" /> <path d="m16.5 14.5 5-5" /> <path d="m16.5 9.5 5 5" /> </svg><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></button>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="chapters"><span id="menu-label"></span><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></button>
   <nav id="chapters" aria-label="Chapters">
     <p>Why</p>
@@ -1104,8 +1142,8 @@ h1 i.p{font-style:normal}
 <section class="slide" id="story" aria-labelledby="h-story">
 <div class="wrap">
   <div class="head">
-    <h1 id="h-story"><span>The journey,</span> from one message to home again.</h1>
-    <p class="sample">Jean-Marc, 68, and his daughter Élodie, from Port Louis. An invented example: no patient has done this yet.</p>
+    <h1 id="h-story"><span>The journey<b class="long">,</b></span><i class="long"> from one message to home again.</i></h1>
+    <p class="sample"><span class="long">Jean-Marc, 68, and his daughter Élodie, from Port Louis. </span>An invented example: no patient has done this yet.</p>
   </div>
   <div class="grid g-story">
     <nav class="journey pop" id="journey" aria-label="Journey steps">
@@ -1471,6 +1509,7 @@ h1 i.p{font-style:normal}
   <span class="count" id="count"></span>
   <button class="back" id="back" aria-label="Previous chapter"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg></button>
   <button class="next" id="next"><span id="next-q"></span><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></button>
+  <button class="back playm" id="play-m" aria-label="Play the story" aria-pressed="false"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /> </svg><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /> </svg></button>
 </div>
 </main>
 </div>
@@ -1606,6 +1645,100 @@ const api={ROUTES,layout,draw,step,
  info(){const c=carrier(),p=project(ROUTES[c.route].at(c.e));return{cx,cy,R,horizon,W,H,T,cam:{...cam},pinned,carrier:{route:c.route,t:+c.t.toFixed(3),x:p.x,y:p.y},
   cities:ROUTES.map(r=>{const q=project(r.A);return{city:r.city,x:q.x,y:q.y,z:q.z}})}}};
 return api})();
+/* music and effects, all made in the browser: nothing to download or license. Silent until someone asks for it. */
+const Sound=(()=>{
+/* rig: everything that needs an audio context, so it can also be rendered offline and measured */
+function rig(ctx){
+ const LEVEL=2.3;
+ const out=ctx.createDynamicsCompressor();out.threshold.value=-14;out.ratio.value=4;out.connect(ctx.destination);
+ const master=ctx.createGain();master.gain.value=LEVEL;master.connect(out);
+ const len=Math.floor(ctx.sampleRate*2.2),ir=ctx.createBuffer(2,len,ctx.sampleRate);
+ for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.4)}
+ const room=ctx.createConvolver(),wet=ctx.createGain();room.buffer=ir;wet.gain.value=.3;room.connect(wet);wet.connect(master);
+ const bus=(level,send)=>{const g=ctx.createGain(),s=ctx.createGain();g.gain.value=level;s.gain.value=send;g.connect(master);g.connect(s);s.connect(room);return g};
+ const music=bus(1.3,.8),fx=bus(1,.25);
+ const hiss=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate);{const d=hiss.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+
+ function tone(f,t,{a=.008,d=.3,g=.1,type='sine',to,into=fx,cut}={}){
+  const o=ctx.createOscillator(),v=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+a+d);
+  v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+a);v.gain.exponentialRampToValueAtTime(.0001,t+a+d);
+  let tail=o;if(cut){const l=ctx.createBiquadFilter();l.type='lowpass';l.frequency.value=cut;o.connect(l);tail=l}
+  tail.connect(v);v.connect(into);o.start(t);o.stop(t+a+d+.05)}
+ function air(t,{from=600,to=2000,d=.3,g=.08,a,q=1.2,type='bandpass'}={}){
+  const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),v=ctx.createGain();s.buffer=hiss;f.type=type;f.Q.value=q;
+  f.frequency.setValueAtTime(from,t);f.frequency.exponentialRampToValueAtTime(to,t+d);
+  v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+(a??d*.35));v.gain.exponentialRampToValueAtTime(.0001,t+d);
+  s.connect(f);f.connect(v);v.connect(fx);s.start(t,Math.random());s.stop(t+d+.05)}
+
+ /* a slow, warm loop: four chords, a soft pulse and a marimba-like line over the top */
+ const hz=n=>440*Math.pow(2,(n-69)/12),BEAT=.8,BAR=BEAT*8;
+ const CHORDS=[[50,57,66,73,76],[47,54,57,62,64],[43,50,59,66,69],[45,52,59,62,66]];
+ const LINES=[[[0,78],[1.5,81],[3,85],[5,83],[6,81]],[[.5,74],[2,78],[4,76],[5.5,74]],[[0,83],[1.5,81],[3,78],[4.5,74],[6,76]],[[1,76],[2.5,78],[4,81],[6.5,78]]];
+ function bar(n,t){
+  const c=CHORDS[n%4];
+  c.forEach((note,i)=>[-4,4].forEach(cents=>tone(hz(note)*Math.pow(2,cents/1200),t,{a:1.9,d:BAR-.4,g:i?.011:.02,type:'triangle',cut:1500,into:music})));
+  for(let b=0;b<8;b+=2)tone(hz(c[0]-12),t+b*BEAT,{a:.02,d:.7,g:.055,into:music});
+  if(n%8<6)LINES[n%4].forEach(([b,note])=>{tone(hz(note),t+b*BEAT,{d:.9,g:.03,into:music});tone(hz(note)*4,t+b*BEAT,{d:.09,g:.006,into:music})})}
+
+ const chime=(t,notes,g=.07,gap=.11)=>notes.forEach((n,i)=>tone(hz(n),t+i*gap,{d:.9,g}));
+ const FX={
+  tap:t=>tone(520,t,{to:760,d:.06,g:.06}),
+  turn:t=>air(t,{from:500,to:2600,d:.34,g:.13}),
+  page:t=>{air(t,{from:260,to:1500,d:.5,g:.07});tone(hz(62),t+.05,{d:.35,g:.035})},
+  pop:t=>tone(430,t,{to:980,d:.09,g:.13}),
+  bubble:t=>{tone(660,t,{d:.09,g:.1});tone(990,t+.07,{d:.14,g:.08})},
+  send:t=>{air(t,{from:700,to:4200,d:.7,g:.07});tone(620,t,{to:1500,d:.4,g:.035})},
+  thud:t=>{tone(190,t,{to:62,d:.2,g:.22});tone(340,t,{to:170,d:.08,g:.07});air(t,{from:900,to:200,d:.09,g:.05,a:.004,type:'lowpass'})},
+  rise:t=>tone(196,t,{to:392,a:.12,d:.45,g:.06,type:'triangle',cut:1200}),
+  swish:t=>air(t,{from:900,to:2200,d:.28,g:.1}),
+  tick:t=>{tone(hz(84),t,{d:.12,g:.08});tone(hz(91),t+.07,{d:.22,g:.06})},
+  steps:t=>{for(let i=0;i<4;i++)air(t+i*.25,{from:i%2?520:430,to:180,d:.07,g:.2,a:.004,type:'lowpass'})},
+  plane:t=>{air(t,{from:2200,to:240,d:2.1,g:.11,a:.9,q:.7,type:'lowpass'});tone(132,t+.2,{to:82,a:.7,d:1.1,g:.03,type:'sawtooth',cut:420})},
+  toot:t=>[0,.16].forEach(o=>tone(hz(70),t+o,{d:.1,g:.045,type:'triangle'})),
+  beeps:t=>[0,.9,1.8].forEach(o=>tone(988,t+o,{d:.11,g:.055})),
+  print:t=>{for(let i=0;i<13;i++)air(t+i*.065,{from:3200,to:2600,d:.035,g:.05,a:.003})},
+  row:t=>tone(hz(81),t,{d:.07,g:.06,type:'triangle'}),
+  flag:t=>{tone(hz(63),t,{d:.24,g:.13,type:'triangle'});tone(hz(58),t+.14,{d:.34,g:.11,type:'triangle'})},
+  coin:t=>{tone(hz(95),t,{d:.2,g:.045});tone(hz(100),t+.035,{d:.3,g:.035})},
+  chime:t=>chime(t,[74,78,81,86])};
+ return{ctx,master,bar,FX,BAR,LEVEL}}
+
+let kit=null,on=false,loop=0,at=0,n=0,cues=[],last={};
+const AC=window.AudioContext||window.webkitAudioContext;
+const fill=()=>{while(at<kit.ctx.currentTime+1){at=Math.max(at,kit.ctx.currentTime+.05);kit.bar(n++,at);at+=kit.BAR}};
+function fade(to,secs){const g=kit.master.gain,t=kit.ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(to*kit.LEVEL,t+secs)}
+/* browsers only allow sound after a tap or a key, so this is always called from one */
+function wake(){
+ if(!on||document.hidden)return;
+ if(!kit){kit=rig(new AC());kit.master.gain.value=0;at=kit.ctx.currentTime+.1;fade(1,1.2)}
+ kit.ctx.resume?.();clearInterval(loop);loop=setInterval(fill,250);fill()}
+function set(v){
+ on=!!v&&!!AC;try{localStorage.setItem('medtour-sound',on?'on':'off')}catch(e){}
+ if(on){wake();if(kit)fade(1,.6);play('chime')}
+ else if(kit){hush();clearInterval(loop);fade(0,.25);setTimeout(()=>{if(!on)kit.ctx.suspend?.()},320)}
+ return on}
+function play(name){
+ if(!on||!kit||document.hidden)return;const t=kit.ctx.currentTime;
+ if(t-(last[name]??-1)<.045)return;last[name]=t;kit.FX[name]?.(t+.01)}
+/* effects that belong to a moment in a scene wait for it, and are dropped if the scene changes first */
+const cue=(name,ms)=>{if(on)cues.push(setTimeout(()=>play(name),ms))};
+function hush(){cues.forEach(clearTimeout);cues=[]}
+function init(button,onStart){
+ if(!AC){button.hidden=true;return}
+ const paint=()=>{button.setAttribute('aria-pressed',on);const l=on?'Turn sound off':'Turn music and sound on';button.setAttribute('aria-label',l);button.title=l};
+ let saved=null;try{saved=localStorage.getItem('medtour-sound')}catch(e){}
+ on=saved==='on';paint();if(saved===null)button.classList.add('invite');
+ button.addEventListener('click',()=>{button.classList.remove('invite');
+  /* chosen on an earlier visit and not started yet: this tap starts it rather than switching it off */
+  if(on&&!kit){wake();play('chime')}else set(!on);paint();if(on)onStart?.()});
+ const first=e=>{if(!button.contains(e.target))wake()};
+ addEventListener('pointerdown',first,true);addEventListener('keydown',first,true);
+ document.addEventListener('visibilitychange',()=>{if(!kit)return;if(document.hidden){hush();clearInterval(loop);kit.ctx.suspend?.()}else wake()})}
+/* a light touch on phones, separate from the sound switch; browsers without vibration just ignore it */
+const PULSE={tap:12,alert:[20,70,20],heart:[25,110,45]},coarse=matchMedia('(pointer: coarse)');
+function buzz(name){if(!coarse.matches||document.hidden||navigator.userActivation?.hasBeenActive===false)return;try{navigator.vibrate?.(PULSE[name])}catch(e){}}
+const feel=(name,ms)=>cues.push(setTimeout(()=>buzz(name),ms));
+return{init,play,cue,hush,buzz,feel,rig,get on(){return on},get state(){return kit?.ctx.state||'idle'}}})();
 /* ---------- motion: each chapter assembles once, then holds still; every action shows what changed ---------- */
 const Motion=(()=>{
 const OUT='cubic-bezier(.2,.75,.2,1)',POP='cubic-bezier(.3,1.4,.5,1)',TEMPO=.72,root=document.documentElement;
@@ -1684,12 +1817,15 @@ const MOVES={
 const PASSING=['ping','send','float'];
 function play(root,{base=0,only='[data-k]'}={}){
  if(!root)return;
+ if(only==='[data-k]')Sound.hush();
  root.querySelectorAll(only).forEach(el=>{
   if(el.closest('.leaving'))return;
   const k=el.dataset.k,m=MOVES[k];if(!m)return;
   if(calm){if(!PASSING.includes(k)&&(el.classList.contains('it')||!el.closest('.it')))el.animate([{opacity:0,offset:0}],{duration:260,fill:'backwards'});return}
   const [dur,easing,frames]=m,[x,y]=(el.dataset.f||'0,0').split(',').map(Number),delay=base+Number(el.dataset.t||0),duration=Number(el.dataset.d)||dur;
   el.animate(frames(x,y),{duration,delay,easing,fill:PASSING.includes(k)?'none':'backwards'});
+  if(el.dataset.v)Sound.feel(el.dataset.v,delay+80);
+  if(el.dataset.s)Sound.cue(el.dataset.s,delay+(k==='land'||k==='walk'?0:80));
   if(k==='walk')stride(el,delay,duration)})}
 /* legs swing and the body bobs for as long as someone is on the way */
 function stride(el,delay,duration){
@@ -1753,7 +1889,7 @@ const act={
  step(){play($('story'),{base:160});rise('#tale-text .when, #tale-text .say, .tale>.rule-line',{each:80,dur:460});
   if(!calm)$('walker').animate([{translate:'0 0'},{translate:'0 -12px',offset:.45},{translate:'0 0'}],{duration:720,easing:'ease-in-out'})},
  /* she walks over to the hospital just chosen, which gives a small hop */
- pick(x,y){rise('#t-total, #t-lines, #t-get',{each:40,dur:420});if(calm)return;
+ pick(x,y){Sound.play('steps');rise('#t-total, #t-lines, #t-get',{each:40,dur:420});if(calm)return;
   const girl=document.querySelector('#art .art-svg:not(.leaving) .girl');
   if(girl){girl.animate([{translate:`${x}px ${y}px`,offset:0}],{duration:900,easing:GLIDE,fill:'backwards'});stride(girl,0,900)}
   q('#art .art-svg:not(.leaving) .pick.on [data-k="rise"]').forEach(el=>el.animate([{translate:'0 0'},{translate:'0 -16px',offset:.4},{translate:'0 0'}],{duration:520,easing:'ease-in-out'}));
@@ -1841,10 +1977,10 @@ const at=(x,y,z,inner,s=1)=>{const[a,b]=P(x,y,z);return`<g transform="translate(
 /* every piece says how it arrives (k) and when (t, ms); motion.js plays it. At rest nothing is moved or hidden,
    except the passing touches (a tick, a sent report, a floating heart) that exist only while they play */
 const step=(dx,dy,dz=0)=>`${f((dx-dy)*U*C)},${f((dx+dy)*U/2-dz*U)}`;
-const fx=(k,t,inner,o={})=>`<g data-k="${k}" data-t="${t}"${o.from?` data-f="${step(...o.from)}"`:''}${o.by?` data-f="${o.by}"`:''}${o.d?` data-d="${o.d}"`:''}${o.cls?` class="${o.cls}"`:''}${o.attr||''}>${inner}</g>`;
+const fx=(k,t,inner,o={})=>`<g data-k="${k}" data-t="${t}"${o.from?` data-f="${step(...o.from)}"`:''}${o.by?` data-f="${o.by}"`:''}${o.d?` data-d="${o.d}"`:''}${o.snd?` data-s="${o.snd}"`:''}${o.buzz?` data-v="${o.buzz}"`:''}${o.cls?` class="${o.cls}"`:''}${o.attr||''}>${inner}</g>`;
 const it=(k,t,inner,o={})=>fx(k,t,inner,{...o,cls:'it'+(o.cls?' '+o.cls:'')});
 const passing=(k,t,inner,o={})=>fx(k,t,inner,{...o,attr:' opacity="0"'+(o.attr||'')});
-const tick=(t,x,y,z)=>passing('ping',t,at(x,y,z,'<circle r="14" fill="#2f7355" stroke="#fff" stroke-width="3"/><path d="M-6,0l4,4.5l8-9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),{d:1300});
+const tick=(t,x,y,z)=>passing('ping',t,at(x,y,z,'<circle r="14" fill="#2f7355" stroke="#fff" stroke-width="3"/><path d="M-6,0l4,4.5l8-9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),{d:1300,snd:'tick'});
 
 /* ---- things ---- */
 function person(x,y,o={}){
@@ -1918,34 +2054,34 @@ const SCENE=[
 /* 1 the message: home assembles, she steps out, the phone rises from her hand, the reports leave for India */
 ()=>{const dots=(t,x,y)=>passing('ping',t,`<g transform="translate(${x},${y})"><rect x="-19" y="-10" width="38" height="20" rx="10" fill="#dfe8e3"/>${[-8,0,8].map((u,i)=>`<circle class="typing" style="animation-delay:${i*.15}s" cx="${u}" r="2.6" fill="#2f7355"/>`).join('')}</g>`,{d:520});
  const phone=`<g class="bob"><rect x="-40" y="-126" width="86" height="146" rx="17" fill="#141b18" filter="url(#jdrop)"/><rect x="-36" y="-122" width="78" height="138" rx="13.5" fill="#fbfdfc"/><rect x="-10" y="-117" width="26" height="6" rx="3" fill="#141b18"/>`
-  +fx('say',2250,`<rect x="-30" y="-100" width="50" height="30" rx="10" fill="#d5652c"/><path d="M-23,-90h34M-23,-81h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,{cls:'from-left'})
-  +fx('say',2650,`<rect x="-30" y="-64" width="50" height="34" rx="10" fill="#fbeadf"/><rect x="-24" y="-58" width="16" height="22" rx="3" fill="#fff"/><path d="M-21,-52h10M-21,-47h10M-21,-42h6" stroke="#d5652c" stroke-width="1.8" stroke-linecap="round"/><path d="M-3,-51h17M-3,-43h11" stroke="#b9521f" stroke-width="2.4" stroke-linecap="round"/>`,{cls:'from-left'})
-  +dots(3050,22,-8)+fx('say',3550,`<rect x="-8" y="-20" width="44" height="24" rx="10" fill="#e3efe8"/><path d="M0,-12h27M0,-5h18" stroke="#2f7355" stroke-width="3" stroke-linecap="round"/>`,{cls:'from-right'})+`</g>`;
+  +fx('say',2250,`<rect x="-30" y="-100" width="50" height="30" rx="10" fill="#d5652c"/><path d="M-23,-90h34M-23,-81h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,{cls:'from-left',snd:'bubble'})
+  +fx('say',2650,`<rect x="-30" y="-64" width="50" height="34" rx="10" fill="#fbeadf"/><rect x="-24" y="-58" width="16" height="22" rx="3" fill="#fff"/><path d="M-21,-52h10M-21,-47h10M-21,-42h6" stroke="#d5652c" stroke-width="1.8" stroke-linecap="round"/><path d="M-3,-51h17M-3,-43h11" stroke="#b9521f" stroke-width="2.4" stroke-linecap="round"/>`,{cls:'from-left',snd:'bubble'})
+  +dots(3050,22,-8)+fx('say',3550,`<rect x="-8" y="-20" width="44" height="24" rx="10" fill="#e3efe8"/><path d="M0,-12h27M0,-5h18" stroke="#2f7355" stroke-width="3" stroke-linecap="round"/>`,{cls:'from-right',snd:'bubble'})+`</g>`;
  const report=`<rect x="-11" y="-14" width="22" height="28" rx="4" fill="#fff" filter="url(#jdrop)"/><path d="M-6,-6h12M-6,0h12M-6,6h7" stroke="#d5652c" stroke-width="2.2" stroke-linecap="round"/>`;
  return{label:'Élodie at home in Port Louis, sending her father’s reports from her phone',ground:'island',body:
-  islandHome(0)
+  islandHome(0)+it('fade',0,'',{snd:'rise'})
   +palm(1.3,5.6,3.1,450)+palm(8.7,2.1,2.6,600)+it('pop',800,tree(8.9,5.4,.85))
   +it('drop',750,block(4.15,5.55,.14,.8,.65,.45,K.sand,.1)+block(4.15,5.55,.59,.18,.65,.85,K.sand,.08)+father(4.6,5.9,{z:.14,sit:true}))
-  +it('walk',800,daughter(6.8,6.5,{arm:true}),{from:[2.2,0],d:1000})
+  +it('walk',800,daughter(6.8,6.5,{arm:true}),{from:[2.2,0],d:1000,snd:'steps'})
   +it('wipe',2350,line([[6.9,6.2,1.4],[7.4,5.2,2.3],[7.9,4.2,2.6]],'#d5652c',2,' class="dash" stroke-dasharray="1 8"'),{d:600})
-  +it('summon',1800,at(8.1,3.7,2.7,phone),{by:'-88,66'})
+  +it('summon',1800,at(8.1,3.7,2.7,phone),{by:'-88,66',snd:'pop'})
   +it('wipe',3500,`<path class="dash" d="M438,168C462,104 494,76 540,66" fill="none" stroke="#d5652c" stroke-width="2.2" stroke-dasharray="1 8" stroke-linecap="round"/>`,{d:900})
-  +`<g transform="translate(434,176)">${passing('send',3500,report,{by:'108,-112',d:1700})}</g>`}},
+  +`<g transform="translate(434,176)">${passing('send',3500,report,{by:'108,-112',d:1700,snd:'send'})}</g>`}},
 
 /* 2 three quotes: the buildings rise, their windows light, the prices land, she walks to the one chosen */
 (st)=>{const spec=[[.75,6.55,2.4,2.9,'Hospital A','$6,200'],[3.8,3.8,2.4,2.35,'Hospital B','$5,600'],[6.85,.75,2.4,3.65,'Hospital C','$7,100']],when=[150,420,690];
  const one=([x,y,w,h,name,price],k)=>{const on=k===st.pick;
   return`<g class="it pick${on?' on':''}" data-h="${k}">${on?fx('fade',2300,poly([[x-.4,y-.4,.01],[x+w+.4,y-.4,.01],[x+w+.4,y+w+.4,.01],[x-.4,y+w+.4,.01]],'#d5652c1c',' stroke="#d5652c" stroke-width="2" stroke-dasharray="3 6" class="march"')):''}`
-   +fx('rise',when[k],hospital(x,y,w,h,on,when[k]),{d:850})+fx('pop',1250+k*230,tag(x+w*.3,y+w*.3,h+.75,name,price,on),{attr:' data-tag'})+`</g>`};
+   +fx('rise',when[k],hospital(x,y,w,h,on,when[k]),{d:850,snd:'thud'})+fx('pop',1250+k*230,tag(x+w*.3,y+w*.3,h+.75,name,price,on),{attr:' data-tag',snd:'pop'})+`</g>`};
  const[px,py]=SPOTS[st.pick];
  return{label:`Three hospitals with their written quotes. Hospital ${'ABC'[st.pick]} is chosen`,ground:'land',body:
   it('wipe',0,line([[5,5,.01],[5,7.2,.01],[6.6,8.8,.01],[9.6,9.6,.01]],'#ffffff',15),{d:600})+it('pop',300,tree(.9,3.7,.8))+one(spec[2],2)+one(spec[1],1)+one(spec[0],0)
-  +it('pop',850,tree(8.2,4.9,.75))+it('pop',980,tree(4.9,8.3,.75))+it('walk',1900,daughter(px,py),{from:[9.7-px,9.7-py],d:1100,cls:'girl'})}},
+  +it('pop',850,tree(8.2,4.9,.75))+it('pop',980,tree(4.9,8.3,.75))+it('walk',1900,daughter(px,py),{from:[9.7-px,9.7-py],d:1100,cls:'girl',snd:'steps'})}},
 
 /* 3 booking: each thing on the list flies in and is ticked, in the same order as the list beside it */
 ()=>{const paper=(x,y,w,d,col)=>shadow(x,y,w,d,.5)+block(x,y,0,w,d,.1,col,.18);
  let cal=shadow(.7,.8,4,3.3)+block(.7,.8,0,4,3.3,.34,K.white,.22)+onT(.7,.8,.35,rect(8,8,104,19,'#2f7355',6)+text(16,21,'Day 1 lands',10.5,'#fff',500)
-  +Array.from({length:15},(_,i)=>i===8?fx('slam',1100,rect(10+(i%5)*20.5,35+Math.floor(i/5)*19.5,15,14,'#d5652c',4),{cls:'mid'}):fx('light',260+i*45,rect(10+(i%5)*20.5,35+Math.floor(i/5)*19.5,15,14,'#e4efe9',4))).join(''));
+  +Array.from({length:15},(_,i)=>i===8?fx('slam',1100,rect(10+(i%5)*20.5,35+Math.floor(i/5)*19.5,15,14,'#d5652c',4),{cls:'mid',snd:'pop'}):fx('light',260+i*45,rect(10+(i%5)*20.5,35+Math.floor(i/5)*19.5,15,14,'#e4efe9',4))).join(''));
  let pass=(x,y)=>shadow(x,y,1.55,2.1,.6)+block(x,y,0,1.55,2.1,.2,K.deep,.16)+onT(x,y,.21,`<circle cx="23" cy="26" r="9" fill="none" stroke="#f0c96a" stroke-width="2"/><path d="M14,26h18M23,17c-6,5-6,13 0,18c6-5 6-13 0-18" fill="none" stroke="#f0c96a" stroke-width="1.4"/><path d="M13,47h20" stroke="#f0c96a" stroke-width="2.6" stroke-linecap="round"/>`);
  let ticket=paper(8,2.4,1.55,3.3,K.white)+onT(8,2.4,.11,rect(6,8,34,9,'#d5652c',3)+`<path d="M8,30h30M8,40h22M8,50h30" stroke="#c5d3cc" stroke-width="3" stroke-linecap="round"/><path d="M6,68h34" stroke="#c5d3cc" stroke-dasharray="3 3"/>`+[8,11,15,17,22,25,29,31,36].map(u=>rect(u,75,u%3?2:1.2,16,'#26302b',0)).join(''));
  let bed=shadow(.8,5.3,3,2)+block(.8,5.3,0,.28,2,1.15,K.sand,.1)+block(1.08,5.35,0,2.7,1.9,.38,K.sand,.12)+block(1.12,5.4,.38,2.62,1.8,.24,K.white,.14)+block(1.2,5.55,.62,.7,1.5,.18,K.porc,.2)+block(2.3,5.38,.4,1.48,1.84,.26,K.sage,.14);
@@ -1953,14 +2089,14 @@ const SCENE=[
  let bill=paper(4.1,8.15,2.2,1.6,K.white)+onT(4.1,8.15,.11,`<path d="M9,12h44M9,23h34M9,34h40" stroke="#c5d3cc" stroke-width="3" stroke-linecap="round"/>`)+fx('pop',3350,at(5.75,9.1,.45,`<circle r="12" fill="#2f7355" stroke="#fff" stroke-width="2.5"/><path pathLength="1" data-k="draw" data-t="3650" d="M-5.5,0l3.8,4.2l7.2-8.4" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),{cls:'mid'});
  const steam=[0,1,2].map(i=>`<path class="steam" style="animation-delay:${i*.7}s" d="M${-8+i*8},0q-5,-7 0,-13t0,-13" fill="none" stroke="#9fbcb0" stroke-width="2.2" stroke-linecap="round"/>`).join('');
  return{label:'Everything booked before they fly: dates, visas, tickets, room, meals, pickup, interpreter and the bill check',ground:'land',body:
-  it('drop',80,cal)
-  +it('move',500,pass(5.7,1)+pass(6.15,1.55),{from:[1,-2,3.4],d:750})+tick(1150,6.9,2.3,1.5)
-  +it('move',820,ticket,{from:[2,-1,3],d:750})
-  +it('move',1050,bed,{from:[-2,1,3.4],d:750})+tick(1700,2.2,6.2,2)
-  +it('move',1600,meal+fx('fade',2400,at(5.35,5.85,1.1,steam)),{from:[0,0,4],d:750})+tick(2250,5.6,5.8,1.9)
-  +it('move',2150,car(6.8,7.15),{from:[-3,0],d:950})+tick(2950,8,7.75,2.3)
-  +it('pop',2650,bubble(1.1,6.2,2.2,'Bonjour',84,true))+it('pop',2900,bubble(7.3,1.9,1.5,'Hello',66,false))
-  +it('move',3000,bill,{from:[1,1,3],d:650})}},
+  it('drop',80,cal,{snd:'thud'})
+  +it('move',500,pass(5.7,1)+pass(6.15,1.55),{from:[1,-2,3.4],d:750,snd:'swish'})+tick(1150,6.9,2.3,1.5)
+  +it('move',820,ticket,{from:[2,-1,3],d:750,snd:'swish'})
+  +it('move',1050,bed,{from:[-2,1,3.4],d:750,snd:'swish'})+tick(1700,2.2,6.2,2)
+  +it('move',1600,meal+fx('fade',2400,at(5.35,5.85,1.1,steam)),{from:[0,0,4],d:750,snd:'swish'})+tick(2250,5.6,5.8,1.9)
+  +it('move',2150,car(6.8,7.15),{from:[-3,0],d:950,snd:'toot'})+tick(2950,8,7.75,2.3)
+  +it('pop',2650,bubble(1.1,6.2,2.2,'Bonjour',84,true),{snd:'bubble'})+it('pop',2900,bubble(7.3,1.9,1.5,'Hello',66,false),{snd:'bubble'})
+  +it('move',3000,bill,{from:[1,1,3],d:650,snd:'swish'})}},
 
 /* 4 arrival: the plane comes down, they roll out, the name goes up, the car pulls in */
 ()=>{let term=shadow(.5,.6,5.6,2.3)+block(.5,.6,0,5.6,2.3,1.7,K.white,.2)
@@ -1976,10 +2112,10 @@ const SCENE=[
  let bag=(x,y,col)=>shadow(x,y,.5,.4,.7)+block(x,y,.1,.55,.38,.68,col,.14)+line([[x+.15,y+.19,.78],[x+.15,y+.19,1.05],[x+.4,y+.19,1.05],[x+.4,y+.19,.78]],'#66756d',2);
  const sign=at(7.2,5.5,0,`<g class="bob"><rect x="-41" y="-106" width="82" height="28" rx="7" fill="#d5652c" filter="url(#jdrop)"/>${text(0,-87,'Jean-Marc',13,'#fff',500,'middle')}<path d="M-14,-78L-7,-36M14,-78L7,-36" stroke="#b9521f" stroke-width="3" stroke-linecap="round"/></g>`);
  return{label:'Arriving in India: father in a wheelchair, daughter with bags, and a coordinator holding his name',ground:'road',body:
-  it('rise',0,term,{d:800})+it('drop',650,board)+it('rise',250,tower,{d:900})+it('land',500,plane,{by:'215,-175',d:2100})
-  +it('move',1900,chair,{from:[0,-2],d:1100})+it('move',2050,bag(5.1,4.7,K.coral),{from:[0,-2],d:1100})+it('walk',2100,daughter(4.9,5.6),{from:[0,-2],d:1100})+it('move',2200,bag(5.6,5.2,K.deep),{from:[0,-2],d:1100})
-  +it('walk',1700,daughter(7.2,5.5,{s:1.02,shirt:'#0f4d42',hair:'#17110d'}),{from:[2.2,.6],d:1200})+it('raise',2950,sign,{d:600})
-  +it('move',2500,car(2.1,6.75),{from:[-3.6,0],d:1500})+palm(.9,4.4,2.4,300)}},
+  it('rise',0,term,{d:800,snd:'rise'})+it('drop',650,board)+it('rise',250,tower,{d:900})+it('land',500,plane,{by:'215,-175',d:2100,snd:'plane'})
+  +it('move',1900,chair,{from:[0,-2],d:1100,snd:'steps'})+it('move',2050,bag(5.1,4.7,K.coral),{from:[0,-2],d:1100})+it('walk',2100,daughter(4.9,5.6),{from:[0,-2],d:1100})+it('move',2200,bag(5.6,5.2,K.deep),{from:[0,-2],d:1100})
+  +it('walk',1700,daughter(7.2,5.5,{s:1.02,shirt:'#0f4d42',hair:'#17110d'}),{from:[2.2,.6],d:1200})+it('raise',2950,sign,{d:600,snd:'pop'})
+  +it('move',2500,car(2.1,6.75),{from:[-3.6,0],d:1500,snd:'toot'})+palm(.9,4.4,2.4,300)}},
 
 /* 5 the operation: the walls go up, the bed is wheeled in, the monitor finds his heartbeat */
 (st)=>{const wall=['#f4f9f6','#e6f0ea','#d3e3da'];
@@ -1989,7 +2125,7 @@ const SCENE=[
  let win=onL(4.6,0,3.55,city('url(#jsky)','#fce7ab','#7fb4a6',22)+(st.slow?fx('fade',0,city('url(#jdusk)','#f59a6c','#3f6d63',40),{d:900,attr:' data-again'}):''));
  let cal=onR(0,7.9,3.35,rect(0,0,52,56,'#fff',7)+rect(0,0,52,15,st.slow?'#d5652c':'#2f7355',7)+text(26,11,'Day',9,'#fff',500,'middle')+fx('flip',900,text(26,44,st.slow?'4+2':'4',st.slow?21:28,'#141a17',300,'middle'),{cls:'mid',attr:' data-again',d:600}));
  let mon=block(.95,1.05,0,.16,.16,1.9,K.white,.08)+block(.5,.85,1.75,1.85,.3,1.25,K.ink,.12)
-  +fx('light',2100,onL(.62,1.16,2.88,rect(0,0,48,29,'#0e1512',3)+`<path class="pulse-line" pathLength="1" d="M3,17H12L16,17L19,8L23,23L26,14L29,17H45" fill="none" stroke="#f59a6c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle class="beat" cx="42" cy="7" r="2.6" fill="#6fd0a2"/>`));
+  +fx('light',2100,onL(.62,1.16,2.88,rect(0,0,48,29,'#0e1512',3)+`<path class="pulse-line" pathLength="1" d="M3,17H12L16,17L19,8L23,23L26,14L29,17H45" fill="none" stroke="#f59a6c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle class="beat" cx="42" cy="7" r="2.6" fill="#6fd0a2"/>`),{snd:'beeps'});
  const rings=[0,1].map(i=>`<ellipse class="ripple" style="animation-delay:${i*1.1}s" rx="20" ry="12" fill="none" stroke="#f59a6c" stroke-width="1.6"/>`).join('');
  let iv=line([[3.1,1.1,0],[3.1,1.1,3]],'#aebdb6',2.5)+at(3.1,1.1,3,`<rect x="-8" y="-2" width="16" height="24" rx="6" fill="#dff1f3" stroke="#8bc0cc"/><path d="M0,22C0,44 10,48 20,62" fill="none" stroke="#8bc0cc" stroke-width="1.4"/><circle class="drip" cy="12" r="2.4" fill="#5fa8ba"/>`);
  let bed=shadow(1,2.4,5.6,2.9)+block(.75,2.35,0,.3,2.9,1.75,K.sand,.12)+block(1.05,2.45,.3,4.9,2.7,.42,K.sand,.14)+[[1.2,2.6],[1.2,4.75],[5.6,2.6],[5.6,4.75]].map(([x,y])=>block(x,y,0,.18,.18,.3,K.ink,.08)).join('')
@@ -1997,9 +2133,9 @@ const SCENE=[
   +`<g class="breathe">${block(2.7,2.52,.8,3.22,2.58,.55,K.sage,.34)+block(2.7,2.52,1.35,.6,2.58,.07,K.white,.1)}</g>`;
  let chairD=block(4.6,6.15,0,.95,.85,.55,K.jade,.14)+block(4.6,6.85,.55,.95,.2,.85,K.jade,.09)+daughter(5.05,6.55,{sit:true,z:.5});
  let table=shadow(.6,6.2,1,1,.7)+block(.6,6.2,0,1,1,.9,K.white,.16)+block(.95,6.55,.9,.3,.3,.45,K.porc,.15)+fx('pop',1700,at(1.1,6.7,1.75,`<circle cx="-5" cy="0" r="6" fill="#f59a6c"/><circle cx="5" cy="-4" r="6" fill="#fce7ab"/><circle cx="3" cy="6" r="5" fill="#f59a6c"/>`));
- const more=st.slow?it('slam',350,at(3.6,3.8,3.35,`<g class="bob"><rect x="-44" y="-22" width="88" height="34" rx="17" fill="#d5652c" filter="url(#jdrop)"/>${text(0,0,'+2 days',14,'#fff',600,'middle')}</g>`),{cls:'mid',attr:' data-again'}):'';
+ const more=st.slow?it('slam',350,at(3.6,3.8,3.35,`<g class="bob"><rect x="-44" y="-22" width="88" height="34" rx="17" fill="#d5652c" filter="url(#jdrop)"/>${text(0,0,'+2 days',14,'#fff',600,'middle')}</g>`),{cls:'mid',attr:' data-again',snd:'flag',buzz:'alert'}):'';
  return{label:st.slow?'Recovering in intensive care, two days longer than planned, with his daughter beside him':'Recovering in intensive care, with his daughter beside him',ground:'land',body:
-  it('rise',0,room,{d:800})+it('pop',700,win)+it('drop',820,cal)+it('move',850,bed,{from:[3.4,0],d:1300})+it('drop',550,mon)+it('drop',700,iv)+it('drop',1400,table)
+  it('rise',0,room,{d:800,snd:'rise'})+it('pop',700,win)+it('drop',820,cal)+it('move',850,bed,{from:[3.4,0],d:1300,snd:'swish'})+it('drop',550,mon)+it('drop',700,iv)+it('drop',1400,table)
   +it('drop',1900,chairD)+passing('ping',2500,at(1.4,1,2.4,rings),{d:2400})+more}},
 
 /* 6 the bill: it prints, each line is checked, the extras are flagged, then the coins go down */
@@ -2011,16 +2147,16 @@ const SCENE=[
   let row=(extra?fx('sweep',t,rect(8,v0-17,W-16,24,'#fbe3d6',7,' class="glow"')):'')
    +text(15,v0,name,11.5,extra?'#a8432a':'#3d4641',extra?600:400)+text(W-(extra?15:28),v0,money(v),12.5,extra?'#a8432a':'#141a17',500,'end');
   if(!extra)row+=`<path pathLength="1" data-k="draw" data-t="${t+220}" data-d="320" d="M${W-22},${v0-5}l3,3.5l6-7" stroke="#2f7355" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-  inner+=fx('li',t,row)});
+  inner+=fx('li',t,row,{snd:extra?'flag':'row'})});
  const tv=52+rows.length*26+18;
  inner+=fx('say',end+100,`<path d="M14,${tv-23}H${W-14}" stroke="#141a17" stroke-width="1.4"/>`+text(15,tv,'Billed',14,'#141a17',600)+text(W-15,tv,money(x.bill),21,'#141a17',600,'end'));
  const sheet=block(1.05,y,.34,W/30,.16,top-.34,K.white,.04)+onL(1.05,y+.17,top,inner);
  const over=x.extras.reduce((a,e)=>a+e[1],0),[nx,ny]=P(1.05+W/30,y+.17,top-(x.extras.length?59+3*26-6:50)/30);
  const word=over?`+${money(over)}`:'matches',wide=over?92:96;
- const note=`<g transform="translate(${f(nx+10)},${f(ny)})">${fx('slam',end+600,`<g class="bob"><path d="M0,0L12,-8V8Z" fill="${over?'#d5652c':'#2f7355'}"/><rect x="11" y="-18" width="${wide}" height="36" rx="18" fill="${over?'#d5652c':'#2f7355'}" filter="url(#jdrop)"/>${text(11+wide/2,6,word,17,'#fff',600,'middle')}</g>`,{cls:'mid'})}</g>`;
- const coins=(cx,cy,k,t)=>fx('fade',t,shadow(cx-.4,cy-.4,.9,.9,.7))+Array.from({length:k},(_,i)=>fx('drop',t+i*120,block(cx-.42,cy-.42,i*.17,.84,.84,.14,K.gold,.42),{d:460})).join('')+fx('pop',t+k*120+160,onT(cx,cy,k*.17,`<text x="0" y="4.5" text-anchor="middle" font-size="13" font-weight="600" fill="#a87b23">$</text>`));
+ const note=`<g transform="translate(${f(nx+10)},${f(ny)})">${fx('slam',end+600,`<g class="bob"><path d="M0,0L12,-8V8Z" fill="${over?'#d5652c':'#2f7355'}"/><rect x="11" y="-18" width="${wide}" height="36" rx="18" fill="${over?'#d5652c':'#2f7355'}" filter="url(#jdrop)"/>${text(11+wide/2,6,word,17,'#fff',600,'middle')}</g>`,{cls:'mid',snd:'thud',buzz:over?'alert':''})}</g>`;
+ const coins=(cx,cy,k,t)=>fx('fade',t,shadow(cx-.4,cy-.4,.9,.9,.7))+Array.from({length:k},(_,i)=>fx('drop',t+i*120,block(cx-.42,cy-.42,i*.17,.84,.84,.14,K.gold,.42),{d:460,snd:'coin'})).join('')+fx('pop',t+k*120+160,onT(cx,cy,k*.17,`<text x="0" y="4.5" text-anchor="middle" font-size="13" font-weight="600" fill="#a87b23">$</text>`));
  return{label:over?`The hospital bill checked line by line, ${money(over)} of it left out of the quote`:'The hospital bill checked line by line, matching the quote',ground:'land',body:
-  it('rise',100,hospital(7.5,.5,1.8,1.7,false,100),{d:800})+it('pop',350,tree(.8,1,.8))+it('drop',150,base)+it('print',420,sheet,{cls:'receipt',d:900})
+  it('rise',100,hospital(7.5,.5,1.8,1.7,false,100),{d:800})+it('pop',350,tree(.8,1,.8))+it('drop',150,base)+it('print',420,sheet,{cls:'receipt',d:900,snd:'print'})
   +`<g class="it">${coins(7.9,5.4,6,end+500)}</g><g class="it">${coins(8.8,6.4,3,end+800)}</g><g class="it">${coins(7.7,7,2,end+1050)}</g>`
   +it('walk',500,daughter(3.4,7.5,{arm:true}),{from:[0,2.2],d:1100})+it('walk',350,father(2,7.4),{from:[0,2.2],d:1200})+it('fade',end+600,note)}},
 
@@ -2032,9 +2168,9 @@ const SCENE=[
  const little=[[-34,-62,0,.55],[8,-78,260,.45],[40,-54,520,.6]].map(([dx,dy,t,sc])=>passing('float',3000+t,`<path transform="scale(${sc})" d="${heart}" fill="#d5652c"/>`,{by:`${dx},${dy}`,d:1900})).join('');
  return{label:'Home in Port Louis: father on his feet, daughter holding his records',ground:'island',body:
   it('move',0,`<circle cx="190" cy="84" r="46" fill="url(#jsun)"/><circle class="halo-pulse" cx="190" cy="84" r="30" fill="url(#jsun)"/>`,{by:'0,120',d:2200})+islandHome(120)+palm(1.3,5.6,3.1,550)+it('rise',700,clinic,{d:700})
-  +it('walk',1100,father(4.9,6.8,{s:1.08}),{from:[3.4,.5],d:1900})+it('walk',1250,records,{from:[3.4,.5],d:1900})+it('move',1400,bag,{from:[3,.3],d:1800})+it('pop',900,tree(9,5.6,.8))
+  +it('walk',1100,father(4.9,6.8,{s:1.08}),{from:[3.4,.5],d:1900,snd:'steps'})+it('walk',1250,records,{from:[3.4,.5],d:1900})+it('move',1400,bag,{from:[3,.3],d:1800})+it('pop',900,tree(9,5.6,.8))
   +it('move',300,`<g class="drift"><path d="M352,96C404,58 452,40 500,44" fill="none" stroke="#2f7355" stroke-width="1.8" stroke-dasharray="1 8" stroke-linecap="round"/><g transform="translate(506,44) rotate(8)"><path d="M16,0L-6,-3L-15,-14L-20,-14L-15,-3L-24,-2L-29,-8L-33,-8L-30,0L-33,8L-29,8L-24,2L-15,3L-20,14L-15,14L-6,3Z" fill="#2f7355"/></g></g>`,{by:'-170,72',d:2600})
-  +`<g transform="translate(${P(5,7.4,3.5).map(f)})">${little}</g>`+it('slam',3000,at(5,7.4,3.5,`<g class="beat-slow"><path d="${heart}" fill="#d5652c"/></g>`),{cls:'mid'})}}];
+  +`<g transform="translate(${P(5,7.4,3.5).map(f)})">${little}</g>`+it('slam',3000,at(5,7.4,3.5,`<g class="beat-slow"><path d="${heart}" fill="#d5652c"/></g>`),{cls:'mid',snd:'chime',buzz:'heart'})}}];
 
 /* shared paint, defined once */
 const base=`<radialGradient id="jsh"><stop offset="0" stop-color="#173428" stop-opacity=".2"/><stop offset=".65" stop-color="#173428" stop-opacity=".08"/><stop offset="1" stop-color="#173428" stop-opacity="0"/></radialGradient>
@@ -2212,7 +2348,7 @@ $('art').addEventListener('pointerleave',()=>all('#art .art-svg').forEach(s=>s.s
 /* a headline arrives word by word */
 const words=t=>t.split(' ').map((w,n)=>`<span class="w" data-k="word" data-t="${n*90}">${w}</span>`).join(' ');
 let playing=0;const PACE=5800;
-function stopPlay(){clearTimeout(playing);playing=0;$('play-bar').getAnimations().forEach(a=>a.cancel());const b=$('step-play');b.setAttribute('aria-pressed','false');b.querySelector('span').textContent='Play it for me'}
+function stopPlay(){clearTimeout(playing);playing=0;playMark(false);$('play-bar').getAnimations().forEach(a=>a.cancel());const b=$('step-play');b.setAttribute('aria-pressed','false');b.querySelector('span').textContent='Play it for me'}
 function step(i,quiet){
  state.step=i;const s=STEPS[i],last=i===STEPS.length-1,before=Number($('t-total').textContent.replace(/\D/g,''));
  all('#stops button').forEach((b,k)=>{b.classList.toggle('done',k<i);k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
@@ -2224,8 +2360,10 @@ function step(i,quiet){
  $('step-next').querySelector('span').textContent=last?'Start again':`Next: ${STEPS[i+1].k.toLowerCase()}`;$('step-next').classList.toggle('quiet',last);
  all('#prop [data-pick]').forEach(b=>b.onclick=()=>choose(+b.dataset.pick));
  scene();tally();
- if(state.slide==='story')$('pager').classList.toggle('quiet',!last);
+ if(state.slide==='story')bar();
  if(quiet)return;
+ Sound.play('turn');
+ if(phone.matches)$('story').scrollTo({top:0,behavior:Motion.still()?'auto':'smooth'});
  Motion.step();
  /* only figures the deck works out count up; quoted prices and the bill just arrive */
  if(i>=2)Motion.money('t-total',before,200);
@@ -2236,7 +2374,7 @@ $('step-next').onclick=()=>{stopPlay();step((state.step+1)%STEPS.length)};
 $('step-play').onclick=()=>{
  if(playing){stopPlay();return}
  if(state.step===STEPS.length-1)step(0);
- const b=$('step-play');b.setAttribute('aria-pressed','true');b.querySelector('span').textContent='Pause';
+ const b=$('step-play');b.setAttribute('aria-pressed','true');b.querySelector('span').textContent='Pause';playMark(true);
  const on=()=>{$('play-bar').animate([{scale:'0 1'},{scale:'1 1'}],{duration:PACE});playing=setTimeout(()=>{if(state.slide!=='story'){stopPlay();return}step(state.step+1);state.step<STEPS.length-1?on():stopPlay()},PACE)};on()};
 all('[data-slow]').forEach(b=>b.onclick=()=>{stopPlay();state.slow=b.dataset.slow==='1';all('[data-slow]').forEach(o=>o.setAttribute('aria-pressed',o===b));step(state.step,true);Motion.again()});
 
@@ -2401,9 +2539,17 @@ function enter(id){
  if(id==='market')runDots();
  if(id==='numbers')update(true);
  Motion.enter(id)}
+const phone=matchMedia('(max-width:860px)');
+function playMark(on){const b=$('play-m');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Pause the story':'Play the story')}
+function bar(){
+ const id=state.slide,tale=id==='story'&&phone.matches,last=state.step===STEPS.length-1;
+ $('next-q').textContent=tale&&!last?`Next: ${STEPS[state.step+1].k.toLowerCase()}`:NEXT[id];
+ $('back').hidden=idx()===0;$('back').setAttribute('aria-label',tale&&state.step?'Previous step':'Previous chapter');
+ $('pager').classList.toggle('tale-bar',tale);$('pager').classList.toggle('last',last);$('pager').classList.toggle('quiet',id==='story'&&!tale&&!last)}
+phone.addEventListener('change',bar);
 let shown=null;
 function show(id,focus){
- const old=shown;shown=id;state.slide=id;state.seen[id]=1;const i=idx();
+ const old=shown;shown=id;Sound.hush();if(old&&old!==id)Sound.play('page');state.slide=id;state.seen[id]=1;const i=idx();
  ORDER.forEach(s=>{$(s).classList.remove('leaving');$(s).classList.toggle('on',s===id)});
  if(old&&old!==id)Motion.turn($(old),$(id),i>ORDER.indexOf(old)?1:-1);
  $(id).scrollTop=0;
@@ -2411,9 +2557,8 @@ function show(id,focus){
  $('menu-label').textContent=`${i+1}. ${NAMES[id]}`;
  $('progress').style.width=(i+1)/ORDER.length*100+'%';
  $('count').textContent=`${i+1} of ${ORDER.length}`;
- $('next-q').textContent=NEXT[id];$('back').hidden=i===0;
+ bar();
  $('pager').classList.toggle('on-open',id==='open');
- $('pager').classList.toggle('quiet',id==='story'&&state.step<STEPS.length-1);
  if(id!=='story')stopPlay();
  enter(id);
  if(focus){$('main').focus({preventScroll:true})}}
@@ -2422,8 +2567,23 @@ function closeMenu(){$('chapters').classList.remove('open');$('menu').setAttribu
 $('menu').onclick=e=>{e.stopPropagation();const o=$('chapters').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};
 addEventListener('click',e=>{if(!e.target.closest('#chapters'))closeMenu()});
 all('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-$('next').onclick=()=>go(ORDER[(idx()+1)%ORDER.length]);
-$('back').onclick=()=>go(ORDER[idx()-1]);
+/* on a phone the two thumb buttons walk through the story's steps before they change chapter */
+const inTale=()=>state.slide==='story'&&phone.matches;
+$('next').onclick=()=>{if(inTale()&&state.step<STEPS.length-1){stopPlay();step(state.step+1)}else go(ORDER[(idx()+1)%ORDER.length])};
+$('back').onclick=()=>{if(inTale()&&state.step>0){stopPlay();step(state.step-1)}else go(ORDER[idx()-1])};
+$('play-m').onclick=()=>$('step-play').onclick();
+/* turning sound on replays the scene in front of you, so it can be heard at once */
+Sound.init($('sound'),()=>{if(state.slide==='story')Motion.step()});
+addEventListener('click',e=>{if(e.target.closest('button,.checks label')&&!e.target.closest('#sound'))Sound.play('tap');
+ /* only moving through the deck and choosing a hospital are felt */
+ if(e.target.closest('#pager button,#stops button,[data-pick],#art .pick,#chapters [data-go]'))Sound.buzz('tap')},true);
+/* and a sideways swipe does what those buttons do */
+let touch=null;
+$('main').addEventListener('touchstart',e=>{const t=e.touches[0];touch=e.touches.length===1&&t.clientX>24&&t.clientX<innerWidth-24&&!e.target.closest('input,#stage,#plot,.pager')?{x:t.clientX,y:t.clientY,at:e.timeStamp}:null},{passive:true});
+$('main').addEventListener('touchend',e=>{if(!touch)return;const t=e.changedTouches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y,ms=e.timeStamp-touch.at;touch=null;
+ if(ms>600||Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.8)return;
+ if(dx>0){if(!$('back').hidden)$('back').click()}
+ else if(idx()<ORDER.length-1||(inTale()&&state.step<STEPS.length-1))$('next').click()},{passive:true});
 addEventListener('keydown',e=>{
  if(e.key==='Escape'){closeMenu();return}
  if(e.target.closest?.('input')||e.altKey||e.ctrlKey||e.metaKey)return;

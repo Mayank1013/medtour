@@ -27,7 +27,7 @@ const img=f=>`data:image/${f.endsWith('webp')?'webp':'jpeg'};base64,`+fs.readFil
 const read=f=>fs.readFileSync(path.join(here,f),'utf8');
 let out=read('template.html')
   .replace(/\{\{inc:([a-z.]+)\}\}/g,(_,f)=>read(f).trimEnd())
-  .replace(/\{\{i:([a-z-]+)\}\}/g,(_,n)=>icon(n))
+  .replace(/\{\{i:([a-z0-9-]+)\}\}/g,(_,n)=>icon(n))
   .replace(/\{\{img:([a-z.]+)\}\}/g,(_,f)=>img(f))
   .replace('/*FONTS*/',()=>fonts).replace('/*LAND*/',()=>JSON.stringify(pts));
 const left=out.match(/\{\{[^}]{0,40}\}\}/);if(left)throw new Error('unfilled '+left[0]);

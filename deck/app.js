@@ -156,7 +156,7 @@ $('art').addEventListener('pointerleave',()=>all('#art .art-svg').forEach(s=>s.s
 /* a headline arrives word by word */
 const words=t=>t.split(' ').map((w,n)=>`<span class="w" data-k="word" data-t="${n*90}">${w}</span>`).join(' ');
 let playing=0;const PACE=5800;
-function stopPlay(){clearTimeout(playing);playing=0;$('play-bar').getAnimations().forEach(a=>a.cancel());const b=$('step-play');b.setAttribute('aria-pressed','false');b.querySelector('span').textContent='Play it for me'}
+function stopPlay(){clearTimeout(playing);playing=0;playMark(false);$('play-bar').getAnimations().forEach(a=>a.cancel());const b=$('step-play');b.setAttribute('aria-pressed','false');b.querySelector('span').textContent='Play it for me'}
 function step(i,quiet){
  state.step=i;const s=STEPS[i],last=i===STEPS.length-1,before=Number($('t-total').textContent.replace(/\D/g,''));
  all('#stops button').forEach((b,k)=>{b.classList.toggle('done',k<i);k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
@@ -168,8 +168,10 @@ function step(i,quiet){
  $('step-next').querySelector('span').textContent=last?'Start again':`Next: ${STEPS[i+1].k.toLowerCase()}`;$('step-next').classList.toggle('quiet',last);
  all('#prop [data-pick]').forEach(b=>b.onclick=()=>choose(+b.dataset.pick));
  scene();tally();
- if(state.slide==='story')$('pager').classList.toggle('quiet',!last);
+ if(state.slide==='story')bar();
  if(quiet)return;
+ Sound.play('turn');
+ if(phone.matches)$('story').scrollTo({top:0,behavior:Motion.still()?'auto':'smooth'});
  Motion.step();
  /* only figures the deck works out count up; quoted prices and the bill just arrive */
  if(i>=2)Motion.money('t-total',before,200);
@@ -180,7 +182,7 @@ $('step-next').onclick=()=>{stopPlay();step((state.step+1)%STEPS.length)};
 $('step-play').onclick=()=>{
  if(playing){stopPlay();return}
  if(state.step===STEPS.length-1)step(0);
- const b=$('step-play');b.setAttribute('aria-pressed','true');b.querySelector('span').textContent='Pause';
+ const b=$('step-play');b.setAttribute('aria-pressed','true');b.querySelector('span').textContent='Pause';playMark(true);
  const on=()=>{$('play-bar').animate([{scale:'0 1'},{scale:'1 1'}],{duration:PACE});playing=setTimeout(()=>{if(state.slide!=='story'){stopPlay();return}step(state.step+1);state.step<STEPS.length-1?on():stopPlay()},PACE)};on()};
 all('[data-slow]').forEach(b=>b.onclick=()=>{stopPlay();state.slow=b.dataset.slow==='1';all('[data-slow]').forEach(o=>o.setAttribute('aria-pressed',o===b));step(state.step,true);Motion.again()});
 
@@ -345,9 +347,17 @@ function enter(id){
  if(id==='market')runDots();
  if(id==='numbers')update(true);
  Motion.enter(id)}
+const phone=matchMedia('(max-width:860px)');
+function playMark(on){const b=$('play-m');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Pause the story':'Play the story')}
+function bar(){
+ const id=state.slide,tale=id==='story'&&phone.matches,last=state.step===STEPS.length-1;
+ $('next-q').textContent=tale&&!last?`Next: ${STEPS[state.step+1].k.toLowerCase()}`:NEXT[id];
+ $('back').hidden=idx()===0;$('back').setAttribute('aria-label',tale&&state.step?'Previous step':'Previous chapter');
+ $('pager').classList.toggle('tale-bar',tale);$('pager').classList.toggle('last',last);$('pager').classList.toggle('quiet',id==='story'&&!tale&&!last)}
+phone.addEventListener('change',bar);
 let shown=null;
 function show(id,focus){
- const old=shown;shown=id;state.slide=id;state.seen[id]=1;const i=idx();
+ const old=shown;shown=id;Sound.hush();if(old&&old!==id)Sound.play('page');state.slide=id;state.seen[id]=1;const i=idx();
  ORDER.forEach(s=>{$(s).classList.remove('leaving');$(s).classList.toggle('on',s===id)});
  if(old&&old!==id)Motion.turn($(old),$(id),i>ORDER.indexOf(old)?1:-1);
  $(id).scrollTop=0;
@@ -355,9 +365,8 @@ function show(id,focus){
  $('menu-label').textContent=`${i+1}. ${NAMES[id]}`;
  $('progress').style.width=(i+1)/ORDER.length*100+'%';
  $('count').textContent=`${i+1} of ${ORDER.length}`;
- $('next-q').textContent=NEXT[id];$('back').hidden=i===0;
+ bar();
  $('pager').classList.toggle('on-open',id==='open');
- $('pager').classList.toggle('quiet',id==='story'&&state.step<STEPS.length-1);
  if(id!=='story')stopPlay();
  enter(id);
  if(focus){$('main').focus({preventScroll:true})}}
@@ -366,8 +375,23 @@ function closeMenu(){$('chapters').classList.remove('open');$('menu').setAttribu
 $('menu').onclick=e=>{e.stopPropagation();const o=$('chapters').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};
 addEventListener('click',e=>{if(!e.target.closest('#chapters'))closeMenu()});
 all('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-$('next').onclick=()=>go(ORDER[(idx()+1)%ORDER.length]);
-$('back').onclick=()=>go(ORDER[idx()-1]);
+/* on a phone the two thumb buttons walk through the story's steps before they change chapter */
+const inTale=()=>state.slide==='story'&&phone.matches;
+$('next').onclick=()=>{if(inTale()&&state.step<STEPS.length-1){stopPlay();step(state.step+1)}else go(ORDER[(idx()+1)%ORDER.length])};
+$('back').onclick=()=>{if(inTale()&&state.step>0){stopPlay();step(state.step-1)}else go(ORDER[idx()-1])};
+$('play-m').onclick=()=>$('step-play').onclick();
+/* turning sound on replays the scene in front of you, so it can be heard at once */
+Sound.init($('sound'),()=>{if(state.slide==='story')Motion.step()});
+addEventListener('click',e=>{if(e.target.closest('button,.checks label')&&!e.target.closest('#sound'))Sound.play('tap');
+ /* only moving through the deck and choosing a hospital are felt */
+ if(e.target.closest('#pager button,#stops button,[data-pick],#art .pick,#chapters [data-go]'))Sound.buzz('tap')},true);
+/* and a sideways swipe does what those buttons do */
+let touch=null;
+$('main').addEventListener('touchstart',e=>{const t=e.touches[0];touch=e.touches.length===1&&t.clientX>24&&t.clientX<innerWidth-24&&!e.target.closest('input,#stage,#plot,.pager')?{x:t.clientX,y:t.clientY,at:e.timeStamp}:null},{passive:true});
+$('main').addEventListener('touchend',e=>{if(!touch)return;const t=e.changedTouches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y,ms=e.timeStamp-touch.at;touch=null;
+ if(ms>600||Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.8)return;
+ if(dx>0){if(!$('back').hidden)$('back').click()}
+ else if(idx()<ORDER.length-1||(inTale()&&state.step<STEPS.length-1))$('next').click()},{passive:true});
 addEventListener('keydown',e=>{
  if(e.key==='Escape'){closeMenu();return}
  if(e.target.closest?.('input')||e.altKey||e.ctrlKey||e.metaKey)return;

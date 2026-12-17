@@ -20,12 +20,14 @@
   <span class="count" id="count"></span>
   <button class="back" id="back" aria-label="Previous chapter">{{i:arrow-left}}</button>
   <button class="next" id="next"><span id="next-q"></span>{{i:arrow-right}}</button>
+  <button class="back playm" id="play-m" aria-label="Play the story" aria-pressed="false">{{i:play}}{{i:pause}}</button>
 </div>
 </main>
 </div>
 <script>
 const LAND=/*LAND*/;
 {{inc:globe.js}}
+{{inc:sound.js}}
 {{inc:motion.js}}
 {{inc:art.js}}
 {{inc:app.js}}

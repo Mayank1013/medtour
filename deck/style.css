@@ -631,6 +631,43 @@ main:has(.pager.on-open)::after{display:none}
 .slide .horizon{display:none}
 }
 
+/* ---------- sound switch ---------- */
+.rail{position:relative}
+.sound{position:absolute;right:12px;top:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--hair);background:#fff;display:grid;place-items:center;color:var(--mute);z-index:2}
+.sound svg.i{width:16px;height:16px}.sound svg:nth-child(2),.sound[aria-pressed="true"] svg:nth-child(1){display:none}
+.sound[aria-pressed="true"]{color:#fff;background:var(--sage);border-color:var(--sage)}.sound[aria-pressed="true"] svg:nth-child(2){display:block}
+.sound.invite{animation:invite 2.2s ease-out .8s 3}
+@keyframes invite{0%{box-shadow:0 0 0 0 #d5652c80}70%,100%{box-shadow:0 0 0 11px #d5652c00}}
+@media (max-width:860px){.sound{position:static;flex:none;margin-left:auto;margin-right:8px;width:38px;height:38px}}
+
+/* ---------- phones: the story is driven from the thumb bar, and each step fits one screen ---------- */
+.head h1 i.long{font-style:normal}.head h1 b.long{font-weight:inherit}
+.playm{display:none}.playm svg:nth-child(2),.playm[aria-pressed="true"] svg:nth-child(1){display:none}.playm[aria-pressed="true"] svg:nth-child(2){display:block}
+@media (max-width:860px){
+.tale-nav{display:none}
+.pager.tale-bar:not(.last) .playm{display:grid}
+.pager .next,.pager .back{height:52px}.pager .back{width:52px}
+.pager.tale-bar .next{font-size:16.5px}
+}
+@media (max-width:620px){
+#story .wrap{padding-top:12px}
+#story .head{display:block}
+#story .head .long{display:none}
+#story .head h1{font-size:21px;line-height:1.2}#story .head h1 span{color:var(--ink)}
+#story .head .sample{margin-top:1px;font-size:11.5px}
+.g-story{margin-top:10px;row-gap:4px}
+.art{height:36vh;height:36svh;min-height:220px}
+#tale-text h2{font-size:23px}
+#tale-text .say{font-size:14px}
+.motion-pill{font-size:11px;padding:6px 11px}
+#chapters{max-height:none}
+#chapters ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6px}
+#chapters button{padding:12px 8px;gap:8px;font-size:13.5px;white-space:nowrap}
+#chapters button.seen::after{right:6px}
+}
+
+@media (max-width:340px){.journey button b{font-size:8.5px}.brand b{font-size:16px}}
+
 /* ---------- motion: the page comes together ---------- */
 .slide.on .pop{animation:pop .7s var(--ease) both}
 .slide.on .grid>:nth-child(2),.slide.on .gates>:nth-child(3){animation-delay:.08s}
